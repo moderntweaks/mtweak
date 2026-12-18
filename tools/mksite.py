@@ -215,7 +215,8 @@ def repo_page(packages):
 <p class="address"><code>{SOURCE}</code></p>
 <p class="actions"><a class="button" href="sileo://source/{SOURCE}">Add to Sileo</a>
 <a class="button quiet" href="zbra://sources/add/{SOURCE}">Add to Zebra</a></p>
-<p>Opened on the device itself, the buttons add the source for you. By hand in Sileo: Sources, then +, and paste the address.</p>
+<p>Opened on the device itself, the buttons add the source for you. By hand in Sileo: Sources, then +, and paste the address.
+Tried with Sileo in Carryseed; not yet with Zebra.</p>
 
 {RISK}
 
@@ -267,9 +268,9 @@ Tumble has one there as well.</p>
 
 <h2>What it was tested on</h2>
 <ul>
-<li>iOS 27.2.1 in <a href="{CARRYSEED}">Carryseed</a>: iPhone Duo (both screens, hinge and tilt) and iPhone 14.</li>
-<li>Not yet on an iPad: it is written for one (it follows the interface's orientation and keeps clear of the Dock),
-but Carryseed's iPads do not take packages yet, so we could not run it there.</li>
+<li>iOS and iPadOS 27.2.1 in <a href="{CARRYSEED}">Carryseed</a>: iPhone Duo (both screens, hinge and tilt), iPhone 14
+and iPad mini (upright and turned; Carryseed 0.9.3 or later for an iPad).</li>
+<li>Installed from this source with Sileo on a Carryseed iPhone Duo: add the source, Get, Restart SpringBoard.</li>
 <li>Built for iOS 15 and later and for jailbroken devices with ElleKit or Substitute. We have not yet run it on a
 jailbroken device ourselves; if you do, <a href="{GITHUB}/issues">tell us what you see</a>.</li>
 </ul>
@@ -320,7 +321,7 @@ def sileo_depiction(version):
             "On an iPhone Duo the hinge moves them too.\n\n**Settings:** tap an empty part of the Home Screen three times.\n\n"
             "**Before you install:** a tweak runs inside system processes and can hang or crash the Home Screen. "
             "Install only what you know how to remove. Provided as is, with no warranty.\n\n"
-            "Tested on iOS 27.2.1 in Carryseed (iPhone Duo, iPhone 14). Built for iOS 15 and later.")
+            "Tested on iOS 27.2.1 in Carryseed (iPhone Duo, iPhone 14, iPad mini). Built for iOS 15 and later.")
     return {"minVersion": "0.1", "class": "DepictionTabView", "tintColor": "#0a84ff", "tabs": [{
         "tabname": "Details", "class": "DepictionStackView", "views": [
             {"class": "DepictionMarkdownView", "markdown": text},

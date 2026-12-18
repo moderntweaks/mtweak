@@ -8,7 +8,7 @@
     "get": "/repo/",
     "getLabel": "On this source",
     "page": "/tweaks/tumble/",
-    "checked": "Loads and works on iOS 27.2.1 in Carryseed: iPhone Duo, iPhone 14."
+    "checked": "Loads and works on iOS 27.2.1 in Carryseed: iPhone Duo, iPhone 14, iPad mini. Installed from this source with Sileo."
   },
   {
     "name": "Crease",
