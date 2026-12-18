@@ -7,8 +7,9 @@ source gives the same package) and now otherwise: a package manager, and Carryse
 changed tweak by its files' dates.
 
 A tweak's folder holds: control (the package's fields), NAME.dylib (built by its build.sh),
-NAME.plist (the filter: which programs it goes into) and, if it has settings, Preferences.plist
-(PreferenceLoader's page). Prints the .deb's path."""
+NAME.plist (the filter: which programs it goes into) and, if it has them, Preferences.plist
+(PreferenceLoader's page) and the scripts dpkg runs (postinst, prerm, postrm). Prints the
+.deb's path."""
 import gzip
 import io
 import os
@@ -81,8 +82,9 @@ def build(tweak, out_dir):
         data.append((f"var/jb/Library/PreferenceLoader/Preferences/{name}.plist", prefs.read_bytes(), 0o644))
     size = sum(len(d) for _, d, _ in data) // 1024 + 1
     control = control.rstrip("\n") + f"\nInstalled-Size: {size}\n"
+    scripts = [(name, (tweak / name).read_bytes(), 0o755) for name in ("postinst", "prerm", "postrm") if (tweak / name).exists()]
     deb = ar([("debian-binary", b"2.0\n"),
-              ("control.tar.gz", tar_gz([("control", control.encode(), 0o644)])),
+              ("control.tar.gz", tar_gz([("control", control.encode(), 0o644)] + scripts)),
               ("data.tar.gz", tar_gz(data))])
     out_dir.mkdir(parents=True, exist_ok=True)
     out = out_dir / f"{info['Package']}_{info['Version']}_{info['Architecture']}.deb"

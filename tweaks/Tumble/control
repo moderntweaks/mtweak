@@ -1,6 +1,6 @@
 Package: dev.mtweak.tumble
 Name: Tumble
-Version: 1.0.0
+Version: 1.0.1
 Architecture: iphoneos-arm64
 Section: Tweaks
 Maintainer: Modern Tweaks
