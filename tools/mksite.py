@@ -159,7 +159,7 @@ def page(path, title, body, summary):
 <footer class="wrap">
 <p><a href="{CARRYSEED}">Carryseed</a>: develop and preview on a Mac · <a href="{IDROID}">iDroid</a>: iOS on Android ·
 <a href="{GITHUB}">Source of this site and its packages</a></p>
-<p class="fine">Modern Tweaks is an independent project, not affiliated with Apple. iOS, iPhone and iPad are trademarks of Apple Inc.</p>
+<p class="fine">Modern Tweaks is an independent project, not affiliated with or endorsed by Apple or the iDroid project. iOS, iPhone and iPad are trademarks of Apple Inc.</p>
 </footer>
 </body>
 </html>
@@ -193,8 +193,8 @@ we saw when we tried it.</p></a>
 <div class="flow">
 <div><h3>Develop and preview</h3><p><a href="{CARRYSEED}">Carryseed</a> runs iOS's user space on an Apple Silicon Mac.
 Install a tweak with one command, tilt, shake and fold the device with others, and let a coding agent run the loop.</p></div>
-<div><h3>Carry it with you</h3><p><a href="{IDROID}">iDroid</a> runs the same iOS on Android phones. A tweak packaged for
-this source installs there as it does in Carryseed.</p></div>
+<div><h3>Carry it with you</h3><p><a href="{IDROID}">iDroid</a>, which Carryseed comes from, runs the same iOS on Android
+phones and takes the same rootless packages. We have not tried this source there yet.</p></div>
 <div><h3>Ship it</h3><p>Jailbroken iPhones and iPads add the source in Sileo or Zebra. Packages are rootless
 (<code>iphoneos-arm64</code>), built for iOS 15 and later.</p></div>
 </div>
@@ -268,6 +268,8 @@ Tumble has one there as well.</p>
 <h2>What it was tested on</h2>
 <ul>
 <li>iOS 27.2.1 in <a href="{CARRYSEED}">Carryseed</a>: iPhone Duo (both screens, hinge and tilt) and iPhone 14.</li>
+<li>Not yet on an iPad: it is written for one (it follows the interface's orientation and keeps clear of the Dock),
+but Carryseed's iPads do not take packages yet, so we could not run it there.</li>
 <li>Built for iOS 15 and later and for jailbroken devices with ElleKit or Substitute. We have not yet run it on a
 jailbroken device ourselves; if you do, <a href="{GITHUB}/issues">tell us what you see</a>.</li>
 </ul>

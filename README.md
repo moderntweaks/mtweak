@@ -52,4 +52,5 @@ carryseed tweak install file=tweaks/Tumble/Tumble.dylib
 MIT. Tweaks from other authors keep their own licenses; the directory links to them and does
 not host them.
 
-Modern Tweaks is an independent project, not affiliated with Apple.
+Modern Tweaks is an independent project, not affiliated with or endorsed by Apple or the iDroid
+project.

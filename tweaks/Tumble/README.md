@@ -19,4 +19,5 @@ carryseed tilt roll=30                                 # lean the device to the 
 python3 ../../tools/mkdeb.py . ../../build/debs        # the package
 ```
 
-Tested on iOS 27.2.1 in Carryseed: iPhone Duo (both screens) and iPhone 14.
+Tested on iOS 27.2.1 in Carryseed: iPhone Duo (both screens) and iPhone 14. Not yet run on an iPad or on a
+jailbroken device.
