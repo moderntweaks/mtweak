@@ -1,0 +1,43 @@
+[
+  {
+    "name": "Tumble",
+    "by": "Modern Tweaks",
+    "what": "The Home Screen's icons follow how the device is held: five effects, tilt and a Duo's hinge.",
+    "license": "MIT",
+    "source": "https://github.com/moderntweaks/mtweak/tree/main/tweaks/Tumble",
+    "get": "/repo/",
+    "getLabel": "On this source",
+    "page": "/tweaks/tumble/",
+    "checked": "Loads and works on iOS 27.2.1 in Carryseed: iPhone Duo, iPhone 14."
+  },
+  {
+    "name": "Crease",
+    "by": "Carryseed",
+    "what": "An iPhone Duo's icons slide into the crease as the hinge closes. A short example to read and change.",
+    "license": "GPL-3.0-or-later",
+    "source": "https://github.com/everettjf/carryseed/tree/main/examples/tweaks/Crease",
+    "get": "https://github.com/everettjf/carryseed/tree/main/examples/tweaks/Crease",
+    "getLabel": "Build from source",
+    "checked": "Loads and works on iOS 27.2.1 in Carryseed: iPhone Duo."
+  },
+  {
+    "name": "Graviboard",
+    "by": "Ben Weaver",
+    "what": "A physics playground for the Home Screen: icons fall and collide.",
+    "license": "GPL-3.0",
+    "source": "https://github.com/benjweaver/graviboard",
+    "get": "https://apt.benjweaver.dev/",
+    "getLabel": "Author's source",
+    "checked": "0.1.4 loads on iOS 27.2.1 in Carryseed (iPhone Duo); we could not start its effect there."
+  },
+  {
+    "name": "Mavericks Dock",
+    "by": "Ben Weaver",
+    "what": "A reflective Dock in the style of OS X Mavericks or iOS 6.",
+    "license": "GPL-3.0",
+    "source": "https://github.com/benjweaver/mavericks-dock",
+    "get": "https://apt.benjweaver.dev/",
+    "getLabel": "Author's source",
+    "checked": "1.0.1 loads on iOS 27.2.1 in Carryseed (iPhone Duo); no visible change on the Duo's side Dock."
+  }
+]
