@@ -31,6 +31,12 @@ Description: The Home Screen's icons follow how the device is held.
 
 The `.deb` itself is an `ar` archive with three members, in this order: `debian-binary` (the text `2.0`), `control.tar.gz` (the control file) and `data.tar.gz` (the files, with paths starting `./` and owned by root). That is little enough to write in fifty lines of any language. This site's packer is [tools/mkdeb.py](https://github.com/moderntweaks/mtweak/blob/main/tools/mkdeb.py), which needs only Python, so packages build on a Mac or in CI without dpkg.
 
+## The same files for RootHide
+
+A RootHide system refuses a rootless package (its architecture is `iphoneos-arm64e`). For a tweak
+that names no path under `/var/jb`, `mkdeb.py TWEAK OUT roothide` packs the same files the other
+way: [Rootless and RootHide: one tweak, two packages](../background/rootless-roothide.md).
+
 ## Dates matter
 
 Package managers, and tools that decide what to restart after an install, tell a changed file by its date and size. Pack every build with the same fixed date and a reinstall can look like no change. Date the files by the build, or in CI by the source's last commit, which also makes the same source give the same package.

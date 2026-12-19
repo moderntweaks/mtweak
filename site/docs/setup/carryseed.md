@@ -41,6 +41,9 @@ In Carryseed's **Settings** (Command-comma):
 
 Restart the device (the Packages tab offers **Restart iOS**).
 
+Choose **Rootless**, not RootHide, for the device you develop on: `tweak setup` and loose tweaks
+work only there ([the difference](../background/rootless-roothide.md)).
+
 ## 3. The command, and the loader
 
 Installed with Homebrew, `carryseed` is on your path. Otherwise it is at

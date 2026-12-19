@@ -125,7 +125,8 @@ make package THEOS_PACKAGE_SCHEME=rootless FINALPACKAGE=1
 dm.pl: building package `dev.mtweak.helloicons:iphoneos-arm64' in `./packages/dev.mtweak.helloicons_0.0.1_iphoneos-arm64.deb'
 ```
 
-`THEOS_PACKAGE_SCHEME=rootless` puts the files under `/var/jb` and sets the architecture;
+`THEOS_PACKAGE_SCHEME=rootless` puts the files under `/var/jb` and sets the architecture
+(a RootHide system needs [a second package](../background/rootless-roothide.md));
 without it you get a package for old, rootful jailbreaks. `FINALPACKAGE=1` builds optimized
 and leaves the build number out of the version.
 

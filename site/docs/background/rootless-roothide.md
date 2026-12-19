@@ -1,0 +1,94 @@
+---
+title: "Rootless and RootHide: one tweak, two packages"
+description: "A rootless package does not install on RootHide. The library inside can be the same; what differs is the package, and the paths your code names."
+sidebar_position: 4
+---
+
+A rootless package does not install on RootHide. The library inside can be the same; what differs is the package, and the paths your code names.
+
+## The two kinds
+
+| | Rootless | RootHide |
+| --- | --- | --- |
+| Where everything lives | `/var/jb` | A folder with a random name, `/var/containers/Bundle/Application/.jbroot-…` |
+| Package architecture | `iphoneos-arm64` | `iphoneos-arm64e` |
+| Paths inside the package | Start with `/var/jb/` | Start at the root (`/Library/…`); dpkg there puts them into the folder |
+| Scripts start with | `#!/var/jb/bin/sh` | `#!/bin/sh` |
+| Tweaks load into | SpringBoard and every app | Only the apps the user picks |
+
+The architecture is what keeps them apart: dpkg on a RootHide system refuses an
+`iphoneos-arm64` package outright. We tried it with Tumble's rootless package on a RootHide
+iPhone 14 in Carryseed 0.9.3:
+
+```
+package architecture (iphoneos-arm64) does not match system (iphoneos-arm64e)
+```
+
+So everything built as this site describes elsewhere is **rootless**, and installs only on
+rootless systems, until you also make the second package.
+
+## Is my tweak's library the same for both?
+
+It is, if the code never names a path under `/var/jb`. Check:
+
+```sh
+grep -n '/var/jb' *.m *.x *.h
+strings MyTweak.dylib | grep /var/jb
+```
+
+- **Nothing found**: the same `.dylib` goes into both packages. Tumble and this site's two
+  examples are like this: they read preferences through `NSUserDefaults`/`CFPreferences`
+  and open no file by path.
+- **Paths found** (a bundle of images, a settings file opened by path): on RootHide that
+  folder has another, random name. Ask for the prefix at run time instead of writing it
+  down. Rootless and RootHide each have a small library for this (`libroot`'s
+  `JBROOT_PATH`, RootHide's `jbroot()`); a tweak that uses RootHide's is built with
+  RootHide's SDK. We have not built one that way.
+
+## One build, two packages
+
+For a tweak with no such paths, the second package is the same files packed differently.
+This site's packer does both:
+
+```sh
+tweaks/Tumble/build.sh
+python3 tools/mkdeb.py tweaks/Tumble build/debs rootless   # …_iphoneos-arm64.deb
+python3 tools/mkdeb.py tweaks/Tumble build/debs roothide   # …_iphoneos-arm64e.deb
+```
+
+For `roothide` it leaves out the `/var/jb/` prefix, writes `iphoneos-arm64e` into
+`control`, and starts the scripts with `#!/bin/sh`
+([`tools/mkdeb.py`](https://github.com/moderntweaks/mtweak/blob/main/tools/mkdeb.py)).
+`tools/build.sh` makes both for every tweak, and one source can hold both: a package
+manager takes the one whose architecture matches the system.
+
+With Theos, the rootless package is `make package THEOS_PACKAGE_SCHEME=rootless`. A RootHide
+package needs RootHide's own additions to Theos
+([its developer notes](https://github.com/roothide/Developer)); we have not set that up.
+For a tweak without paths, repacking as above gives the same result.
+
+## What we have and have not seen
+
+On a RootHide iPhone 14 with iOS 27.2.1 in Carryseed 0.9.3:
+
+- Tumble's **rootless** package: refused by dpkg, as above.
+- Tumble's **RootHide** package: accepted and unpacked by dpkg, its files in RootHide's
+  folder.
+- **Not yet seen:** the tweak loaded and working there. That needs RootHide's ElleKit
+  installed and the Home Screen picked as an app tweaks go into, which we have not done.
+  Until then the RootHide package is offered as untested.
+
+## In Carryseed
+
+Carryseed has both kinds, one at a time per device (**Settings > Packages**). For tweak
+development the difference is:
+
+| | Rootless device | RootHide device |
+| --- | --- | --- |
+| `carryseed tweak setup` | Installs ElleKit | Refuses: install ElleKit in Sileo |
+| Loose `.dylib` (`tweak install file=X.dylib`) | Yes | No |
+| A package (`tweak install file=X.deb`) | Yes | Yes, a RootHide one |
+| Tweaks load into | SpringBoard and every app | The apps ticked under **Choose Apps…**; **Home Screen** is SpringBoard |
+
+Develop on a rootless device: the loop is shorter. Use a RootHide device to check the
+second package before you publish it.

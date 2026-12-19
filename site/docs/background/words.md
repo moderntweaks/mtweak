@@ -1,7 +1,7 @@
 ---
 title: "The words"
 description: "A glossary: the names you meet in tweak development, each in a sentence or two."
-sidebar_position: 4
+sidebar_position: 5
 ---
 
 A glossary: the names you meet in tweak development, each in a sentence or two.
@@ -21,7 +21,7 @@ A glossary: the names you meet in tweak development, each in a sentence or two.
 - **Ad hoc signature**: A code signature with no identity (`codesign -s -`). Enough for dyld on a jailbroken system or in Carryseed.
 - **Entitlements**: Permissions built into a program's signature. A tweak has those of the process it is in.
 - **Rootless**: The layout of current jailbreaks: everything added lives under `/var/jb`, the system volume stays untouched.
-- **RootHide**: A layout that hides the added tree from apps the user did not choose.
+- **RootHide**: A layout that keeps the added tree in a folder with a random name and loads tweaks only into the apps the user picks. Its packages are `iphoneos-arm64e`; rootless ones do not install there.
 - **Procursus**: The collection of Unix packages (apt, dpkg, a shell, tools) that rootless systems are bootstrapped from.
 - **dpkg, apt**: Debian's package tools, as used on jailbroken iOS: `dpkg` installs a `.deb`, `apt` fetches from sources and resolves dependencies.
 - **Sileo, Zebra**: Package managers with an interface, on top of apt sources.

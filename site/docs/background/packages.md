@@ -23,9 +23,10 @@ For a tweak it changes two things:
 A path your code opens by hand needs the prefix too. Paths the system gives you (a bundle's
 path, the preferences of the current user) need nothing.
 
-RootHide is a third layout: the tree sits in a folder with a random name, so that apps the
-user did not choose cannot find it. Its packages are built separately
-(`iphoneos-arm64e`); this site's are rootless only.
+RootHide is a third layout: the tree sits in a folder with a random name, and tweaks go only
+into the apps the user picks. Its packages are a different architecture (`iphoneos-arm64e`),
+so a rootless package does not install there:
+[Rootless and RootHide: one tweak, two packages](rootless-roothide.md).
 
 ## A package
 

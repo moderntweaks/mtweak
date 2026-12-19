@@ -40,7 +40,7 @@ export default function Home() {
         <section className="mt-grid">
           <div className="mt-card"><h3>Develop and preview</h3><p><a href={CARRYSEED}>Carryseed</a> runs iOS's user space on an Apple Silicon Mac. Install a tweak with one command, tilt, shake and fold the device with others, and let a coding agent run the loop.</p></div>
           <div className="mt-card"><h3>Carry it with you</h3><p><a href={IDROID}>iDroid</a>, which Carryseed comes from, runs the same iOS on Android phones and takes the same rootless packages. We have not tried this source there yet.</p></div>
-          <div className="mt-card"><h3>Ship it</h3><p>Jailbroken iPhones and iPads add the source in Sileo or Zebra. Packages are rootless (<code>iphoneos-arm64</code>), built for iOS 15 and later.</p></div>
+          <div className="mt-card"><h3>Ship it</h3><p>Jailbroken iPhones and iPads add the source in Sileo or Zebra. Packages are rootless, with a RootHide kind beside them, built for iOS 15 and later.</p></div>
         </section>
 
         <h2>Community</h2>
