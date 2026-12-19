@@ -38,16 +38,6 @@ export default function Tumble() {
           <iframe src="https://www.youtube-nocookie.com/embed/OD_8J5LhfQ4" title="Use Carryseed to develop tweaks for iPhone Duo" loading="lazy" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowFullScreen></iframe>
         </div>
         <p className="mt-meta">The video: Tumble on an iPhone Duo in Carryseed, and how it was made. <a href="https://youtu.be/OD_8J5LhfQ4">Watch on YouTube</a></p>
-        <div className="mt-demo">
-          <figure className="mt-shot">
-            <img src={useBaseUrl('/tweaks/tumble/fold.gif')} width="480" height="338" loading="lazy" alt="An iPhone Duo's inner screen: as the hinge closes the icons move toward the crease, with Pour and then Scatter; flat again, a tilt pours them to one side" />
-            <figcaption>The inner screen of an iPhone Duo: the hinge closing with Pour, then Scatter, then a tilt</figcaption>
-          </figure>
-          <figure className="mt-shot phone">
-            <img src={useBaseUrl('/tweaks/tumble/tilt.gif')} width="300" height="436" loading="lazy" alt="An iPhone Duo's outer screen tilted right and left: Pour, Scatter, Spin and Wave in turn" />
-            <figcaption>The outer screen, tilted: Pour, Scatter, Spin, Wave</figcaption>
-          </figure>
-        </div>
         <p className="mt-meta">
           Recorded on an iPhone Duo running iOS 27.2.1 in <a href="https://carryseed.com/">Carryseed</a> (<a href="https://github.com/everettjf/carryseed">★ star it on GitHub</a>), moved with its{' '}
           <code>hinge</code> and <code>tilt</code> commands.

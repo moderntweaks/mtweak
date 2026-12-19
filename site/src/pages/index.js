@@ -29,16 +29,14 @@ export default function Home() {
               you, <a href="https://github.com/everettjf/carryseed">★ star Carryseed on GitHub</a>.
             </p>
           </div>
-          <Link to="/tweaks/tumble/" className="mt-shot" aria-label="Tumble">
-            <img src={useBaseUrl('/tweaks/tumble/fold.gif')} width="480" height="338" alt="An iPhone Duo's inner screen: as the hinge closes, the Home Screen's icons move toward the crease" />
-            Tumble on an iPhone Duo in Carryseed: closing the hinge, then tilting
-          </Link>
+          <div className="mt-shot">
+            <div className="mt-video">
+              <iframe src="https://www.youtube-nocookie.com/embed/OD_8J5LhfQ4" title="Use Carryseed to develop tweaks for iPhone Duo" loading="lazy" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowFullScreen></iframe>
+            </div>
+            <Link to="/tweaks/tumble/">Tumble</Link> on an iPhone Duo in Carryseed, and how it was made
+          </div>
         </section>
 
-        <h2>Watch it</h2>
-        <div className="mt-video">
-          <iframe src="https://www.youtube-nocookie.com/embed/OD_8J5LhfQ4" title="Use Carryseed to develop tweaks for iPhone Duo" loading="lazy" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowFullScreen></iframe>
-        </div>
         <h2>Making a tweak got much simpler</h2>
         <section className="mt-grid">
           <div className="mt-card"><h3>1. Open the page</h3><p>In <a href={CARRYSEED}>Carryseed</a>, an iPhone on your Mac, open the app and go to the page you want to be different.</p></div>

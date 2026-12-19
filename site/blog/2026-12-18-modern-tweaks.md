@@ -10,7 +10,9 @@ package source built in the open, and one tweak, Tumble.
 
 <!-- truncate -->
 
-![An iPhone Duo's inner screen: as the hinge closes, the Home Screen's icons move toward the crease](/tweaks/tumble/fold.gif)
+<div className="mt-video">
+  <iframe src="https://www.youtube-nocookie.com/embed/OD_8J5LhfQ4" title="Use Carryseed to develop tweaks for iPhone Duo" loading="lazy" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowFullScreen></iframe>
+</div>
 
 ## Why
 
