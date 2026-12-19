@@ -1,10 +1,10 @@
 ---
 title: "Set up the tools"
-description: "Xcode's iOS SDK is enough to build a tweak. Theos is optional, for when a tweak hooks a lot."
+description: "Xcode's iOS SDK is enough to build a tweak that hooks little. For hooks, add Theos."
 sidebar_position: 1
 ---
 
-Xcode's iOS SDK is enough to build a tweak. Theos is optional, for when a tweak hooks a lot.
+Xcode's iOS SDK is enough to build a tweak that hooks little. For hooks, add [Theos](theos.md).
 
 ## What you need
 
@@ -19,8 +19,8 @@ Xcode's iOS SDK is enough to build a tweak. Theos is optional, for when a tweak 
 - **Python 3**, only if you pack packages with this site's scripts. macOS's own
   `python3` (from the command line tools) is enough.
 
-That is the whole list for everything on this site. No Theos, no `dpkg` on the Mac, no
-`ldid`: `codesign`, which macOS has, signs the library.
+That is the whole list for Tumble and the technique notes. No `dpkg` on the Mac, no `ldid`:
+`codesign`, which macOS has, signs the library.
 
 ## Check it with a real build
 
@@ -67,28 +67,11 @@ codesign -f -s - MyTweak.dylib
 Keep the constructor that small: log, then return. What goes wrong when it does more is in
 [Do nothing in the constructor](../techniques/constructor.md).
 
-## Theos, when you want it
+## Or with Theos
 
-[Theos](https://theos.dev/) is the build system most tweaks use. Its Logos language turns
-
-```logos
-%hook SBIconView
-- (void)layoutSubviews { %orig; /* yours */ }
-%end
-```
-
-into the Objective-C runtime calls it stands for, and `make package` produces the `.deb`. It
-is worth installing when a tweak hooks many methods or when you work on an existing Theos
-project. Install it as [its own guide](https://theos.dev/docs/installation-macos) says, and
-build for rootless:
-
-```sh
-make package THEOS_PACKAGE_SCHEME=rootless FINALPACKAGE=1
-```
-
-The package it makes installs the same way as ours, on Carryseed or a device. We have not
-built this site's tweaks with Theos; Carryseed's own guide covers installing a Theos package
-([Developing tweaks](https://carryseed.com/docs/tweak-development/)).
+Most tweaks are built with [Theos](https://theos.dev/): its Logos language makes a hook
+three lines, and `make package` makes the `.deb`. If your tweak hooks methods, start there:
+[Set up Theos](theos.md), with an example built and installed step by step.
 
 ## Next
 

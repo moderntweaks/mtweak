@@ -20,6 +20,7 @@ Community: [Telegram](https://t.me/moderntweaks), [Discord](https://discord.gg/w
 | Path | What |
 | --- | --- |
 | `tweaks/NAME/` | A tweak: `NAME.m`, `NAME.plist` (where it loads), `control` (the package), `build.sh` |
+| `examples/NAME/` | Examples for the docs: `HelloIcons` is a Theos project |
 | `tools/mkdeb.py` | Packs a built tweak into a rootless `.deb`, with Python alone |
 | `tools/mkrepo.py` | Writes the package source (`Packages`, `Release`) from the packages |
 | `tools/mkmeta.py` | Writes what the site takes from the packages' `control` files |

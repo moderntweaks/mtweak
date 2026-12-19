@@ -11,7 +11,7 @@ was not tried.
 
 ## The short path
 
-1. [Set up the tools](setup/toolchain.md): Xcode's command line tools are enough.
+1. [Set up the tools](setup/toolchain.md): Xcode alone for a tweak that hooks little, [Theos](setup/theos.md) for hooks.
 2. [Set up Carryseed](setup/carryseed.md): a device on your Mac to install into, on the newest iOS, with no jailbreak.
 3. Build the example and watch it load: [A tweak is one file](techniques/one-file.md), then [the loop](techniques/loop.md).
 

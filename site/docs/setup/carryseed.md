@@ -1,7 +1,7 @@
 ---
 title: "Set up Carryseed for tweaks"
 description: "A device on your Mac to install tweaks into: the newest iOS, no jailbreak, and a command that tells you whether the tweak loaded."
-sidebar_position: 2
+sidebar_position: 3
 ---
 
 A device on your Mac to install tweaks into: the newest iOS, no jailbreak, and a command that tells you whether the tweak loaded.

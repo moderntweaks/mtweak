@@ -1,0 +1,9 @@
+Package: dev.mtweak.helloicons
+Name: HelloIcons
+Version: 0.0.1
+Architecture: iphoneos-arm
+Description: The Home Screen's icons, half see-through. An example for the Theos guide.
+Maintainer: Modern Tweaks
+Author: Modern Tweaks
+Section: Tweaks
+Depends: mobilesubstrate (>= 0.9.5000)

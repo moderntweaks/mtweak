@@ -51,7 +51,8 @@ export default function Home() {
 
         <h2>Start here</h2>
         <ul className="mt-list">
-          <li><Link to="/docs/setup/toolchain/">Set up the tools</Link><span>Xcode alone is enough to build a tweak; Theos if you want its conveniences.</span></li>
+          <li><Link to="/docs/setup/toolchain/">Set up the tools</Link><span>Xcode alone is enough for a tweak that hooks little.</span></li>
+          <li><Link to="/docs/setup/theos/">Set up Theos</Link><span>Logos hooks and <code>make package</code>, with an example built and installed step by step.</span></li>
           <li><Link to="/docs/setup/carryseed/">Set up Carryseed for tweaks</Link><span>A device on your Mac to install into, with the newest iOS and no jailbreak.</span></li>
           <li><Link to="/docs/background/how-tweaks-work/">How a tweak works</Link><span>What gets loaded where, by what, and why a filter file decides it.</span></li>
           <li><Link to="/docs/techniques/one-file/">A tweak is one file and a compiler</Link><span>The first of the technique notes.</span></li>

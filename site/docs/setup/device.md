@@ -1,7 +1,7 @@
 ---
 title: "A jailbroken device"
 description: "What a jailbroken iPhone or iPad needs for tweak work, and how a build gets onto it."
-sidebar_position: 3
+sidebar_position: 4
 ---
 
 What a jailbroken iPhone or iPad needs for tweak work, and how a build gets onto it.
