@@ -18,17 +18,13 @@ mtweak package            # a rootless and a RootHide .deb
 
 ## Get it
 
-:::note Not on npm yet
-The packages `mtweak` and `create-mtweak` are not published yet. Until they are, build the
-command from this repository (it needs [Bun](https://bun.sh) to build, and Node 20 or later to run):
-
 ```sh
-git clone https://github.com/moderntweaks/mtweak
-cd mtweak/cli
-bun install && bun run build
-npm link                  # puts `mtweak` on your PATH
+npm create mtweak MyTweak     # start a project without installing anything (or: bun create mtweak MyTweak)
+npm install -g mtweak         # the command itself, for build, install and package
 ```
-:::
+
+It is [`mtweak` on npm](https://www.npmjs.com/package/mtweak) and runs on Node 20 or later.
+Without installing, `npx mtweak ...` works in a project too.
 
 It builds with Xcode's iOS SDK, the same as [the toolchain page](setup/toolchain.md) describes.
 `mtweak doctor` says what is there and what is missing:
@@ -95,6 +91,7 @@ Builds, then gives the tweak to a [Carryseed device](setup/carryseed.md) with
 | `not loaded` | SpringBoard is up without it: check the filter and the library's arm64e slice. |
 | `crashed` | SpringBoard ended with it twice. Carryseed took the tweak out again; the last lines it printed are shown. |
 | `hung` | SpringBoard never came up. Carryseed took the tweak out again. |
+| `not restarted` | No SpringBoard came back. iOS restarts itself when SpringBoard crashes three times in about a minute (a second crashing tweak right after the first does it), and a Carryseed device then stops: start it again. |
 
 The command ends with status 1 for anything but `loaded`, so a script or an agent can tell.
 

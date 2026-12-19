@@ -12,6 +12,7 @@ const MEANS: Record<string, string> = {
   "not loaded": "SpringBoard is up without it. Check the filter's bundle and that the library has an arm64e slice.",
   crashed: "SpringBoard ended with it twice. The tweak was taken out again; `carryseed log previous=true` has the reason.",
   hung: "SpringBoard never came up. The tweak was taken out again; look at what the constructor waits for.",
+  "not restarted": "No SpringBoard came back. iOS restarts itself when SpringBoard crashes three times in about a minute: start the device again.",
 };
 
 export function install(p: Project, options: { deb?: boolean; device?: string; log?: boolean }): number {
