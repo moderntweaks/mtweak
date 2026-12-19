@@ -21,7 +21,7 @@ export default function Repo() {
         </div>
         <p>
           Opened on the device itself, the buttons add the source for you. By hand in Sileo: Sources, then +, and paste the
-          address. Tried with Sileo in Carryseed; not yet with Zebra.
+          address. Tried with Sileo in Carryseed, rootless and RootHide; not yet with Zebra.
         </p>
 
         <Risk />
