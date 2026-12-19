@@ -297,8 +297,9 @@ Open Notes: the first words are in capitals again, from a library compiled on th
 ```sh
 ssh -p 10022 root@127.0.0.1 'dpkg -r local.apelin.loudnotes'
 carryseed exec sh="rm -rf /var/jb/var/root/.ssh /var/root/key.pub"
-carryseed forward remove local=10022
 ```
+
+The forward to port 10022 ends when the device stops.
 
 ## What was tried, and what was not
 
