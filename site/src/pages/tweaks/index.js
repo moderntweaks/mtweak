@@ -16,9 +16,11 @@ export default function Tweaks() {
 
         <h2>Featured</h2>
         <section className="mt-demo mt-featured">
-          <Link to="/tweaks/tumble/" className="mt-shot" aria-label="Tumble">
-            <img src={useBaseUrl('/tweaks/tumble/fold.gif')} width="480" height="338" alt="An iPhone Duo's inner screen: as the hinge closes, the Home Screen's icons move toward the crease" />
-          </Link>
+          <div className="mt-shot">
+            <div className="mt-video">
+              <iframe src="https://www.youtube-nocookie.com/embed/OD_8J5LhfQ4" title="Use Carryseed to develop tweaks for iPhone Duo" loading="lazy" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowFullScreen></iframe>
+            </div>
+          </div>
           <div>
             <h3><Link to="/tweaks/tumble/">Tumble</Link></h3>
             <p>
