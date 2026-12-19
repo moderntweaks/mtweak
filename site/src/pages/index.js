@@ -2,7 +2,6 @@
 import React from 'react';
 import Layout from '@theme/Layout';
 import Link from '@docusaurus/Link';
-import useBaseUrl from '@docusaurus/useBaseUrl';
 
 const CARRYSEED = 'https://carryseed.com/';
 const IDROID = 'https://idroid.run/';

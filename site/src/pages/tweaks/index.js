@@ -2,7 +2,6 @@
 import React from 'react';
 import Layout from '@theme/Layout';
 import Link from '@docusaurus/Link';
-import useBaseUrl from '@docusaurus/useBaseUrl';
 import Risk from '../../components/Risk';
 import entries from '../../data/directory.json';
 
