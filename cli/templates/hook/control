@@ -1,0 +1,9 @@
+Package: __ID__
+Name: __NAME__
+Version: 0.0.1
+Architecture: iphoneos-arm64
+Section: Tweaks
+Maintainer: You
+Author: You
+Depends: mobilesubstrate, firmware (>= 15.0)
+Description: What __NAME__ does, in a line.

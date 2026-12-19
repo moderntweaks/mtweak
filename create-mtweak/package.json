@@ -1,0 +1,26 @@
+{
+  "name": "create-mtweak",
+  "version": "0.1.0",
+  "description": "Start an iOS tweak project: npm create mtweak. The same as `mtweak new`.",
+  "license": "MIT",
+  "homepage": "https://mtweak.dev/docs/cli/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/moderntweaks/mtweak.git",
+    "directory": "create-mtweak"
+  },
+  "type": "module",
+  "bin": {
+    "create-mtweak": "index.js"
+  },
+  "files": [
+    "index.js",
+    "README.md"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "mtweak": "^0.1.0"
+  }
+}

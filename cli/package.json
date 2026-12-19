@@ -1,0 +1,42 @@
+{
+  "name": "mtweak",
+  "version": "0.1.0",
+  "description": "Start, build, package and install an iOS tweak: one file or Theos, rootless and RootHide.",
+  "license": "MIT",
+  "homepage": "https://mtweak.dev/docs/cli/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/moderntweaks/mtweak.git",
+    "directory": "cli"
+  },
+  "bugs": "https://github.com/moderntweaks/mtweak/issues",
+  "keywords": [
+    "ios",
+    "tweak",
+    "theos",
+    "rootless",
+    "roothide",
+    "sileo",
+    "carryseed"
+  ],
+  "type": "module",
+  "bin": {
+    "mtweak": "dist/mtweak.js"
+  },
+  "files": [
+    "dist",
+    "templates",
+    "README.md"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "bun build src/main.ts --target node --outfile dist/mtweak.js && chmod +x dist/mtweak.js",
+    "test": "bun test",
+    "prepublishOnly": "bun run build && bun test"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0"
+  }
+}
