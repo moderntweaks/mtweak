@@ -9,6 +9,9 @@ These docs are for making tweaks on the iOS of today: what to install, what to k
 particular things are done. Every page says what it was run on, and says so when something
 was not tried.
 
+**New here? Do the tutorial: [Getting started: play with SpringBoard](getting-started.md).** It takes
+you from nothing to two working tweaks, with and without Theos.
+
 ## The short path
 
 1. [Set up the tools](setup/toolchain.md): Xcode alone for a tweak that hooks little, [Theos](setup/theos.md) for hooks.

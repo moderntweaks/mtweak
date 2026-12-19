@@ -63,6 +63,7 @@ export default {
         {
           title: 'Learn',
           items: [
+            { label: 'Getting started', to: '/docs/getting-started/' },
             { label: 'Set up', to: '/docs/setup/toolchain/' },
             { label: 'Background', to: '/docs/background/how-tweaks-work/' },
             { label: 'Techniques', to: '/docs/techniques/one-file/' },

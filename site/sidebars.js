@@ -2,6 +2,7 @@
 export default {
   docs: [
     'index',
+    'getting-started',
     { type: 'category', label: 'Set up', collapsed: false, items: ['setup/toolchain', 'setup/theos', 'setup/carryseed', 'setup/device'] },
     { type: 'category', label: 'Background', collapsed: false, items: ['background/how-tweaks-work', 'background/hooks', 'background/packages', 'background/words'] },
     {
