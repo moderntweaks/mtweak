@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: MIT
-// mkicons.swift: draws the source's and Tumble's icons into site/ (kept in the repository; run
-// again only to change them): swift tools/mkicons.swift
+// mkicons.swift: draws Tumble's icon into site/static (kept in the repository; run again only to
+// change it): swift tools/mkicons.swift. The site's logo and the source's icon are made from the
+// project's logo picture, not here.
 import AppKit
 
 func icon(_ path: String, top: NSColor, bottom: NSColor, turns: [CGFloat]) {
@@ -24,7 +25,5 @@ func icon(_ path: String, top: NSColor, bottom: NSColor, turns: [CGFloat]) {
   try! rep.representation(using: .png, properties: [:])!.write(to: URL(fileURLWithPath: path))
 }
 
-let blue = NSColor(srgbRed: 0.04, green: 0.42, blue: 1, alpha: 1), deep = NSColor(srgbRed: 0.02, green: 0.25, blue: 0.78, alpha: 1)
-icon("site/repo/CydiaIcon.png", top: blue, bottom: deep, turns: [0, -14, 9, -32])
-icon("site/tweaks/tumble/icon.png", top: NSColor(srgbRed: 1, green: 0.62, blue: 0.04, alpha: 1),
+icon("site/static/tweaks/tumble/icon.png", top: NSColor(srgbRed: 1, green: 0.62, blue: 0.04, alpha: 1),
      bottom: NSColor(srgbRed: 1, green: 0.22, blue: 0.37, alpha: 1), turns: [-8, -22, -38, -58])
