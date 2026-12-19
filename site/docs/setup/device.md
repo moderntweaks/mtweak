@@ -17,7 +17,7 @@ welcome: [open an issue](https://github.com/moderntweaks/mtweak/issues).
 - **A rootless jailbreak.** Which one depends on the device and its iOS version; the ones in
   use for iOS 15 and later are rootless. This site has no advice on jailbreaking a device and
   no links to tools for it.
-- **A package manager**, [Sileo](https://getsileo.app/) or Zebra. The jailbreak usually installs one.
+- **A package manager**, [Sileo](https://getsileo.app/), Zebra or [Irisin](https://github.com/Lakr233/Irisin). The jailbreak usually installs one.
 - **A tweak loader**: ElleKit on most current jailbreaks. Packages ask for it as `mobilesubstrate`.
 - **OpenSSH**, from the package manager, if you want to install from your Mac.
 

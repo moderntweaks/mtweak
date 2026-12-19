@@ -9,7 +9,7 @@ A device on your Mac to install tweaks into: the newest iOS, no jailbreak, and a
 [Carryseed](https://carryseed.com/) runs the user space of an unmodified iOS on an Apple
 Silicon Mac. Its kernel is its own, so there is nothing to jailbreak: packages, a tweak
 loader and a root shell are settings. This page is the short version for tweak work, tried
-with Carryseed 0.9.3; Carryseed's guides have the rest.
+with Carryseed 0.9.3 and 0.10; Carryseed's guides have the rest.
 
 ## What you need
 
@@ -36,7 +36,7 @@ In Carryseed's **Settings** (Command-comma):
 | Where | What | Why |
 | --- | --- | --- |
 | **General** | **Develop on this device** | Lets the `carryseed` command put files into this device's iOS, run programs in it, install tweaks and read logs. |
-| **Packages** | **Rootless**, with **Tweaks** on | Installs Sileo and the Procursus packages under `/var/jb`, and lets a loader put tweaks into SpringBoard and apps. |
+| **Packages** | **Rootless**, with **Tweaks** on | Installs the Irisin package manager (Sileo before Carryseed 0.10) and the Procursus packages under `/var/jb`, and lets a loader put tweaks into SpringBoard and apps. |
 | **Agents** | **Let agents see devices' screens** and **Let agents control devices** | The `carryseed` command works through this service, whether you type it or a coding agent does. |
 
 Restart the device (the Packages tab offers **Restart iOS**).
@@ -84,7 +84,7 @@ carryseed log match=Tumble
 ```
 
 A package installs the same way (`carryseed tweak install file=Some.deb`), and so does
-anything from a source: open Sileo on the device and add
+anything from a source: open Irisin (or Sileo) on the device and add
 [`https://mtweak.dev/repo/`](/repo/).
 
 ## Let an agent do it
@@ -105,5 +105,6 @@ the screen, read the log and try again ([Agents](https://carryseed.com/docs/agen
 
 ## Next
 
-[The loop: build, install, look](../techniques/loop.md), and the full guide:
+[The loop: build, install, look](../techniques/loop.md), the tools that run on the device
+itself ([Tools on the device](tools.md)), and the full guide:
 [Developing tweaks](https://carryseed.com/docs/tweak-development/).
