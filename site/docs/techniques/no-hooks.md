@@ -1,6 +1,11 @@
-title: Move views, leave the layout alone
-summary: Find the views, set their transforms, put them back. A tweak that hooks nothing has far less to break on the next iOS.
 ---
+title: "Move views, leave the layout alone"
+description: "Find the views, set their transforms, put them back. A tweak that hooks nothing has far less to break on the next iOS."
+sidebar_position: 3
+---
+
+Find the views, set their transforms, put them back. A tweak that hooks nothing has far less to break on the next iOS.
+
 Hooks are how tweaks change behavior, and every hook is a bet that a private method keeps its name, its arguments and its meaning. Visual tweaks often do not need to make that bet. The Home Screen is a tree of views; a tweak living in SpringBoard can walk it.
 
 Tumble finds icons by class name and touches one property:

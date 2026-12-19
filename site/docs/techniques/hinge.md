@@ -1,6 +1,11 @@
-title: Reading the hinge without needing its SDK
-summary: Look the hinge API up at run time, and one binary serves devices that fold and devices that do not.
 ---
+title: "Reading the hinge without needing its SDK"
+description: "Look the hinge API up at run time, and one binary serves devices that fold and devices that do not."
+sidebar_position: 4
+---
+
+Look the hinge API up at run time, and one binary serves devices that fold and devices that do not.
+
 On an iPhone Duo, UIKit reports the hinge through `UIHingeInteraction` (iOS 27.1): add one to a view and its handler is called as the angle changes. A tweak that links against that class loads only where it exists. Looked up at run time, the same binary loads on iOS 15 and simply has no hinge there:
 
 ```objc

@@ -1,0 +1,83 @@
+// SPDX-License-Identifier: MIT
+import { themes as prismThemes } from 'prism-react-renderer';
+
+const github = 'https://github.com/moderntweaks/mtweak';
+
+export default {
+  title: 'Modern Tweaks',
+  tagline: 'Tweaks for the iOS of today: how to make them, a package source built in the open, and a directory.',
+  favicon: 'favicon.svg',
+  url: 'https://mtweak.dev',
+  baseUrl: '/',
+  trailingSlash: true,
+  onBrokenLinks: 'throw',
+  onBrokenAnchors: 'warn',
+  markdown: { format: 'detect', hooks: { onBrokenMarkdownLinks: 'throw' } },
+  i18n: { defaultLocale: 'en', locales: ['en'] },
+  presets: [
+    [
+      'classic',
+      {
+        docs: { sidebarPath: './sidebars.js', editUrl: `${github}/edit/main/site/` },
+        blog: {
+          showReadingTime: true,
+          blogSidebarTitle: 'All posts',
+          blogSidebarCount: 'ALL',
+          feedOptions: { type: ['rss', 'atom'], xslt: true },
+          onInlineAuthors: 'ignore',
+          onUntruncatedBlogPosts: 'ignore',
+        },
+        theme: { customCss: './src/css/custom.css' },
+      },
+    ],
+  ],
+  themeConfig: {
+    colorMode: { respectPrefersColorScheme: true },
+    metadata: [{ name: 'description', content: 'How tweaks are made for current iOS, a package source built in the open, and a directory of open-source tweaks.' }],
+    navbar: {
+      title: 'Modern Tweaks',
+      logo: { alt: '', src: 'favicon.svg' },
+      items: [
+        { type: 'docSidebar', sidebarId: 'docs', position: 'left', label: 'Docs' },
+        { to: '/repo/', label: 'Source', position: 'left' },
+        { to: '/directory/', label: 'Directory', position: 'left' },
+        { to: '/blog/', label: 'Blog', position: 'left' },
+        { href: 'https://carryseed.com/', label: 'Carryseed', position: 'right' },
+        { href: github, label: 'GitHub', position: 'right' },
+      ],
+    },
+    footer: {
+      style: 'dark',
+      links: [
+        {
+          title: 'Learn',
+          items: [
+            { label: 'Set up', to: '/docs/setup/toolchain/' },
+            { label: 'Background', to: '/docs/background/how-tweaks-work/' },
+            { label: 'Techniques', to: '/docs/techniques/one-file/' },
+          ],
+        },
+        {
+          title: 'Tweaks',
+          items: [
+            { label: 'The package source', to: '/repo/' },
+            { label: 'Tumble', to: '/tweaks/tumble/' },
+            { label: 'Directory', to: '/directory/' },
+          ],
+        },
+        {
+          title: 'More',
+          items: [
+            { label: 'Carryseed: develop and preview on a Mac', href: 'https://carryseed.com/' },
+            { label: 'iDroid: iOS on Android', href: 'https://idroid.run/' },
+            { label: 'Blog', to: '/blog/' },
+            { label: 'GitHub', href: github },
+          ],
+        },
+      ],
+      copyright:
+        'Modern Tweaks is an independent project under the MIT license, not affiliated with or endorsed by Apple or the iDroid project. iOS, iPhone and iPad are trademarks of Apple Inc.',
+    },
+    prism: { theme: prismThemes.github, darkTheme: prismThemes.dracula, additionalLanguages: ['bash', 'objectivec', 'makefile'] },
+  },
+};

@@ -3,10 +3,11 @@
 [mtweak.dev](https://mtweak.dev/): how tweaks are made for the iOS of today, a package source
 built in the open, and a directory of open-source tweaks.
 
-- **Learn** (`content/learn/`): short notes, each from something built and run.
+- **Docs** (`site/docs/`): setting up, the background, and technique notes, each from something
+  built and run. **Blog** in `site/blog/`.
 - **Source** (`https://mtweak.dev/repo/`): add it in Sileo or Zebra. Every package is built by
   CI from `tweaks/` in this repository.
-- **Directory** (`content/directory.json`): open-source tweaks, where to get them, and what we
+- **Directory** (`site/src/data/directory.json`): open-source tweaks, where to get them, and what we
   saw when we tried them.
 
 Develop and preview with [Carryseed](https://carryseed.com/) (iOS's user space on an Apple
@@ -19,17 +20,20 @@ Silicon Mac); run on Carryseed, on [iDroid](https://idroid.run/), and on jailbro
 | `tweaks/NAME/` | A tweak: `NAME.m`, `NAME.plist` (where it loads), `control` (the package), `build.sh` |
 | `tools/mkdeb.py` | Packs a built tweak into a rootless `.deb`, with Python alone |
 | `tools/mkrepo.py` | Writes the package source (`Packages`, `Release`) from the packages |
-| `tools/mksite.py` | Builds the site from `content/` and `site/` |
+| `tools/mkmeta.py` | Writes what the site takes from the packages' `control` files |
+| `site/` | The site, [Docusaurus](https://docusaurus.io/): `docs/`, `blog/`, pages in `src/pages/`, files served as they are in `static/` |
 | `tools/build.sh` | All of it, into `build/` |
 
 ## Build
 
-Xcode (for the iOS SDK) and Python 3:
+Xcode (for the iOS SDK), Python 3, and Node 20 or later for the site:
 
 ```sh
 tools/build.sh
 python3 -m http.server --directory build/site 4173
 ```
+
+To work on the site alone: `cd site && npm ci && npm start`.
 
 Install a tweak on a Carryseed device while you work on it:
 

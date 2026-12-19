@@ -1,6 +1,11 @@
-title: Do nothing in the constructor
-summary: A constructor runs under dyld's lock, before the app exists. Waiting for anything there can hang the Home Screen for good.
 ---
+title: "Do nothing in the constructor"
+description: "A constructor runs under dyld's lock, before the app exists. Waiting for anything there can hang the Home Screen for good."
+sidebar_position: 2
+---
+
+A constructor runs under dyld's lock, before the app exists. Waiting for anything there can hang the Home Screen for good.
+
 The first version of a motion-driven tweak usually starts CoreMotion in its constructor. On some systems that tweak never finishes loading, and neither does SpringBoard: the process runs, takes no CPU, and answers nothing. No crash, no log.
 
 What happens: a constructor runs on the main thread while dyld still holds its lock, because the library is in the middle of being loaded. If the constructor waits for another thread, and that thread needs anything from dyld (looking up a symbol, loading a framework lazily, formatting a log line that names an image), the two wait for each other forever.

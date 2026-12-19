@@ -1,0 +1,77 @@
+/* SPDX-License-Identifier: MIT */
+:root {
+  --ifm-color-primary: #0a5fe0;
+  --ifm-color-primary-dark: #0956ca;
+  --ifm-color-primary-darker: #0851be;
+  --ifm-color-primary-darkest: #07439d;
+  --ifm-color-primary-light: #1a6df2;
+  --ifm-color-primary-lighter: #2975f3;
+  --ifm-color-primary-lightest: #518ff5;
+  --ifm-background-color: #fbfbfd;
+  --ifm-navbar-background-color: #fbfbfd;
+  --ifm-code-font-size: 92%;
+  --ifm-footer-background-color: #12141a;
+  --mt-screen: #e9eef6;
+  --mt-risk: #fff6e5;
+  --mt-risk-line: #f0c36d;
+}
+
+[data-theme='dark'] {
+  --ifm-color-primary: #6aa8ff;
+  --ifm-color-primary-dark: #4c96ff;
+  --ifm-color-primary-darker: #3d8dff;
+  --ifm-color-primary-darkest: #0f72ff;
+  --ifm-color-primary-light: #88baff;
+  --ifm-color-primary-lighter: #97c3ff;
+  --ifm-color-primary-lightest: #c4ddff;
+  --ifm-background-color: #0d0d10;
+  --ifm-navbar-background-color: #0d0d10;
+  --ifm-footer-background-color: #08080a;
+  --mt-screen: #1d222c;
+  --mt-risk: #2a2212;
+  --mt-risk-line: #7a5a1c;
+}
+
+.mt-page { max-width: 1040px; margin: 0 auto; padding: 2.2rem 1.2rem 4rem; }
+.mt-page h1 { font-size: clamp(2rem, 5.2vw, 3.1rem); line-height: 1.1; letter-spacing: -0.025em; }
+.mt-page h2 { margin-top: 2.4rem; }
+.mt-lead { font-size: 1.2rem; color: var(--ifm-color-emphasis-700); max-width: 44em; }
+.mt-actions { display: flex; flex-wrap: wrap; gap: 12px; margin: 1.4rem 0; }
+.mt-meta { color: var(--ifm-color-emphasis-600); font-size: 0.92rem; }
+.mt-grid { display: grid; gap: 16px; grid-template-columns: repeat(3, 1fr); }
+.mt-grid.two { grid-template-columns: repeat(2, 1fr); }
+.mt-grid.five { grid-template-columns: repeat(5, 1fr); }
+.mt-card { background: var(--ifm-card-background-color); border: 1px solid var(--ifm-color-emphasis-200); border-radius: 18px; padding: 20px; color: inherit; display: block; }
+a.mt-card:hover { text-decoration: none; border-color: var(--ifm-color-primary); color: inherit; }
+.mt-card h3 { margin: 0 0 0.3em; }
+.mt-card p { margin: 0; color: var(--ifm-color-emphasis-700); font-size: 0.96rem; }
+.mt-card p + p { margin-top: 0.6em; }
+.mt-card .mt-links { display: flex; gap: 18px; flex-wrap: wrap; }
+.mt-risk { background: var(--mt-risk); border: 1px solid var(--mt-risk-line); border-radius: 16px; padding: 18px 20px; margin: 2em 0; }
+.mt-risk h3 { margin: 0; }
+.mt-risk p { margin: 0.5em 0 0; font-size: 0.96rem; }
+.mt-address code { font-size: 1.1rem; padding: 10px 16px; border-radius: 12px; display: inline-block; overflow-wrap: anywhere; }
+.mt-list { list-style: none; padding: 0; margin: 0; border-top: 1px solid var(--ifm-color-emphasis-200); }
+.mt-list li { padding: 14px 0; border-bottom: 1px solid var(--ifm-color-emphasis-200); }
+.mt-list a { font-weight: 600; font-size: 1.08rem; }
+.mt-list span { display: block; color: var(--ifm-color-emphasis-700); font-size: 0.96rem; }
+.mt-shot { margin: 0; text-align: center; color: var(--ifm-color-emphasis-600); font-size: 0.9rem; }
+.mt-shot img { display: block; width: 100%; height: auto; border-radius: 22px; border: 1px solid var(--ifm-color-emphasis-200); margin-bottom: 8px; }
+.mt-shot.phone img { max-width: 300px; margin-left: auto; margin-right: auto; }
+.mt-hero { display: grid; grid-template-columns: 1fr 1.15fr; gap: 40px; align-items: center; }
+.mt-demo { display: grid; grid-template-columns: 1.9fr 1fr; gap: 26px; align-items: center; }
+
+.mt-art { display: block; width: 100%; height: auto; }
+.mt-art .screen { fill: var(--mt-screen); }
+.mt-art .icon { transform-box: fill-box; transform-origin: center; animation: mt-tumble 4.6s cubic-bezier(0.5, 0, 0.3, 1) infinite alternate; }
+@keyframes mt-tumble { 0%, 18% { transform: none; } 82%, 100% { transform: var(--to); } }
+@media (prefers-reduced-motion: reduce) { .mt-art .icon { animation: none; transform: var(--to); } }
+.mt-effect { margin: 0; padding: 12px; }
+.mt-effect figcaption { font-size: 0.86rem; color: var(--ifm-color-emphasis-700); margin-top: 8px; }
+.mt-effect strong { display: block; color: var(--ifm-font-color-base); font-size: 1rem; }
+
+@media (max-width: 820px) {
+  .mt-hero, .mt-demo, .mt-grid, .mt-grid.two { grid-template-columns: 1fr; }
+  .mt-grid.five { grid-template-columns: repeat(2, 1fr); }
+  .mt-hero { gap: 22px; }
+}

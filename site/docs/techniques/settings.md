@@ -1,6 +1,11 @@
-title: Settings that need no one else
-summary: A page in the Settings app depends on PreferenceLoader keeping up with iOS. A panel of your own does not.
 ---
+title: "Settings that need no one else"
+description: "A page in the Settings app depends on PreferenceLoader keeping up with iOS. A panel of your own does not."
+sidebar_position: 6
+---
+
+A page in the Settings app depends on PreferenceLoader keeping up with iOS. A panel of your own does not.
+
 The usual home for a tweak's settings is a page in the Settings app, added by PreferenceLoader from a plist the package installs. It is the right default where it works. It is also one more thing between your tweak and a new iOS: in our checks on iOS 27.2.1, PreferenceLoader loaded into Settings and no page appeared.
 
 So Tumble ships the plist for systems where the page shows, and does not depend on it. Its settings are a small panel drawn by the tweak itself, opened with three taps on the Home Screen:

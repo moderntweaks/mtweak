@@ -1,6 +1,11 @@
-title: The loop: build, install, look
-summary: With Carryseed a tweak's whole test loop is three commands on a Mac, on the newest iOS, with no device at risk.
 ---
+title: "The loop: build, install, look"
+description: "With Carryseed a tweak's whole test loop is three commands on a Mac, on the newest iOS, with no device at risk."
+sidebar_position: 7
+---
+
+With Carryseed a tweak's whole test loop is three commands on a Mac, on the newest iOS, with no device at risk.
+
 [Carryseed](https://carryseed.com/) runs iOS's user space on an Apple Silicon Mac. For tweak work its point is the loop: no jailbreak to wait for, no device to restore when SpringBoard will not start, and every sensor is a command.
 
 ```sh
@@ -20,7 +25,7 @@ carryseed hinge angle=95        # an iPhone Duo, part closed
 carryseed screen out=now.png
 ```
 
-Because each step is a command, a coding agent can run the loop too: change the file, install, take a picture, read the log, try again. Carryseed ships a skill that teaches one how ([Agents](https://carryseed.com/docs/agents)).
+Because each step is a command, a coding agent can run the loop too: change the file, install, take a picture, read the log, try again. Carryseed ships a skill that teaches one how ([Agents](https://carryseed.com/docs/agents/)).
 
 ## What it does not tell you
 
