@@ -6,22 +6,27 @@ import Risk from '../components/Risk';
 import packages from '../data/packages.json';
 
 const SOURCE = 'https://mtweak.dev/repo/';
+// Irisin's link: irisin://repository/add?url=… (the address percent-encoded).
+const IRISIN = `irisin://repository/add?url=${encodeURIComponent(SOURCE)}`;
 const GITHUB = 'https://github.com/moderntweaks/mtweak';
 
 export default function Repo() {
   return (
-    <Layout title="Source" description="The Modern Tweaks package source for Sileo and Zebra, and how its packages are built.">
+    <Layout title="Source" description="The Modern Tweaks package source for Irisin, Sileo and Zebra, and how its packages are built.">
       <main className="mt-page">
         <h1>The package source</h1>
-        <p className="mt-lead">Add this address in Sileo, Zebra or any package manager that reads APT sources:</p>
+        <p className="mt-lead">Add this address in Irisin, Sileo, Zebra or any package manager that reads APT sources:</p>
         <p className="mt-address"><code>{SOURCE}</code></p>
         <div className="mt-actions">
-          <a className="button button--primary button--lg" href={`sileo://source/${SOURCE}`}>Add to Sileo</a>
+          <a className="button button--primary button--lg" href={IRISIN}>Add to Irisin</a>
+          <a className="button button--secondary button--lg" href={`sileo://source/${SOURCE}`}>Add to Sileo</a>
           <a className="button button--secondary button--lg" href={`zbra://sources/add/${SOURCE}`}>Add to Zebra</a>
         </div>
         <p>
-          Opened on the device itself, the buttons add the source for you. By hand in Sileo: Sources, then +, and paste the
-          address. Tried with Sileo in Carryseed, rootless and RootHide; not yet with Zebra.
+          Opened on the device itself, a button opens the package manager with the source ready to add. Irisin is the
+          package manager of a new device in Carryseed; its button was tried there, with Irisin open and closed. By hand in
+          Sileo: Sources, then +, and paste the address. The Sileo 2.5.1 of RootHide's source answers its button with
+          "Invalid URL": add the address by hand there. Not yet tried with Zebra.
         </p>
 
         <Risk />

@@ -24,7 +24,7 @@ A glossary: the names you meet in tweak development, each in a sentence or two.
 - **RootHide**: A layout that keeps the added tree in a folder with a random name and loads tweaks only into the apps the user picks. Its packages are `iphoneos-arm64e`; rootless ones do not install there.
 - **Procursus**: The collection of Unix packages (apt, dpkg, a shell, tools) that rootless systems are bootstrapped from.
 - **dpkg, apt**: Debian's package tools, as used on jailbroken iOS: `dpkg` installs a `.deb`, `apt` fetches from sources and resolves dependencies.
-- **Sileo, Zebra**: Package managers with an interface, on top of apt sources.
+- **Irisin, Sileo, Zebra**: Package managers with an interface, on top of apt sources.
 - **Source (repo)**: A web folder with a `Packages` index and `.deb` files that a package manager reads.
 - **Depiction**: The page a package manager shows for a package.
 - **PreferenceLoader**: A tweak in the Settings app that adds other tweaks' settings pages from plists.
