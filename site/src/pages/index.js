@@ -16,10 +16,12 @@ export default function Home() {
             <h1>Tweaks for the iOS of today.</h1>
             <p className="mt-lead">
               Modern Tweaks is a place to learn how tweaks are made now, a package source built in the open, and a directory of
-              tweaks worth knowing. Develop on the newest iOS without waiting for a jailbreak; ship to the devices that have one.
+              tweaks worth knowing. Develop on the newest iOS without waiting for a jailbreak, by hand or by telling a coding agent
+              what you want changed; ship to the devices that have a jailbreak.
             </p>
             <div className="mt-actions">
-              <Link className="button button--primary button--lg" to="/docs/getting-started/">Start developing</Link>
+              <Link className="button button--primary button--lg" to="/docs/agent/">Make one with a sentence</Link>
+              <Link className="button button--secondary button--lg" to="/docs/getting-started/">Start developing</Link>
               <Link className="button button--secondary button--lg" to="/repo/">Add the source</Link>
             </div>
           </div>
@@ -28,6 +30,19 @@ export default function Home() {
             Tumble on an iPhone Duo in Carryseed: closing the hinge, then tilting
           </Link>
         </section>
+
+        <h2>Say it, get a tweak</h2>
+        <section className="mt-grid">
+          <div className="mt-card"><h3>1. Open the page</h3><p>In <a href={CARRYSEED}>Carryseed</a>, an iPhone on your Mac, open the app and go to the page you want to be different.</p></div>
+          <div className="mt-card"><h3>2. Say what you want</h3><p>"Make today's circle blue and hide the search button." Your coding agent, with the mtweak skill, looks into the running app, writes the hook and installs it.</p></div>
+          <div className="mt-card"><h3>3. Look, and say more</h3><p>The change is on the screen a minute or two later, and a package for jailbroken devices is in the folder. Not right? Say what is off.</p></div>
+        </section>
+        <pre className="mt-code"><code>npx mtweak skill install{'\n'}npx mtweak setup</code></pre>
+        <p className="mt-note">
+          No Objective-C needed to start: <Link to="/docs/agent/">how it works, and how far it goes</Link>. We gave an agent ten
+          one-sentence tasks; six came out whole, three in part, one not at all. This is for fun and for learning: what comes
+          out is an experiment, with no warranty. Try it in Carryseed, and read the one file before it goes onto a phone.
+        </p>
 
         <h2>What is here</h2>
         <section className="mt-grid">
@@ -38,7 +53,7 @@ export default function Home() {
 
         <h2>One workflow, three places to run</h2>
         <section className="mt-grid">
-          <div className="mt-card"><h3>Develop and preview</h3><p><a href={CARRYSEED}>Carryseed</a> runs iOS's user space on an Apple Silicon Mac. Install a tweak with one command, tilt, shake and fold the device with others, and let a coding agent run the loop.</p></div>
+          <div className="mt-card"><h3>Develop and preview</h3><p><a href={CARRYSEED}>Carryseed</a> runs iOS's user space on an Apple Silicon Mac. Install a tweak with one command, tilt, shake and fold the device with others, or let a coding agent do all of it.</p></div>
           <div className="mt-card"><h3>Carry it with you</h3><p><a href={IDROID}>iDroid</a>, which Carryseed comes from, runs the same iOS on Android phones and takes the same rootless packages. We have not tried this source there yet.</p></div>
           <div className="mt-card"><h3>Ship it</h3><p>Jailbroken iPhones and iPads add the source in Sileo or Zebra. Packages are rootless, with a RootHide kind beside them, built for iOS 15 and later.</p></div>
         </section>
@@ -52,6 +67,8 @@ export default function Home() {
         <h2>Start here</h2>
         <ul className="mt-list">
           <li><Link to="/docs/getting-started/">Getting started: play with SpringBoard</Link><span>A first hour: two small tweaks for the Home Screen, with and without Theos, and how to choose.</span></li>
+          <li><Link to="/docs/agent/">A tweak from a sentence</Link><span>Open the page, tell your coding agent what to change, and what we saw it manage.</span></li>
+          <li><Link to="/docs/cli/">The mtweak command</Link><span><code>npx mtweak new</code>, <code>install</code>, <code>package</code>, and <code>inspect</code> to look into a running app.</span></li>
           <li><Link to="/docs/setup/toolchain/">Set up the tools</Link><span>Xcode alone is enough for a tweak that hooks little.</span></li>
           <li><Link to="/docs/setup/theos/">Set up Theos</Link><span>Logos hooks and <code>make package</code>, with an example built and installed step by step.</span></li>
           <li><Link to="/docs/setup/carryseed/">Set up Carryseed for tweaks</Link><span>A device on your Mac to install into, with the newest iOS and no jailbreak.</span></li>
