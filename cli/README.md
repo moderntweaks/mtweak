@@ -4,7 +4,7 @@ Start, build, package and install an iOS tweak: one file or [Theos](https://theo
 and RootHide packages from the one build, installed into a [Carryseed](https://carryseed.com) device.
 
 ```sh
-npm install -g mtweak     # or start with: npm create mtweak MyTweak
+npx mtweak new MyTweak    # nothing to install; or: npm install -g mtweak
 
 mtweak new MyTweak        # a project from a template: reach, hook or theos
 cd MyTweak
