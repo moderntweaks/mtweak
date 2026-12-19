@@ -1,7 +1,7 @@
 {
   "name": "mtweak",
-  "version": "0.1.0",
-  "description": "Start, build, package and install an iOS tweak: one file or Theos, rootless and RootHide.",
+  "version": "0.2.0",
+  "description": "Make an iOS tweak: start, build, package, install into Carryseed, and look into the app in front. One file or Theos, rootless and RootHide.",
   "license": "MIT",
   "homepage": "https://mtweak.dev/docs/cli/",
   "repository": {
@@ -26,13 +26,14 @@
   "files": [
     "dist",
     "templates",
+    "skill",
     "README.md"
   ],
   "engines": {
     "node": ">=20"
   },
   "scripts": {
-    "build": "bun build src/main.ts --target node --outfile dist/mtweak.js && chmod +x dist/mtweak.js",
+    "build": "bun build src/main.ts --target node --outfile dist/mtweak.js && chmod +x dist/mtweak.js && sh helper/build.sh",
     "test": "bun test",
     "prepublishOnly": "bun run build && bun test"
   },

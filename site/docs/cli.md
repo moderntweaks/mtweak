@@ -16,6 +16,15 @@ mtweak install            # build it, put it into a Carryseed device, say how it
 mtweak package            # a rootless and a RootHide .deb
 ```
 
+And for finding what to change, in the app that is in front on the device:
+
+```sh
+mtweak inspect --text "No Notes"     # which view shows this, and who owns it
+mtweak classes ICToolbarSummaryView  # what that class can do: the methods to hook
+```
+
+With [the skill](agent.md), a coding agent does all of it from a sentence.
+
 ## Get it
 
 Nothing to install: `npx` runs it straight from npm.
@@ -54,15 +63,17 @@ ok      Tweaks on the device  PreferenceLoader
 ## Start: `mtweak new`
 
 ```sh
-mtweak new [NAME] [--template reach|hook|theos] [--id dev.you.name] [--bundle com.apple.springboard] [--dir FOLDER] [--yes]
+mtweak new [NAME] [--template reach|hook|app|theos] [--id dev.you.name] [--bundle com.apple.springboard | --front] [--dir FOLDER] [--yes]
 ```
 
 It asks for what you leave out; `--yes` takes the defaults instead of asking.
+`--front` makes it a tweak for the app that is in front on the Carryseed device.
 
 | Template | What you get | Needs |
 | --- | --- | --- |
 | `reach` | One `.m` file that finds the views on screen, logs their classes and changes some. No hooks. | Xcode |
 | `hook` | One `.m` file that replaces a method with the Objective-C runtime and calls the original. | Xcode |
+| `app` | One `.m` file for an app, empty but for the helpers a hook needs (`hook`, `hookClass`, `viewsOfClass`). | Xcode |
 | `theos` | A `Makefile` and a `Tweak.x` with the same hook in Logos. | Xcode and [Theos](setup/theos.md) |
 
 Every project has the tweak's filter (`NAME.plist`, the app it loads into), the package's
@@ -108,6 +119,10 @@ Builds, then gives the tweak to a [Carryseed device](setup/carryseed.md) with
 
 The command ends with status 1 for anything but `loaded`, so a script or an agent can tell.
 
+A tweak for an app ends that app. `mtweak install` opens it again and says `loaded`,
+`not loaded` or `crashed` for it, with what the tweak logged. The app is back at its first
+page. After a tweak for SpringBoard the device comes up locked, and the command swipes it open.
+
 - `--log` also shows what the tweak logged (the lines with its name in them).
 - `--deb` installs the rootless package instead of the two loose files, as a user would get it.
 - `--device NAME` picks the device when more than one runs.
@@ -115,6 +130,85 @@ The command ends with status 1 for anything but `loaded`, so a script or an agen
 The device has to be rootless with **Develop** on. On a RootHide device only packages install:
 make them with `mtweak package` and install the `arm64e` one with `carryseed tweak install`.
 On a jailbroken device, install the package [yourself](setup/device.md).
+
+## Look into an app: `mtweak setup`, `inspect`, `classes`
+
+These three answer the question a tweak starts with: which class draws that, and what can I
+hook on it? They ask the app itself, running in a [Carryseed device](setup/carryseed.md).
+
+```sh
+mtweak setup
+```
+
+Once a device: ElleKit, and a small helper tweak (MTweakAgent) that goes into every app and
+answers the other two. SpringBoard has it at once; an app has it from its next start.
+
+```sh
+mtweak inspect [--text TEXT | --at X,Y | --class NAME] [--all] [--json] [--bundle ID] [--device NAME]
+```
+
+The views of the app in front. Each line is a view: its class (and the UIKit class it is a
+kind of), its position in the numbers `carryseed` taps with, its text, the view controller
+that owns it, and the actions and gestures the app put on it. Containers that say nothing
+are folded (`…3` is three of them).
+
+```text
+com.apple.mobilenotes  383 views in 3 windows; positions are carryseed's (1568x1103), 1.65 a point
+
+window ICWindow level 0
+controllers:
+  ICMainSplitViewController
+    UINavigationController
+      ICNoteBrowseViewController
+...
+        …3 _UINavigationBarHostedViewContainer  (UIView)  0,40 561x96
+          …2 ICToolbarSummaryView  (UICollectionReusableView)  132,76 297x36
+            …1 UILabel  132,82 106x30  "No Notes"  id note count label
+```
+
+- `--text` gives the views with that text, each with the way down to it from its window.
+  Where no view holds the text (a page drawn by SwiftUI, an icon's name), it gives the views
+  at the place where `carryseed screen` reads the text.
+- `--at X,Y` gives the views at a position, the smallest first.
+- `--class` gives the views or controllers with that in their class name.
+- `--all` leaves nothing out; `--json` is the helper's answer as it came.
+
+```sh
+mtweak classes NAME [--method TEXT] [--ivars] [--json] [--bundle ID] [--device NAME]
+```
+
+A class by its exact name, as it is in the running app: superclasses, protocols, properties
+and methods, each method written as you would declare it.
+
+```text
+ICNoteBrowseViewController  in MobileNotes, loaded in com.apple.mobilenotes
+  : ICNoteResultsViewController : ICBaseViewController : ICNAViewController : UIViewController : UIResponder : NSObject
+
+instance methods
+  - (void)viewDidAppear:(BOOL)a1
+  - (void)viewDidLayoutSubviews
+  - (void)viewDidLoad
+```
+
+A name that is no class is a search: the classes with that text in their name.
+`--method TEXT` alone finds the classes that have a method like that; with a class, it
+narrows the class's list.
+
+What these read is what the app's own process has loaded, through UIKit and the Objective-C
+runtime, on your device, when you ask. Nothing of it is kept or shipped. Apps written
+without UIKit and app extensions do not answer; pure Swift functions are not listed (see
+[the skill's notes on SwiftUI](agent.md#what-it-cannot-do)).
+
+## The skill: `mtweak skill`
+
+```sh
+mtweak skill                 # print it
+mtweak skill install         # save it for each coding agent this Mac has (Claude Code, Codex, Cursor, Gemini)
+mtweak skill install --for claude
+mtweak skill install --dir FOLDER
+```
+
+[A tweak from a sentence](agent.md) says what it is for.
 
 ## Pack: `mtweak package`
 

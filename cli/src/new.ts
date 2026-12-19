@@ -10,6 +10,7 @@ import { bold, cyan, dim, say } from "./run";
 export const TEMPLATES: Record<string, string> = {
   reach: "One file, Xcode alone: find what is on screen and change it. No hooks.",
   hook: "One file, Xcode alone: replace a method with the Objective-C runtime.",
+  app: "One file, Xcode alone: an empty tweak for an app, with the helpers a hook needs.",
   theos: "A Theos project: hooks written in Logos (needs Theos).",
 };
 

@@ -2,6 +2,7 @@
 // mtweak install: build, hand the tweak to a Carryseed device, and say how it went.
 import { copyFileSync } from "node:fs";
 import { join } from "node:path";
+import { alive } from "./agent";
 import { build } from "./build";
 import { pack } from "./package";
 import { Problem, type Project, filter } from "./project";
@@ -15,7 +16,53 @@ const MEANS: Record<string, string> = {
   "not restarted": "No SpringBoard came back. iOS restarts itself when SpringBoard crashes three times in about a minute: start the device again.",
 };
 
-export function install(p: Project, options: { deb?: boolean; device?: string; log?: boolean }): number {
+const pause = (ms: number) => Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, ms);
+const json = (text: string): Record<string, any> => {
+  try {
+    return JSON.parse(text);
+  } catch {
+    return {};
+  }
+};
+
+/** Opens the app again and says whether the tweak is in it: 0 loaded, 1 not. The page the app
+ *  was on is gone; whoever installs goes back to it. */
+function reopen(tool: string, name: string, bundle: string, device: string[]): number {
+  // The app that was ended may still be going: an open that meets it is lost, so it is asked again.
+  pause(800);
+  let loaded = false, front = "";
+  for (let i = 0; i < 20 && !loaded; i++) {
+    if (i % 6 === 0 && front !== bundle) run(tool, ["open", `bundle=${bundle}`, ...device]);
+    pause(500);
+    const list = json(run(tool, ["tweak", "list", ...device]).out);
+    const mine = ((list.tweaks ?? []) as { name: string; loadedIn?: string[] }[]).find((t) => t.name === name);
+    front = String(json(run(tool, ["screen", "image=false", ...device]).out).app ?? "");
+    // (The tweak is listed for the programs it is in; an app in front with it listed took it.)
+    loaded = !!mine?.loadedIn?.length && front === bundle;
+  }
+  const lines = (json(run(tool, ["log", `bundle=${bundle}`, `match=${name}`, "lines=20", ...device]).out).lines ?? []) as string[];
+  // Loaded and in front is not yet working: an app that hangs (a layout that never ends) is both.
+  if (loaded && alive(bundle, device[0]?.replace(/^device=/, "")) === false) {
+    say(`  ${bold(bundle + ":")} ${red("hung")}  ${dim("The app is open with the tweak in it and does not answer: its main thread is busy or stuck. It is still installed: fix it and install again, or `carryseed tweak remove name=" + name + "`.")}`);
+    if (lines.length) say(dim("  log:")), lines.forEach((line) => say("    " + line));
+    return 1;
+  }
+  if (loaded) {
+    say(`  ${bold(bundle + ":")} ${green("loaded")}  ${dim("The app was ended and is open again with the tweak in it: see where it is now.")}`);
+  } else if (front !== bundle) {
+    say(`  ${bold(bundle + ":")} ${red("crashed")}  ${dim("The app did not stay open with the tweak. It is still installed: fix it and install again, or `carryseed tweak remove name=" + name + "`.")}`);
+    const last = (json(run(tool, ["log", `bundle=${bundle}`, "previous=true", "lines=15", ...device]).out).lines ?? []) as string[];
+    const shown = last.length ? last : ((json(run(tool, ["log", `bundle=${bundle}`, "lines=15", ...device]).out).lines ?? []) as string[]);
+    if (shown.length) say(dim("  the last lines it printed:")), shown.forEach((line) => say("    " + line));
+    return 1;
+  } else {
+    say(`  ${bold(bundle + ":")} ${yellow("not loaded")}  ${dim("The app is open without it. Check the filter's bundle and that the library has an arm64e slice.")}`);
+  }
+  if (lines.length) say(dim("  log:")), lines.forEach((line) => say("    " + line));
+  return loaded ? 0 : 1;
+}
+
+export function install(p: Project, options: { deb?: boolean; device?: string; log?: boolean; open?: boolean }): number {
   const tool = carryseed();
   if (!tool) {
     throw new Problem("The carryseed command was not found. mtweak installs into a Carryseed device: https://mtweak.dev/docs/setup/carryseed/\n" +
@@ -41,6 +88,10 @@ export function install(p: Project, options: { deb?: boolean; device?: string; l
   if (typeof answer.code === "number" && answer.code !== 0) throw new Problem(`The package was not installed:\n${String(answer.output ?? "").trim()}`);
   const reloaded = (answer.reloaded ?? {}) as Record<string, string>;
   for (const [bundle, what] of Object.entries(reloaded)) say(`  ${bundle}: ${what}`);
+  // An app the tweak goes into was ended, not opened again: open it and see that it took the tweak.
+  const apps = Object.keys(reloaded).filter((bundle) => bundle !== "com.apple.springboard" && !bundle.startsWith("com.apple.UIKit") && reloaded[bundle] !== "not installed");
+  let appCode = 0;
+  for (const bundle of options.open === false ? [] : apps) appCode = Math.max(appCode, reopen(tool, p.config.name, bundle, device));
   const how = typeof answer.springboard === "string" ? answer.springboard : null;
   let code = 0;
   if (how) {
@@ -50,7 +101,17 @@ export function install(p: Project, options: { deb?: boolean; device?: string; l
   } else if (!Object.keys(reloaded).length) {
     say(dim("  Nothing was restarted: open the app again to load the tweak."));
   }
-  if (options.log || code) {
+  // A restarted SpringBoard comes up locked: swipe up from the bottom edge, which at the Home
+  // Screen does nothing.
+  if (how === "loaded") {
+    pause(1500);
+    const screen = json(run(tool, ["screen", "image=false", ...device]).out);
+    const w = Number(screen.width), h = Number(screen.height);
+    if (w > 0 && h > 0) run(tool, ["swipe", `x=${Math.round(w / 2)}`, `y=${h - 20}`, `x1=${Math.round(w / 2)}`, `y1=${Math.round(h / 3)}`, "duration=0.2", ...device]);
+    say(dim("  SpringBoard starts locked: it was swiped open. If the Lock Screen is still there, swipe up again (carryseed swipe)."));
+  }
+  if (appCode) code = appCode;
+  if (options.log || (code && how)) {
     // After a crash or a hang the reason is in what the ended SpringBoard printed last, whoever printed it.
     const ended = how === "crashed" || how === "hung";
     const log = run(tool, ["log", ...(ended ? ["previous=true", "lines=15"] : [`match=${p.config.name}`, "lines=20"]), ...device]);

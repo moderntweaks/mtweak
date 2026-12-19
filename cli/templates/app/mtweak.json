@@ -1,0 +1,7 @@
+{
+  "name": "__NAME__",
+  "build": "clang",
+  "sources": ["__NAME__.m"],
+  "frameworks": ["Foundation", "UIKit", "CoreGraphics"],
+  "minimum": "15.0"
+}

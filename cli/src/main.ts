@@ -4,6 +4,7 @@
 import { readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
+import { classes, front, inspect, setup } from "./agent";
 import { build } from "./build";
 import type { Scheme } from "./deb";
 import { doctor } from "./doctor";
@@ -11,6 +12,7 @@ import { install } from "./install";
 import { TEMPLATES, create } from "./new";
 import { pack } from "./package";
 import { Problem, find } from "./project";
+import { skill } from "./skill";
 import { bold, dim, red, say } from "./run";
 
 const version = (() => {
@@ -23,7 +25,7 @@ const version = (() => {
 
 const HELP = `${bold("mtweak")} ${version}: start, build, package and install an iOS tweak
 
-  mtweak new [NAME] [--template reach|hook|theos] [--id dev.you.name] [--bundle com.apple.springboard] [--dir FOLDER] [--yes]
+  mtweak new [NAME] [--template reach|hook|theos] [--id dev.you.name] [--bundle com.apple.springboard | --front] [--dir FOLDER] [--yes]
       A project from a template. Asks for what you leave out.
   mtweak build
       The library, in build/NAME.dylib (arm64e and arm64, signed ad hoc).
@@ -34,12 +36,22 @@ const HELP = `${bold("mtweak")} ${version}: start, build, package and install an
   mtweak doctor
       What there is to build with and to install into.
 
+Looking into a Carryseed device (what an agent needs to write a tweak for the page in front):
+  mtweak setup [--device NAME]
+      Readies a device: ElleKit, and the helper that answers the two commands below.
+  mtweak inspect [--text TEXT | --at X,Y | --class NAME] [--all] [--json] [--bundle ID]
+      The views of the app in front: classes, positions, texts, controllers, actions.
+  mtweak classes NAME [--method TEXT] [--ivars] [--json] [--bundle ID]
+      A class of that app in full, or the classes whose name has the text.
+  mtweak skill [install [--for claude|codex|cursor|gemini|agents] [--dir FOLDER]]
+      The skill that teaches a coding agent all of this: printed, or saved for the agent.
+
 Templates: ${Object.entries(TEMPLATES).map(([k, v]) => `\n  ${k.padEnd(6)} ${v}`).join("")}
 
 Docs: https://mtweak.dev/docs/cli/`;
 
 /** --key value, --key=value and --flag (value ""); the rest are positional. */
-export function parse(argv: string[], booleans = ["yes", "deb", "log", "help", "version"]): { args: string[]; flags: Record<string, string> } {
+export function parse(argv: string[], booleans = ["yes", "deb", "log", "help", "version", "all", "json", "ivars", "front"]): { args: string[]; flags: Record<string, string> } {
   const args: string[] = [], flags: Record<string, string> = {};
   for (let i = 0; i < argv.length; i++) {
     const word = argv[i];
@@ -59,6 +71,8 @@ async function main(argv: string[]): Promise<number> {
   switch (command) {
     case "new":
     case "create":
+      // --front: the tweak loads into the app that is in front on the device.
+      if (flags.front !== undefined) flags.bundle = front(flags.device).bundle;
       await create(args, flags);
       return 0;
     case "build":
@@ -74,15 +88,25 @@ async function main(argv: string[]): Promise<number> {
       return install(find(), { deb: flags.deb !== undefined, device: flags.device, log: flags.log !== undefined });
     case "doctor":
       return doctor();
+    case "setup":
+      setup(flags.device);
+      return 0;
+    case "inspect":
+      return inspect(flags);
+    case "classes":
+      return classes(args, flags);
+    case "skill":
+      return skill(args, flags);
     default:
       throw new Problem(`No command "${command}". Try: mtweak help`);
   }
 }
 
 if (!process.env.MTWEAK_NO_MAIN) {
-  main(process.argv.slice(2)).then((code) => process.exit(code), (error) => {
+  // (process.exitCode, not exit(): what was printed into a pipe is written out first.)
+  main(process.argv.slice(2)).then((code) => { process.exitCode = code; }, (error) => {
     if (error instanceof Problem) console.error(red("mtweak: ") + error.message);
     else console.error(error);
-    process.exit(1);
+    process.exitCode = 1;
   });
 }
