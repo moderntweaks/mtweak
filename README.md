@@ -7,7 +7,7 @@ built in the open, and a directory of open-source tweaks.
   built and run. **Blog** in `site/blog/`.
 - **Source** (`https://mtweak.dev/repo/`): add it in Sileo or Zebra. Every package is built by
   CI from `tweaks/` in this repository.
-- **Directory** (`site/src/data/directory.json`): open-source tweaks, where to get them, and what we
+- **Tweaks** (`https://mtweak.dev/tweaks/`, the directory in `site/src/data/directory.json`): open-source tweaks, where to get them, and what we
   saw when we tried them.
 
 **Much less to learn**: open an app's page in Carryseed, run `npx mtweak skill install`,
