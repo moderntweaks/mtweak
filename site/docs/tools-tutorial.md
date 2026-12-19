@@ -19,14 +19,15 @@ and sometimes to build with no Mac at hand. The open-source
 5. look at the package from a shell in **iGhostVT**,
 6. and build the same tweak on the device with **Apelin**.
 
-Everything here was run as written on an iPhone Duo with iOS 27.2.1, in Carryseed 0.10.10 and
-0.10.11 (the steps with `sudo` need 0.10.11) with rootless packages, with `mtweak` 0.2.1.
+Everything here was run as written on an iPhone Duo with iOS 27.2.1, in Carryseed 0.10.10 to
+0.10.12 (`sudo` needs 0.10.11, Inspector's Loaded Modules 0.10.12) with rootless packages, with
+`mtweak` 0.2.1.
 
 ![Notes with every label in capitals: ALL ON MY IPHONE, NO NOTES](/img/tools-loudnotes.jpg)
 
 ## Before you start
 
-- A rootless device with the tools installed: in Carryseed 0.10.11 or later, a device whose
+- A rootless device with the tools installed: in Carryseed 0.10.12 or later, a device whose
   packages were set up on 0.10, with **Settings > Packages > Rootless** and **Tweaks** on
   ([set up Carryseed](setup/carryseed.md)). Then in Irisin, from OwnGoal Packages, install
   **Fila**, **Inspector**, **Xrash**, **iGhostVT**, **Apelin** and **Apelin Tweak
@@ -164,10 +165,14 @@ Open Notes, then **Inspector**. The list has every process with its CPU and memo
 **MobileNotes** and tap it for its PID, its parent, its user (`mobile (501)`), its threads
 and open files.
 
-Inspector also has **Loaded Modules**, which would show `LoudNotes.dylib` inside the process.
-In Carryseed 0.10.10 it answered "This isn't available on this device" (0.10.11 does not change
-that), so here the tweak's own
-log line is the proof it loaded:
+Then **Loaded Modules**: every library in the process, about 1,600 in Notes. Tap the search
+button and type `LoudNotes`: your library is there, with where it was loaded. That is the proof
+the tweak is in the app, not only on the disk (Carryseed 0.10.12 or later; before, Loaded
+Modules said "This isn't available on this device").
+
+![Inspector's Loaded Modules for MobileNotes, searched for LoudNotes: LoudNotes.dylib, 1 of 1,593 shown](/img/tools-inspector.jpg)
+
+The tweak's own log line says the same from the Mac:
 
 ```sh
 carryseed log bundle=com.apple.mobilenotes match=LoudNotes
@@ -311,8 +316,7 @@ a root login where the steps now use `sudo`; then in 0.10.11 the `mobile` login 
 steps 3 and 8.
 
 Not tried: a jailbroken device; a RootHide device; Apelin's agent writing the code (it needs a
-model provider you sign in to); Swift. Inspector's **Loaded Modules** did not work in Carryseed
-0.10.10, and 0.10.11 does not change that.
+model provider you sign in to); Swift. Inspector's **Loaded Modules** was tried in 0.10.12.
 
 ## Next
 
