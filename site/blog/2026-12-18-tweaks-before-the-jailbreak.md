@@ -13,6 +13,12 @@ All of it is for fun and for learning.
 
 <!-- truncate -->
 
+<div className="mt-video">
+  <iframe src="https://www.youtube-nocookie.com/embed/OD_8J5LhfQ4" title="Use Carryseed to develop tweaks for iPhone Duo" loading="lazy" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowFullScreen></iframe>
+</div>
+
+The video shows the whole of it in a few minutes ([on YouTube](https://youtu.be/OD_8J5LhfQ4)); the rest of this post is the long version.
+
 ## The order used to be: jailbreak first
 
 For years the order was fixed. An iOS comes out; some time later, perhaps, a jailbreak; and

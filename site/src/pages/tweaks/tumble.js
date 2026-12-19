@@ -34,6 +34,10 @@ export default function Tumble() {
         <p className="mt-meta">Version {tumble.version} · MIT · iOS 15 and later · rootless and RootHide</p>
 
         <h2>See it</h2>
+        <div className="mt-video">
+          <iframe src="https://www.youtube-nocookie.com/embed/OD_8J5LhfQ4" title="Use Carryseed to develop tweaks for iPhone Duo" loading="lazy" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowFullScreen></iframe>
+        </div>
+        <p className="mt-meta">The video: Tumble on an iPhone Duo in Carryseed, and how it was made. <a href="https://youtu.be/OD_8J5LhfQ4">Watch on YouTube</a></p>
         <div className="mt-demo">
           <figure className="mt-shot">
             <img src={useBaseUrl('/tweaks/tumble/fold.gif')} width="480" height="338" loading="lazy" alt="An iPhone Duo's inner screen: as the hinge closes the icons move toward the crease, with Pour and then Scatter; flat again, a tilt pours them to one side" />

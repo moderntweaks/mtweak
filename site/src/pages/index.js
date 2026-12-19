@@ -35,6 +35,10 @@ export default function Home() {
           </Link>
         </section>
 
+        <h2>Watch it</h2>
+        <div className="mt-video">
+          <iframe src="https://www.youtube-nocookie.com/embed/OD_8J5LhfQ4" title="Use Carryseed to develop tweaks for iPhone Duo" loading="lazy" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowFullScreen></iframe>
+        </div>
         <h2>Making a tweak got much simpler</h2>
         <section className="mt-grid">
           <div className="mt-card"><h3>1. Open the page</h3><p>In <a href={CARRYSEED}>Carryseed</a>, an iPhone on your Mac, open the app and go to the page you want to be different.</p></div>
