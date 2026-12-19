@@ -24,7 +24,7 @@ export default function Tumble() {
         <h1>Tumble</h1>
         <p className="mt-lead">
           The Home Screen's icons follow how the device is held. Tilt an iPhone or an iPad and they pour to the low side, lean,
-          scatter, ripple or spin. On an iPhone Duo the hinge moves them too, toward the crease as it closes.
+          scatter, ripple or spin. On an iPhone Duo the hinge moves them too, toward the crease as it closes. Shake the device and they jump apart, then spring back.
         </p>
         <div className="mt-actions">
           <Link className="button button--primary button--lg" to="/repo/">Get it from the source</Link>

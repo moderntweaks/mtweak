@@ -38,6 +38,6 @@
     "source": "https://github.com/benjweaver/mavericks-dock",
     "get": "https://apt.benjweaver.dev/",
     "getLabel": "Author's source",
-    "checked": "1.0.1 loads on iOS 27.2.1 in Carryseed (iPhone Duo); no visible change on the Duo's side Dock."
+    "checked": "1.0.2 loads on iOS 27.2.1 in Carryseed (iPhone Duo); no visible change on the Duo's side Dock."
   }
 ]

@@ -147,9 +147,12 @@ static BOOL arrange(UIWindow *window, Class icon, BOOL animated) {
 static BOOL moving;  // some window's icons are out of place
 static BOOL active(void) { return moving; }
 
+static BOOL jolting;  // a shake has thrown the icons; they are on their way out
+static CFAbsoluteTime lastJolt;
+
 static void arrangeAll(BOOL animated) {
   Class icon = NSClassFromString(@"SBIconView");
-  if (!icon) return;
+  if (!icon || jolting) return;
   BOOL any = NO;
   for (UIScene *scene in UIApplication.sharedApplication.connectedScenes) {
     if (![scene isKindOfClass:UIWindowScene.class]) continue;
@@ -391,6 +394,50 @@ static void attachTaps(UIWindow *window) {
   [window addGestureRecognizer:three];
 }
 
+// A shake: every icon is thrown its own way, a short way, and springs back to where the tilt
+// (or nothing) has it.
+static void jolt(void) {
+  Class icon = NSClassFromString(@"SBIconView");
+  if (!icon || !enabled || jolting) return;
+  NSMutableArray<UIView *> *icons = [NSMutableArray array];
+  for (UIScene *scene in UIApplication.sharedApplication.connectedScenes) {
+    if (![scene isKindOfClass:UIWindowScene.class]) continue;
+    for (UIWindow *window in ((UIWindowScene *)scene).windows) {
+      NSString *kind = NSStringFromClass(window.class);
+      if (window.hidden) continue;
+      if (![kind isEqualToString:@"SBHomeScreenWindow"] && ![kind isEqualToString:@"SBFloatingDockWindow"]) continue;
+      NSMutableArray<UIView *> *here = [NSMutableArray array];
+      collect(window, icon, here);
+      for (UIView *view in here) {
+        CGPoint rest = [view.superview convertPoint:view.center toView:window];
+        if (rest.x < 0 || rest.x > window.bounds.size.width || (!withDock && inDock(view, window))) continue;
+        for (UIView *up = view.superview; up && up != window; up = up.superview) {
+          if (!up.clipsToBounds) continue;
+          up.clipsToBounds = NO;
+          [unclipped addObject:up];
+        }
+        [icons addObject:view];
+      }
+    }
+  }
+  if (!icons.count) return;
+  jolting = YES;
+  lastJolt = CFAbsoluteTimeGetCurrent();
+  CGFloat far = 46 * MAX(0.4, strength);
+  for (UIView *view in icons) {
+    CGFloat dx = ((CGFloat)arc4random_uniform(2001) / 1000 - 1) * far, dy = ((CGFloat)arc4random_uniform(2001) / 1000 - 1) * far;
+    CGFloat turn = ((CGFloat)arc4random_uniform(2001) / 1000 - 1) * 0.5;
+    CGAffineTransform thrown = CGAffineTransformRotate(CGAffineTransformTranslate(view.transform, dx, dy), turn);
+    [UIView animateWithDuration:0.16 delay:0 options:UIViewAnimationOptionCurveEaseOut | UIViewAnimationOptionBeginFromCurrentState | UIViewAnimationOptionAllowUserInteraction
+                     animations:^{ view.transform = thrown; } completion:nil];
+  }
+  dispatch_after(dispatch_time(DISPATCH_TIME_NOW, (int64_t)(0.2 * NSEC_PER_SEC)), dispatch_get_main_queue(), ^{
+    jolting = NO;
+    moving = YES;  // out of place until arranged: the pages clip again once they are back
+    arrangeAll(YES);
+  });
+}
+
 __attribute__((constructor)) static void start(void) {
   unclipped = [NSHashTable weakObjectsHashTable];
   loadSettings();
@@ -400,6 +447,7 @@ __attribute__((constructor)) static void start(void) {
     arrangeAll(YES);
   });
   // For a shell, and for tests: notifyutil -p dev.mtweak.tumble/panel
+  notify_register_dispatch("dev.mtweak.tumble/shake", &token, dispatch_get_main_queue(), ^(int t) { jolt(); });
   notify_register_dispatch("dev.mtweak.tumble/panel", &token, dispatch_get_main_queue(), ^(int t) { togglePanel(homeWindow()); });
   // Nothing of UIKit or CoreMotion here: SpringBoard has not started yet, and a constructor
   // that waits for either can stop it from starting at all.
@@ -409,6 +457,9 @@ __attribute__((constructor)) static void start(void) {
       motion.deviceMotionUpdateInterval = 1.0 / 20;
       [motion startDeviceMotionUpdatesToQueue:NSOperationQueue.mainQueue withHandler:^(CMDeviceMotion *sample, NSError *error) {
         if (!sample) return;
+        // A shake: more than a g on top of gravity, and not again while the last one settles.
+        CMAcceleration push = sample.userAcceleration;
+        if (push.x * push.x + push.y * push.y + push.z * push.z > 1.3 * 1.3 && CFAbsoluteTimeGetCurrent() - lastJolt > 1.2) jolt();
         // Smoothed a little; the icons move again only when the tilt has changed enough to see.
         gravity.x += (sample.gravity.x - gravity.x) * 0.35;
         gravity.y += (sample.gravity.y - gravity.y) * 0.35;
