@@ -13,6 +13,8 @@ built in the open, and a directory of open-source tweaks.
 Develop and preview with [Carryseed](https://carryseed.com/) (iOS's user space on an Apple
 Silicon Mac); run on Carryseed, on [iDroid](https://idroid.run/), and on jailbroken devices.
 
+Community: [Telegram](https://t.me/moderntweaks), [Discord](https://discord.gg/wBMKzuYubX).
+
 ## Layout
 
 | Path | What |
