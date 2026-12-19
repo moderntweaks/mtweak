@@ -32,7 +32,7 @@
   --mt-risk-line: #7a5a1c;
 }
 
-.mt-page { max-width: 1040px; margin: 0 auto; padding: 2.2rem 1.2rem 4rem; }
+.mt-page { width: 100%; min-width: 0; box-sizing: border-box; max-width: 1040px; margin: 0 auto; padding: 2.2rem 1.2rem 4rem; }
 .mt-page h1 { font-size: clamp(2rem, 5.2vw, 3.1rem); line-height: 1.1; letter-spacing: -0.025em; }
 .mt-page h2 { margin-top: 2.4rem; }
 .mt-lead { font-size: 1.2rem; color: var(--ifm-color-emphasis-700); max-width: 44em; }
