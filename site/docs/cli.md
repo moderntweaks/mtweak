@@ -18,13 +18,26 @@ mtweak package            # a rootless and a RootHide .deb
 
 ## Get it
 
+Nothing to install: `npx` runs it straight from npm.
+
 ```sh
-npm create mtweak MyTweak     # start a project without installing anything (or: bun create mtweak MyTweak)
-npm install -g mtweak         # the command itself, for build, install and package
+npx mtweak new MyTweak    # a project from a template
+cd MyTweak
+npx mtweak install        # build it, put it into a Carryseed device
+npx mtweak package        # a rootless and a RootHide .deb
+npx mtweak doctor         # what this Mac has and lacks
 ```
 
+Or install it once and leave `npx` out, as the rest of this page does:
+
+```sh
+npm install -g mtweak
+```
+
+`npm create mtweak MyTweak` (or `bun create mtweak MyTweak`) is another way to write
+`npx mtweak new MyTweak`.
+
 It is [`mtweak` on npm](https://www.npmjs.com/package/mtweak) and runs on Node 20 or later.
-Without installing, `npx mtweak ...` works in a project too.
 
 It builds with Xcode's iOS SDK, the same as [the toolchain page](setup/toolchain.md) describes.
 `mtweak doctor` says what is there and what is missing:
