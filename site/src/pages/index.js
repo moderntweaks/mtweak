@@ -52,7 +52,7 @@ export default function Home() {
         <h2>What is here</h2>
         <section className="mt-grid">
           <Link className="mt-card" to="/docs/"><h3>Docs</h3><p>Set up the tools, the background you need, and short, tested notes on techniques for current iOS.</p></Link>
-          <Link className="mt-card" to="/repo/"><h3>Source</h3><p>A package source for Sileo and Zebra. Every package is built by CI from one public repository.</p></Link>
+          <Link className="mt-card" to="/repo/"><h3>Source</h3><p>A package source for Irisin, Sileo and Zebra. Every package is built by CI from one public repository.</p></Link>
           <Link className="mt-card" to="/tweaks/"><h3>Tweaks</h3><p>Tumble, made here, and a directory of open-source tweaks from elsewhere, each with where to get it and what we saw when we tried it.</p></Link>
         </section>
 
@@ -60,7 +60,7 @@ export default function Home() {
         <section className="mt-grid">
           <div className="mt-card"><h3>Develop and preview</h3><p><a href={CARRYSEED}>Carryseed</a> runs iOS's user space on an Apple Silicon Mac. Install a tweak with one command, tilt, shake and fold the device with others, or let a coding agent do all of it.</p></div>
           <div className="mt-card"><h3>Carry it with you</h3><p><a href={IDROID}>iDroid</a>, which Carryseed comes from, runs the same iOS on Android phones and takes the same rootless packages. We have not tried this source there yet.</p></div>
-          <div className="mt-card"><h3>Ship it</h3><p>Jailbroken iPhones and iPads add the source in Sileo or Zebra. Packages are rootless, with a RootHide kind beside them, built for iOS 15 and later.</p></div>
+          <div className="mt-card"><h3>Ship it</h3><p>Jailbroken iPhones and iPads add the source in Irisin, Sileo or Zebra. Packages are rootless, with a RootHide kind beside them, built for iOS 15 and later.</p></div>
         </section>
 
         <h2>Community</h2>

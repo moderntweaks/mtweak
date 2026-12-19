@@ -5,7 +5,7 @@ built in the open, and a directory of open-source tweaks.
 
 - **Docs** (`site/docs/`): setting up, the background, and technique notes, each from something
   built and run. **Blog** in `site/blog/`.
-- **Source** (`https://mtweak.dev/repo/`): add it in Sileo or Zebra. Every package is built by
+- **Source** (`https://mtweak.dev/repo/`): add it in Irisin, Sileo or Zebra. Every package is built by
   CI from `tweaks/` in this repository.
 - **Tweaks** (`https://mtweak.dev/tweaks/`, the directory in `site/src/data/directory.json`): open-source tweaks, where to get them, and what we
   saw when we tried them.
