@@ -43,6 +43,12 @@ export default function Home() {
           <div className="mt-card"><h3>Ship it</h3><p>Jailbroken iPhones and iPads add the source in Sileo or Zebra. Packages are rootless (<code>iphoneos-arm64</code>), built for iOS 15 and later.</p></div>
         </section>
 
+        <h2>Community</h2>
+        <section className="mt-grid two">
+          <a className="mt-card" href="https://t.me/moderntweaks"><h3>Telegram</h3><p>News of the site and its tweaks, and a place to ask.</p></a>
+          <a className="mt-card" href="https://discord.gg/wBMKzuYubX"><h3>Discord</h3><p>Talk about making tweaks, show what you built, report what broke.</p></a>
+        </section>
+
         <h2>Start here</h2>
         <ul className="mt-list">
           <li><Link to="/docs/setup/toolchain/">Set up the tools</Link><span>Xcode alone is enough to build a tweak; Theos if you want its conveniences.</span></li>

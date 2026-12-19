@@ -2,6 +2,8 @@
 import { themes as prismThemes } from 'prism-react-renderer';
 
 const github = 'https://github.com/moderntweaks/mtweak';
+const telegram = 'https://t.me/moderntweaks';
+const discord = 'https://discord.gg/wBMKzuYubX';
 
 export default {
   title: 'Modern Tweaks',
@@ -42,6 +44,10 @@ export default {
         { to: '/repo/', label: 'Source', position: 'left' },
         { to: '/directory/', label: 'Directory', position: 'left' },
         { to: '/blog/', label: 'Blog', position: 'left' },
+        {
+          label: 'Community', position: 'right',
+          items: [{ href: telegram, label: 'Telegram' }, { href: discord, label: 'Discord' }, { href: `${github}/issues`, label: 'Issues on GitHub' }],
+        },
         { href: 'https://carryseed.com/', label: 'Carryseed', position: 'right' },
         { href: github, label: 'GitHub', position: 'right' },
       ],
@@ -63,6 +69,14 @@ export default {
             { label: 'The package source', to: '/repo/' },
             { label: 'Tumble', to: '/tweaks/tumble/' },
             { label: 'Directory', to: '/directory/' },
+          ],
+        },
+        {
+          title: 'Community',
+          items: [
+            { label: 'Telegram', href: telegram },
+            { label: 'Discord', href: discord },
+            { label: 'Issues on GitHub', href: `${github}/issues` },
           ],
         },
         {

@@ -24,6 +24,11 @@ instead; everything else is the same.
 - **Background**: [how a tweak gets into a process](background/how-tweaks-work.md), [what a hook is](background/hooks.md), [rootless packages and sources](background/packages.md), and [the words](background/words.md) you will meet.
 - **Techniques**: short notes, each from something we built and ran. They are what [Tumble](/tweaks/tumble/) is made of.
 
+## Ask and talk
+
+[Telegram](https://t.me/moderntweaks) and [Discord](https://discord.gg/wBMKzuYubX) for questions and
+what you built; [issues on GitHub](https://github.com/moderntweaks/mtweak/issues) for corrections and bugs.
+
 ## What is not here
 
 Nothing on this site removes protections, payments or licensing, hides a modified system from
