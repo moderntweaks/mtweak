@@ -20,6 +20,7 @@ or this way of working is useful to you, a star there helps.
 ./build.sh                                             # Tumble.dylib
 carryseed tweak install file=Tumble.dylib              # try it on a Carryseed device
 carryseed tilt roll=30                                 # lean the device to the right
+carryseed shake                                        # the icons jump apart and spring back
 python3 ../../tools/mkdeb.py . ../../build/debs        # the package
 ```
 

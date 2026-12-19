@@ -1,6 +1,6 @@
 Package: dev.mtweak.tumble
 Name: Tumble
-Version: 1.0.1
+Version: 1.0.2
 Architecture: iphoneos-arm64
 Section: Tweaks
 Maintainer: Modern Tweaks
@@ -13,5 +13,5 @@ SileoDepiction: https://mtweak.dev/tweaks/tumble/sileo.json
 Icon: https://mtweak.dev/tweaks/tumble/icon.png
 Description: The Home Screen's icons follow how the device is held.
  Tilt an iPhone or an iPad and the icons pour to the low side, lean, scatter,
- ripple or spin. On an iPhone Duo the hinge moves them too. Five effects: tap
+ ripple or spin. On an iPhone Duo the hinge moves them too, and a shake throws them apart. Five effects: tap
  the Home Screen three times to choose.
