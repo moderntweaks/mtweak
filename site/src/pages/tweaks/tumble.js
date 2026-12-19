@@ -29,6 +29,7 @@ export default function Tumble() {
         <div className="mt-actions">
           <Link className="button button--primary button--lg" to="/repo/">Get it from the source</Link>
           <a className="button button--secondary button--lg" href={`${GITHUB}/tree/main/tweaks/Tumble`}>Read the source</a>
+          <a className="button button--secondary button--lg" href="https://github.com/everettjf/carryseed">★ Star Carryseed</a>
         </div>
         <p className="mt-meta">Version {tumble.version} · MIT · iOS 15 and later · rootless and RootHide</p>
 
@@ -44,7 +45,7 @@ export default function Tumble() {
           </figure>
         </div>
         <p className="mt-meta">
-          Recorded on an iPhone Duo running iOS 27.2.1 in <a href="https://carryseed.com/">Carryseed</a>, moved with its{' '}
+          Recorded on an iPhone Duo running iOS 27.2.1 in <a href="https://carryseed.com/">Carryseed</a> (<a href="https://github.com/everettjf/carryseed">★ star it on GitHub</a>), moved with its{' '}
           <code>hinge</code> and <code>tilt</code> commands.
         </p>
 
