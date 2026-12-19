@@ -1,6 +1,11 @@
-title: A tweak is one file
-summary: No project template, no build system: a C or Objective-C file, the iOS SDK's clang, and a filter that says where it loads.
 ---
+title: "A tweak is one file"
+description: "No project template, no build system: a C or Objective-C file, the iOS SDK's clang, and a filter that says where it loads."
+sidebar_position: 1
+---
+
+No project template, no build system: a C or Objective-C file, the iOS SDK's clang, and a filter that says where it loads.
+
 A tweak is a dynamic library that a loader (ElleKit, Substitute, Substrate) puts into a process when that process starts. Nothing about that needs a framework. Tumble, the tweak this site ships, is one Objective-C file and builds with one command:
 
 ```sh

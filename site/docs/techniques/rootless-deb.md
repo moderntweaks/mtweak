@@ -1,6 +1,11 @@
-title: A rootless package by hand
-summary: A .deb is an ar archive holding two tarballs. Knowing the layout takes the mystery out of packaging.
 ---
+title: "A rootless package by hand"
+description: "A .deb is an ar archive holding two tarballs. Knowing the layout takes the mystery out of packaging."
+sidebar_position: 5
+---
+
+A .deb is an ar archive holding two tarballs. Knowing the layout takes the mystery out of packaging.
+
 Rootless systems keep everything a package installs under `/var/jb`. For a tweak that means:
 
 ```

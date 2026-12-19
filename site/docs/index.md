@@ -1,0 +1,31 @@
+---
+title: "Start here"
+description: "What these docs cover: setting up, the background, and techniques for making tweaks on current iOS."
+slug: /
+sidebar_position: 0
+---
+
+These docs are for making tweaks on the iOS of today: what to install, what to know, and how
+particular things are done. Every page says what it was run on, and says so when something
+was not tried.
+
+## The short path
+
+1. [Set up the tools](setup/toolchain.md): Xcode's command line tools are enough.
+2. [Set up Carryseed](setup/carryseed.md): a device on your Mac to install into, on the newest iOS, with no jailbreak.
+3. Build the example and watch it load: [A tweak is one file](techniques/one-file.md), then [the loop](techniques/loop.md).
+
+If you would rather work on a jailbroken iPhone or iPad, step 2 is [a jailbroken device](setup/device.md)
+instead; everything else is the same.
+
+## What is here
+
+- **Set up**: the compiler, a place to run tweaks, and how to get your build onto it.
+- **Background**: [how a tweak gets into a process](background/how-tweaks-work.md), [what a hook is](background/hooks.md), [rootless packages and sources](background/packages.md), and [the words](background/words.md) you will meet.
+- **Techniques**: short notes, each from something we built and ran. They are what [Tumble](/tweaks/tumble/) is made of.
+
+## What is not here
+
+Nothing on this site removes protections, payments or licensing, hides a modified system from
+apps, or explains how to. Tweaks here change how the system looks and behaves for the person
+holding the device.
