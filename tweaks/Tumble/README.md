@@ -4,6 +4,10 @@ The Home Screen's icons follow how the device is held. Tilt an iPhone or an iPad
 to the low side, lean, scatter, ripple or spin; on an iPhone Duo the hinge moves them too.
 [mtweak.dev/tweaks/tumble](https://mtweak.dev/tweaks/tumble/)
 
+Developed and previewed in [Carryseed](https://github.com/everettjf/carryseed), which runs
+iOS's user space on an Apple Silicon Mac: no jailbroken phone needed to work on it. If Tumble
+or this way of working is useful to you, a star there helps.
+
 - One file, `Tumble.m`; hooks nothing; sets only the icons' transforms.
 - Settings: tap an empty part of the Home Screen three times (or, from a shell on the device,
   post the notification `dev.mtweak.tumble/panel`). Kept in the preferences domain

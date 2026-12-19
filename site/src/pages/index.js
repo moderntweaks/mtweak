@@ -24,6 +24,10 @@ export default function Home() {
               <Link className="button button--secondary button--lg" to="/docs/getting-started/">Start developing</Link>
               <Link className="button button--secondary button--lg" to="/repo/">Add the source</Link>
             </div>
+            <p className="mt-note">
+              Built and previewed in <a href={CARRYSEED}>Carryseed</a>, iOS on an Apple Silicon Mac. If this is useful to
+              you, <a href="https://github.com/everettjf/carryseed">★ star Carryseed on GitHub</a>.
+            </p>
           </div>
           <Link to="/tweaks/tumble/" className="mt-shot" aria-label="Tumble">
             <img src={useBaseUrl('/tweaks/tumble/fold.gif')} width="480" height="338" alt="An iPhone Duo's inner screen: as the hinge closes, the Home Screen's icons move toward the crease" />
