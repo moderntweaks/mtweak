@@ -10,6 +10,10 @@ built in the open, and a directory of open-source tweaks.
 - **Directory** (`site/src/data/directory.json`): open-source tweaks, where to get them, and what we
   saw when we tried them.
 
+**A tweak from a sentence**: open an app's page in Carryseed, run `npx mtweak skill install`,
+and tell your coding agent what should change there
+([how, and how far it goes](https://mtweak.dev/docs/agent/)). For fun and for learning.
+
 Develop and preview with [Carryseed](https://carryseed.com/) (iOS's user space on an Apple
 Silicon Mac); run on Carryseed, on [iDroid](https://idroid.run/), and on jailbroken devices.
 
@@ -21,6 +25,8 @@ Community: [Telegram](https://t.me/moderntweaks), [Discord](https://discord.gg/w
 | --- | --- |
 | `tweaks/NAME/` | A tweak: `NAME.m`, `NAME.plist` (where it loads), `control` (the package), `build.sh` |
 | `examples/NAME/` | Examples for the docs: `SpringPlay` is one file built with Xcode alone, `HelloIcons` a Theos project (both from the getting started tutorial) |
+| `cli/` | The [`mtweak` command](https://mtweak.dev/docs/cli/) (npm `mtweak`): start, build, package and install a tweak, look into a running app (`inspect`, `classes`), and the skill for coding agents in `cli/skill/` |
+| `create-mtweak/` | `npm create mtweak` |
 | `tools/mkdeb.py` | Packs a built tweak into a `.deb`, rootless or RootHide, with Python alone |
 | `tools/mkrepo.py` | Writes the package source (`Packages`, `Release`) from the packages |
 | `tools/mkmeta.py` | Writes what the site takes from the packages' `control` files |

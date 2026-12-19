@@ -23,6 +23,12 @@ Agent:  looks at the screen, finds DayCircleView and TappableDayNumber, reads th
 
 That one took the agent two minutes.
 
+:::note For fun and for learning
+What comes out is an experiment: it worked on the page in front of the agent, on that iOS,
+that day. It comes with no warranty. Try it in Carryseed, where a bad tweak costs a restart,
+and read the one file before you put it on a phone you rely on.
+:::
+
 ## Set it up
 
 You need [Carryseed with a device that takes tweaks](setup/carryseed.md),
