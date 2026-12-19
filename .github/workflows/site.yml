@@ -30,7 +30,7 @@ jobs:
         run: |
           # Files in the packages are dated by the source's last commit, so the same source
           # gives the same package.
-          export SOURCE_DATE_EPOCH="$(git log -1 --format=%ct -- tweaks tools)"
+          export SOURCE_DATE_EPOCH="$(git log -1 --format=%ct -- tweaks tools/mkdeb.py)"
           tools/build.sh
           cat build/site/repo/Packages
       - uses: actions/configure-pages@v6
