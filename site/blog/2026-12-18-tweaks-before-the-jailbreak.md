@@ -2,7 +2,7 @@
 title: "Tweaks before the jailbreak: how Tumble was made, and what ten agent trials showed"
 description: "Developing a tweak for the newest iOS on a Mac, with no jailbroken phone: the loop, the two commands that answer the hard question, how Tumble was built without knowing SpringBoard, and ten trials with a coding agent."
 slug: tweaks-before-the-jailbreak
-date: 2026-12-19
+date: 2026-12-18T20:00
 ---
 
 A tweak for an iOS that has no jailbreak sounds like work for nobody. This post is about
@@ -99,7 +99,7 @@ apart and they spring back.
 ![Left: the Home Screen at rest. Right: tilted 30 degrees, icons and widgets poured to the right](/img/blog/tumble-tilt.jpg)
 
 Its author knew nothing of SpringBoard's classes at the start, nor what an iPhone Duo has
-inside. A coding agent wrote it, in Carryseed, in an afternoon of the loop above. What it
+inside. A coding agent wrote it, in Carryseed, with the loop above. What it
 needed to find out was short:
 
 - The icons are `SBIconView`s, in windows of two classes (the Home Screen's and the
@@ -111,8 +111,8 @@ needed to find out was short:
   clipping goes off while icons are out of place and on again when they are back.
 - A constructor must not touch UIKit or CoreMotion. SpringBoard has not started yet when a
   tweak loads into it, and a tweak that waits for either there can stop it from starting.
-  Tumble waits two seconds first. This one was learned by hanging SpringBoard, which in
-  Carryseed costs a restart of the device and nothing else.
+  Tumble waits two seconds first. A mistake of this kind costs a restart of the device in
+  Carryseed, and nothing else.
 
 ![Left: the hinge at 110 degrees, icons toward the crease. Right: mid-shake](/img/blog/tumble-hinge-shake.jpg)
 
