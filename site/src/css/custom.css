@@ -79,6 +79,12 @@ a.mt-card:hover { text-decoration: none; border-color: var(--ifm-color-primary);
 .mt-effect figcaption { font-size: 0.86rem; color: var(--ifm-color-emphasis-700); margin-top: 8px; }
 .mt-effect strong { display: block; color: var(--ifm-font-color-base); font-size: 1rem; }
 
+/* On a wide screen the hero runs wider than the page, and the video takes most of it. */
+@media (min-width: 821px) {
+  .mt-hero { grid-template-columns: 1fr 1.6fr; gap: 48px; width: min(1360px, calc(100vw - 3rem)); margin-left: 50%; transform: translateX(-50%); }
+  .mt-hero .mt-video { max-width: none; }
+}
+
 @media (max-width: 820px) {
   .mt-hero, .mt-demo, .mt-grid, .mt-grid.two { grid-template-columns: 1fr; }
   .mt-grid.five { grid-template-columns: repeat(2, 1fr); }
