@@ -19,14 +19,14 @@ and sometimes to build with no Mac at hand. The open-source
 5. look at the package from a shell in **iGhostVT**,
 6. and build the same tweak on the device with **Apelin**.
 
-Everything here was run as written on an iPhone Duo with iOS 27.2.1, in Carryseed 0.10.10 with
-rootless packages, with `mtweak` 0.2.1.
+Everything here was run as written on an iPhone Duo with iOS 27.2.1, in Carryseed 0.10.10 and
+0.10.11 (the steps with `sudo` need 0.10.11) with rootless packages, with `mtweak` 0.2.1.
 
 ![Notes with every label in capitals: ALL ON MY IPHONE, NO NOTES](/img/tools-loudnotes.jpg)
 
 ## Before you start
 
-- A rootless device with the tools installed: in Carryseed 0.10 or later, a device whose
+- A rootless device with the tools installed: in Carryseed 0.10.11 or later, a device whose
   packages were set up on 0.10, with **Settings > Packages > Rootless** and **Tweaks** on
   ([set up Carryseed](setup/carryseed.md)). Then in Irisin, from OwnGoal Packages, install
   **Fila**, **Inspector**, **Xrash**, **iGhostVT**, **Apelin** and **Apelin Tweak
@@ -109,36 +109,39 @@ npx mtweak package
   roothide packages/dev.you.loudnotes_0.0.1_iphoneos-arm64e.deb
 ```
 
-**Let your key in, once.** `dpkg -i` needs root. On a jailbroken phone you log in as
-`mobile` and use `sudo`. In Carryseed 0.10.10 `sudo` does not work for `mobile` yet, so log
-in as root, whose home on a rootless device is `/var/jb/var/root`:
+**Let your key in, once.** You log in as `mobile`, whose home on a rootless device is
+`/var/jb/var/mobile`:
 
 ```sh
 carryseed push file=$HOME/.ssh/id_ed25519.pub path=/var/root/key.pub
-carryseed exec sh="mkdir -p /var/jb/var/root/.ssh"
-carryseed exec sh="cp /var/root/key.pub /var/jb/var/root/.ssh/authorized_keys"
-carryseed exec sh="chmod 700 /var/jb/var/root/.ssh"
-carryseed exec sh="chmod 600 /var/jb/var/root/.ssh/authorized_keys"
+carryseed exec sh="mkdir -p /var/jb/var/mobile/.ssh"
+carryseed exec sh="cp /var/root/key.pub /var/jb/var/mobile/.ssh/authorized_keys"
+carryseed exec sh="chown -R 501:501 /var/jb/var/mobile/.ssh"
+carryseed exec sh="chmod 700 /var/jb/var/mobile/.ssh"
+carryseed exec sh="chmod 600 /var/jb/var/mobile/.ssh/authorized_keys"
 carryseed forward port=22
 ```
 
-The last line brings the device's port 22 to this Mac's 10022. On a phone, use its address
-on your network and port 22 instead.
+The last line brings the device's port 22 to this Mac's 10022, for this Mac only. On a phone,
+use its address on your network and port 22 instead.
 
-**Copy and install:**
+**Copy and install.** `dpkg -i` needs root, so it goes through `sudo`, and `-t` gives `sudo` a
+terminal to ask for `mobile`'s password: in Carryseed, iOS's default, `alpine`; on a
+jailbroken phone, the one you set for `mobile`.
 
 ```sh
-scp -P 10022 packages/dev.you.loudnotes_0.0.1_iphoneos-arm64.deb root@127.0.0.1:/var/tmp/
-ssh -p 10022 root@127.0.0.1 'dpkg -i /var/tmp/dev.you.loudnotes_0.0.1_iphoneos-arm64.deb'
+scp -P 10022 packages/dev.you.loudnotes_0.0.1_iphoneos-arm64.deb mobile@127.0.0.1:/var/tmp/
+ssh -t -p 10022 mobile@127.0.0.1 'sudo dpkg -i /var/tmp/dev.you.loudnotes_0.0.1_iphoneos-arm64.deb'
 ```
 
 ```text
+[sudo] password for mobile:
 Unpacking dev.you.loudnotes (0.0.1) ...
 Setting up dev.you.loudnotes (0.0.1) ...
 ```
 
 Open Notes: the labels are in capitals, as in the picture at the top. A tweak loads when the
-app starts, so if Notes was running, end it first (`ssh -p 10022 root@127.0.0.1 'killall
+app starts, so if Notes was running, end it first (`ssh -p 10022 mobile@127.0.0.1 'killall
 MobileNotes'`, or the app switcher).
 
 ## 4. Where it went: Fila
@@ -162,7 +165,8 @@ Open Notes, then **Inspector**. The list has every process with its CPU and memo
 and open files.
 
 Inspector also has **Loaded Modules**, which would show `LoudNotes.dylib` inside the process.
-In Carryseed 0.10.10 it answers "This isn't available on this device", so here the tweak's own
+In Carryseed 0.10.10 it answered "This isn't available on this device" (0.10.11 does not change
+that), so here the tweak's own
 log line is the proof it loaded:
 
 ```sh
@@ -249,8 +253,7 @@ Section: Tweaks
 /var/jb/Library/MobileSubstrate/DynamicLibraries/LoudNotes.plist
 ```
 
-Reading works as `mobile`; installing and removing need root, which is what the SSH login
-of step 3 is for.
+Reading works as `mobile`; installing and removing go through `sudo`, as in step 3.
 
 ## 8. Build it on the device: Apelin
 
@@ -261,7 +264,7 @@ the code yourself.
 1. Take out the package built on the Mac first, or the two would own the same file:
 
    ```sh
-   ssh -p 10022 root@127.0.0.1 'dpkg -r dev.you.loudnotes'
+   ssh -t -p 10022 mobile@127.0.0.1 'sudo dpkg -r dev.you.loudnotes'
    ```
 
 2. In Apelin, tap **+**, then **New Project**. Tap **Objective-C Tweak** first, then type the
@@ -273,9 +276,8 @@ the code yourself.
 
    ```sh
    P=/var/mobile/Documents/wiki.qaq.apelin/Projects/LoudNotes
-   scp -P 10022 LoudNotes.m root@127.0.0.1:$P/Sources/Tweak.m
-   ssh -p 10022 root@127.0.0.1 "chown mobile:mobile $P/Sources/Tweak.m"
-   ssh -p 10022 root@127.0.0.1 "sed -i 's/\"com.apple.springboard\"/\"com.apple.mobilenotes\"/' $P/apelin-project.json"
+   scp -P 10022 LoudNotes.m mobile@127.0.0.1:$P/Sources/Tweak.m
+   ssh -p 10022 mobile@127.0.0.1 "sed -i 's/\"com.apple.springboard\"/\"com.apple.mobilenotes\"/' $P/apelin-project.json"
    ```
 
    Without a Mac, Apelin's **…** menu has **Open in iGhostVT** and **Open in Fila** for the
@@ -295,19 +297,22 @@ Open Notes: the first words are in capitals again, from a library compiled on th
 ## Clean up
 
 ```sh
-ssh -p 10022 root@127.0.0.1 'dpkg -r local.apelin.loudnotes'
-carryseed exec sh="rm -rf /var/jb/var/root/.ssh /var/root/key.pub"
+ssh -t -p 10022 mobile@127.0.0.1 'sudo dpkg -r local.apelin.loudnotes'
 ```
+
+To take your key out again: `carryseed exec sh="rm -rf /var/jb/var/mobile/.ssh /var/root/key.pub"`.
 
 The forward to port 10022 ends when the device stops.
 
 ## What was tried, and what was not
 
-Run on an iPhone Duo in Carryseed 0.10.10, rootless: every step above, in this order.
+Run on an iPhone Duo in Carryseed, rootless: every step above, in this order, in 0.10.10 with
+a root login where the steps now use `sudo`; then in 0.10.11 the `mobile` login and `sudo` of
+steps 3 and 8.
 
 Not tried: a jailbroken device; a RootHide device; Apelin's agent writing the code (it needs a
-model provider you sign in to); Swift. In Carryseed 0.10.10, `sudo` as `mobile` and
-Inspector's **Loaded Modules** do not work.
+model provider you sign in to); Swift. Inspector's **Loaded Modules** did not work in Carryseed
+0.10.10, and 0.10.11 does not change that.
 
 ## Next
 
