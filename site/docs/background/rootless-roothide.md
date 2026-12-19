@@ -77,8 +77,16 @@ On a RootHide iPhone 14 with iOS 27.2.1 in Carryseed 0.9.3:
   SpringBoard came up with Tumble loaded, and tilting the device poured the icons as on a
   rootless one.
 
-Not tried: a jailbroken device with RootHide, apps other than SpringBoard, and installing the
-RootHide package from the source in Sileo (we installed the same file with dpkg).
+- **From the source, in Sileo:** RootHide's Sileo added `https://mtweak.dev/repo/`, offered
+  Tumble, installed the `iphoneos-arm64e` package (and PreferenceLoader from RootHide's
+  repository with it) and offered **Restart SpringBoard**; after it Tumble was loaded. The
+  add-source link first answered "Invalid URL" there, then showed Add Source with the address
+  filled in.
+- **An app, not only SpringBoard:** a test tweak for the Settings app (a pink frame around its
+  window) loaded there once Settings was picked, and did not before. The same tweak as a
+  rootless package loaded into Settings on a rootless iPhone Duo.
+
+Not tried: a jailbroken device, rootless or RootHide.
 
 ## In Carryseed
 
