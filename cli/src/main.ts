@@ -25,7 +25,7 @@ const version = (() => {
 
 const HELP = `${bold("mtweak")} ${version}: start, build, package and install an iOS tweak
 
-  mtweak new [NAME] [--template reach|hook|theos] [--id dev.you.name] [--bundle com.apple.springboard | --front] [--dir FOLDER] [--yes]
+  mtweak new [NAME] [--template reach|hook|app|theos] [--id dev.you.name] [--bundle com.apple.springboard | --front] [--dir FOLDER] [--yes]
       A project from a template. Asks for what you leave out.
   mtweak build
       The library, in build/NAME.dylib (arm64e and arm64, signed ad hoc).
