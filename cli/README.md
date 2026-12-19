@@ -22,7 +22,7 @@ mtweak classes Name       # a class's methods, or a search (--method WORD)
 mtweak skill install      # the skill that teaches Claude Code, Codex, Cursor or Gemini CLI the round
 ```
 
-Documentation: <https://mtweak.dev/docs/cli/>, and [a tweak from a sentence](https://mtweak.dev/docs/agent/).
+Documentation: <https://mtweak.dev/docs/cli/>, and [tweaks with a coding agent](https://mtweak.dev/docs/agent/).
 
 ## Working on it
 

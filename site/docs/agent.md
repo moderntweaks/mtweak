@@ -1,13 +1,16 @@
 ---
-title: A tweak from a sentence
-sidebar_label: A tweak from a sentence
+title: Tweaks with a coding agent
+sidebar_label: Tweaks with a coding agent
 description: Open the page you want changed in Carryseed, give your coding agent the mtweak skill, and say what should be different. What the agent does, what we saw it manage, and what it cannot do.
 ---
 
-# A tweak from a sentence
+# Tweaks with a coding agent
 
-Open the page you want changed, tell your coding agent what should be different, and get a
-tweak. This page says how to set that up, what happens behind it, and how far it goes.
+Making a tweak used to start with a jailbroken phone, class dumps and a long search for the
+method to hook. Most of that is now work a coding agent can do: you open the page you want
+changed, say what should be different, and it looks into the running app, writes the hook and
+tries it. You still decide what is worth changing, and you still look at the result. This page
+says how to set that up, what happens behind it, and how far it goes.
 
 ```text
 You:    (Calendar open in Carryseed)
@@ -68,10 +71,10 @@ asks the app that is running in front of it.
 
 ## What we saw it manage
 
-We gave a fresh agent (Claude Sonnet, nothing but the skill) one sentence at a time, on an
+We gave a fresh agent (Claude Sonnet, nothing but the skill) one request at a time, on an
 iPhone Duo and an iPhone 14 with iOS 27.2.1 in Carryseed, and looked at what came out.
 
-| | Where | The sentence | What came out | Installs | Minutes |
+| | Where | The request | What came out | Installs | Minutes |
 | --- | --- | --- | --- | --- | --- |
 | 1 | Notes | "No Notes" should say "Nothing yet" | Done | 2 | 2 |
 | 2 | Home Screen | Hide the names under the icons | Done | 1 | 1 |

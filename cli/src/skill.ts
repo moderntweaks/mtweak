@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: MIT
-// mtweak skill: the skill that teaches a coding agent to make a tweak from a sentence, printed
+// mtweak skill: the skill that teaches a coding agent to make a tweak for the page the user has open, printed
 // or saved where the agent finds its skills.
 import { cpSync, existsSync, mkdirSync, readFileSync } from "node:fs";
 import { homedir } from "node:os";

@@ -23,7 +23,7 @@ mtweak inspect --text "No Notes"     # which view shows this, and who owns it
 mtweak classes ICToolbarSummaryView  # what that class can do: the methods to hook
 ```
 
-With [the skill](agent.md), a coding agent does all of it from a sentence.
+With [the skill](agent.md), a coding agent does most of it for you.
 
 ## Get it
 
@@ -208,7 +208,7 @@ mtweak skill install --for claude
 mtweak skill install --dir FOLDER
 ```
 
-[A tweak from a sentence](agent.md) says what it is for.
+[Tweaks with a coding agent](agent.md) says what it is for.
 
 ## Pack: `mtweak package`
 

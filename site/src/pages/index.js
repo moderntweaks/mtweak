@@ -20,7 +20,7 @@ export default function Home() {
               what you want changed; ship to the devices that have a jailbreak.
             </p>
             <div className="mt-actions">
-              <Link className="button button--primary button--lg" to="/docs/agent/">Make one with a sentence</Link>
+              <Link className="button button--primary button--lg" to="/docs/agent/">Make one with an agent</Link>
               <Link className="button button--secondary button--lg" to="/docs/getting-started/">Start developing</Link>
               <Link className="button button--secondary button--lg" to="/repo/">Add the source</Link>
             </div>
@@ -31,16 +31,16 @@ export default function Home() {
           </Link>
         </section>
 
-        <h2>Say it, get a tweak</h2>
+        <h2>Making a tweak got much simpler</h2>
         <section className="mt-grid">
           <div className="mt-card"><h3>1. Open the page</h3><p>In <a href={CARRYSEED}>Carryseed</a>, an iPhone on your Mac, open the app and go to the page you want to be different.</p></div>
-          <div className="mt-card"><h3>2. Say what you want</h3><p>"Make today's circle blue and hide the search button." Your coding agent, with the mtweak skill, looks into the running app, writes the hook and installs it.</p></div>
+          <div className="mt-card"><h3>2. Describe the change</h3><p>"Make today's circle blue and hide the search button." Your coding agent, with the mtweak skill, looks into the running app, writes the hook and installs it.</p></div>
           <div className="mt-card"><h3>3. Look, and say more</h3><p>The change is on the screen a minute or two later, and a package for jailbroken devices is in the folder. Not right? Say what is off.</p></div>
         </section>
         <pre className="mt-code"><code>npx mtweak skill install{'\n'}npx mtweak setup</code></pre>
         <p className="mt-note">
           No Objective-C needed to start: <Link to="/docs/agent/">how it works, and how far it goes</Link>. We gave an agent ten
-          one-sentence tasks; six came out whole, three in part, one not at all. This is for fun and for learning: what comes
+          small tasks; six came out whole, three in part, one not at all. This is for fun and for learning: what comes
           out is an experiment, with no warranty. Try it in Carryseed, and read the one file before it goes onto a phone.
         </p>
 
@@ -67,7 +67,7 @@ export default function Home() {
         <h2>Start here</h2>
         <ul className="mt-list">
           <li><Link to="/docs/getting-started/">Getting started: play with SpringBoard</Link><span>A first hour: two small tweaks for the Home Screen, with and without Theos, and how to choose.</span></li>
-          <li><Link to="/docs/agent/">A tweak from a sentence</Link><span>Open the page, tell your coding agent what to change, and what we saw it manage.</span></li>
+          <li><Link to="/docs/agent/">Tweaks with a coding agent</Link><span>Open the page, tell your coding agent what to change, and what we saw it manage.</span></li>
           <li><Link to="/docs/cli/">The mtweak command</Link><span><code>npx mtweak new</code>, <code>install</code>, <code>package</code>, and <code>inspect</code> to look into a running app.</span></li>
           <li><Link to="/docs/setup/toolchain/">Set up the tools</Link><span>Xcode alone is enough for a tweak that hooks little.</span></li>
           <li><Link to="/docs/setup/theos/">Set up Theos</Link><span>Logos hooks and <code>make package</code>, with an example built and installed step by step.</span></li>
