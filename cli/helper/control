@@ -1,0 +1,9 @@
+Package: dev.mtweak.agent
+Name: MTweak Agent
+Version: 0.2.0
+Architecture: iphoneos-arm64
+Description: Answers mtweak inspect and mtweak classes from inside an app, on a device you develop on.
+Maintainer: Modern Tweaks
+Author: Modern Tweaks
+Section: Development
+Depends: mobilesubstrate, firmware (>= 15.0)

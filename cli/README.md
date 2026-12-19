@@ -6,14 +6,23 @@ and RootHide packages from the one build, installed into a [Carryseed](https://c
 ```sh
 npx mtweak new MyTweak    # nothing to install; or: npm install -g mtweak
 
-mtweak new MyTweak        # a project from a template: reach, hook or theos
+mtweak new MyTweak        # a project from a template: reach, hook, app or theos
 cd MyTweak
 mtweak install --log      # build, put it into a Carryseed device, show what it logged
 mtweak package            # packages/: a rootless and a RootHide .deb
 mtweak doctor             # what there is to build with and to install into
 ```
 
-Documentation: <https://mtweak.dev/docs/cli/>
+And for changing an app that is open in the device, by hand or with a coding agent:
+
+```sh
+mtweak setup              # once a device: ElleKit and the helper that answers from inside apps
+mtweak inspect            # the views of the app in front: classes, texts, owners, actions
+mtweak classes Name       # a class's methods, or a search (--method WORD)
+mtweak skill install      # the skill that teaches Claude Code, Codex, Cursor or Gemini CLI the round
+```
+
+Documentation: <https://mtweak.dev/docs/cli/>, and [a tweak from a sentence](https://mtweak.dev/docs/agent/).
 
 ## Working on it
 
@@ -26,5 +35,6 @@ bun run build             # dist/mtweak.js
 node dist/mtweak.js help
 ```
 
-`src/deb.ts` writes the packages (the same layout as `tools/mkdeb.py`), `templates/` holds what
+`helper/` is the tweak `mtweak setup` installs (`bun run build` compiles it too, which needs
+Xcode) and `skill/` what `mtweak skill` prints or copies. `src/deb.ts` writes the packages (the same layout as `tools/mkdeb.py`), `templates/` holds what
 `mtweak new` copies, with `__NAME__`, `__ID__` and `__BUNDLE__` filled in.

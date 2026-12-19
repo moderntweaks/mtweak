@@ -8,6 +8,8 @@ import { deb, fields } from "../src/deb";
 import { checkBundle, checkId, checkName, write } from "../src/new";
 import { rootlessPaths } from "../src/package";
 import { find } from "../src/project";
+import { gesture, signature, system, type } from "../src/agent";
+import { skillFolder, targets } from "../src/skill";
 
 process.env.MTWEAK_NO_MAIN = "1";
 const { parse } = await import("../src/main");
@@ -87,7 +89,7 @@ test("names, package ids and bundles are checked", () => {
   expect(checkBundle("springboard")).not.toBeNull();
 });
 
-for (const template of ["reach", "hook", "theos"]) {
+for (const template of ["reach", "hook", "app", "theos"]) {
   test(`the ${template} template is filled in and is a project`, () => {
     const folder = join(mkdtempSync(join(tmpdir(), "mtweak-new-")), "Spin");
     write({ name: "Spin", id: "dev.you.spin", template, bundle: "com.apple.Preferences", folder });
@@ -117,4 +119,46 @@ test("source that names /var/jb is noticed", () => {
   write({ name: "P", id: "dev.a.p", template: "reach", bundle: "com.apple.springboard", folder });
   writeFileSync(join(folder, "Extra.m"), '// x\nNSString *p = @"/var/jb/Library/x";\n');
   expect(rootlessPaths(find(folder))).toEqual(["Extra.m:2"]);
+});
+
+test("a type encoding reads as C", () => {
+  expect(type("v")[0]).toBe("void");
+  expect(type("@\"NSString\"16")).toEqual(["NSString *", "16"]);
+  expect(type("{CGRect={CGPoint=dd}{CGSize=dd}}16")).toEqual(["CGRect", "16"]);
+  expect(type("^{CGContext=}")[0]).toBe("CGContext *");
+  expect(type("@?")[0]).toBe("id /* block */");
+  expect(type("rQ")[0]).toBe("unsigned long long");
+});
+
+test("a method reads as its declaration", () => {
+  expect(signature("-", "viewDidAppear:", "v20@0:8B16")).toBe("- (void)viewDidAppear:(BOOL)a1");
+  expect(signature("-", "setTitle:forState:", "v32@0:8@16Q24")).toBe("- (void)setTitle:(id)a1 forState:(unsigned long long)a2");
+  expect(signature("+", "sharedInstance", "@16@0:8")).toBe("+ (id)sharedInstance");
+  expect(signature("-", "frame", "{CGRect={CGPoint=dd}{CGSize=dd}}16@0:8")).toBe("- (CGRect)frame");
+  expect(signature("-", "tableView:cellForRowAtIndexPath:", "@32@0:8@16@24")).toBe("- (id)tableView:(id)a1 cellForRowAtIndexPath:(id)a2");
+});
+
+test("UIKit's own classes are told from an app's", () => {
+  for (const name of ["UIView", "_UIBarBackground", "UIKit.NavigationBarContentView", "SwiftUI._UIInheritedView", "_TtGC7SwiftUI14_UIHostingViewV4Main4Root_", "_TtCC5UIKit20ScrollEdgeEffectView12BackdropView"]) expect(system(name)).toBe(true);
+  for (const name of ["ICNoteBrowseViewController", "SBIconView", "NotesBackgroundView", "MyApp.CartView", "XYBannerView"]) expect(system(name)).toBe(false);
+});
+
+test("a gesture reads as the method it calls", () => {
+  expect(gesture("UITapGestureRecognizer (action=respondToTapGesture:, target=<ICTK2TextView 0x10500 frame=(0 0; 1 1)")).toBe("UITapGestureRecognizer -[ICTK2TextView respondToTapGesture:]");
+  expect(gesture("PKDrawingGestureRecognizer")).toBe("PKDrawingGestureRecognizer");
+});
+
+test("the skill is whole and goes where an agent looks", () => {
+  const folder = skillFolder();
+  const text = readFileSync(join(folder, "SKILL.md"), "utf8");
+  expect(text.startsWith("---\n")).toBe(true);
+  expect(text).toContain("name: mtweak");
+  // Every file it sends the reader to is there.
+  for (const [, file] of text.matchAll(/\]\(([a-z-]+\.md)\)/g)) expect(existsSync(join(folder, file))).toBe(true);
+  const home = mkdtempSync(join(tmpdir(), "mtweak-home-"));
+  expect(targets({}, home)).toEqual([join(home, ".agents", "skills")]);
+  mkdirSync(join(home, ".claude"));
+  expect(targets({}, home)).toEqual([join(home, ".claude", "skills")]);
+  expect(targets({ for: "codex" }, home)).toEqual([join(home, ".codex", "skills")]);
+  expect(() => targets({ for: "nobody" }, home)).toThrow("--for");
 });
