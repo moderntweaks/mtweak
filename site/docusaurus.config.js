@@ -8,7 +8,7 @@ const discord = 'https://discord.gg/wBMKzuYubX';
 export default {
   title: 'Modern Tweaks',
   tagline: 'Tweaks for the iOS of today: how to make them, a package source built in the open, and a directory.',
-  favicon: 'favicon.svg',
+  favicon: 'favicon.png',
   url: 'https://mtweak.dev',
   baseUrl: '/',
   trailingSlash: true,
@@ -35,10 +35,11 @@ export default {
   ],
   themeConfig: {
     colorMode: { respectPrefersColorScheme: true },
+    image: 'img/social.jpg',
     metadata: [{ name: 'description', content: 'How tweaks are made for current iOS, a package source built in the open, and a directory of open-source tweaks.' }],
     navbar: {
       title: 'Modern Tweaks',
-      logo: { alt: '', src: 'favicon.svg' },
+      logo: { alt: '', src: 'img/logo.png', width: 32, height: 32 },
       items: [
         { type: 'docSidebar', sidebarId: 'docs', position: 'left', label: 'Docs' },
         { to: '/repo/', label: 'Source', position: 'left' },
