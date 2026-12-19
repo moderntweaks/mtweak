@@ -9,7 +9,8 @@ PYTHON=${PYTHON:-python3}
 rm -rf build/debs build/site
 for tweak in tweaks/*/; do
   "$tweak/build.sh"
-  "$PYTHON" tools/mkdeb.py "$tweak" build/debs
+  "$PYTHON" tools/mkdeb.py "$tweak" build/debs rootless
+  "$PYTHON" tools/mkdeb.py "$tweak" build/debs roothide
 done
 "$PYTHON" tools/mkmeta.py
 (cd site && npm ci && npx docusaurus build --out-dir ../build/site)

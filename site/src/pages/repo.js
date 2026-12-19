@@ -43,7 +43,11 @@ export default function Repo() {
           published with the site. Nothing is uploaded by hand, and nothing is here that you cannot build yourself.
         </p>
         <p>
-          Packages are rootless: they install under <code>/var/jb</code> and their architecture is <code>iphoneos-arm64</code>.
+          Each package comes in two kinds: rootless (under <code>/var/jb</code>, architecture <code>iphoneos-arm64</code>) and
+          RootHide (<code>iphoneos-arm64e</code>); your package manager takes the one for your system. The rootless ones are
+          what we develop and test with. The RootHide ones hold the same library: we have seen them install on a RootHide
+          system in Carryseed, but not yet seen a tweak from them loaded
+          (<Link to="/docs/background/rootless-roothide/">the details</Link>).
           The source is not signed yet; your package manager checks each download against the hashes in the index, which it
           fetches over HTTPS.
         </p>

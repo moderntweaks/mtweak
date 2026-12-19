@@ -1,15 +1,22 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: MIT
-"""mkdeb.py TWEAK_DIR OUT_DIR: packs a built tweak into a .deb for rootless jailbreaks
-(everything under /var/jb), with Python alone: no dpkg on the machine that builds.
+"""mkdeb.py TWEAK_DIR OUT_DIR [rootless|roothide]: packs a built tweak into a .deb, with Python
+alone: no dpkg on the machine that builds. The same library goes into both kinds; the package
+around it differs:
+
+  rootless (the default)  files under /var/jb, Architecture iphoneos-arm64, scripts run by /var/jb/bin/sh
+  roothide                files from the root (dpkg there puts them into RootHide's own folder),
+                          Architecture iphoneos-arm64e, scripts run by /bin/sh
+
+That is only right for a tweak that names no path under /var/jb itself.
 Files are dated SOURCE_DATE_EPOCH if that is set (the source's last commit, in CI, so the same
 source gives the same package) and now otherwise: a package manager, and Carryseed, tell a
 changed tweak by its files' dates.
 
 A tweak's folder holds: control (the package's fields), NAME.dylib (built by its build.sh),
 NAME.plist (the filter: which programs it goes into) and, if it has them, Preferences.plist
-(PreferenceLoader's page) and the scripts dpkg runs (postinst, prerm, postrm). Prints the
-.deb's path."""
+(PreferenceLoader's page) and the scripts dpkg runs (postinst, prerm, postrm), written for
+rootless. Prints the .deb's path."""
 import gzip
 import io
 import os
@@ -70,19 +77,25 @@ def ar(members):
     return out
 
 
-def build(tweak, out_dir):
+SCHEMES = {"rootless": ("var/jb/", "iphoneos-arm64"), "roothide": ("", "iphoneos-arm64e")}
+
+
+def build(tweak, out_dir, scheme="rootless"):
     tweak, out_dir = pathlib.Path(tweak), pathlib.Path(out_dir)
+    prefix, arch = SCHEMES[scheme]
     name = tweak.name
-    control = (tweak / "control").read_text()
+    control = "".join(f"Architecture: {arch}\n" if line.startswith("Architecture:") else line
+                      for line in (tweak / "control").read_text().splitlines(keepends=True))
     info = fields(control)
-    data = [(f"var/jb/Library/MobileSubstrate/DynamicLibraries/{name}.dylib", (tweak / f"{name}.dylib").read_bytes(), 0o755),
-            (f"var/jb/Library/MobileSubstrate/DynamicLibraries/{name}.plist", (tweak / f"{name}.plist").read_bytes(), 0o644)]
+    data = [(f"{prefix}Library/MobileSubstrate/DynamicLibraries/{name}.dylib", (tweak / f"{name}.dylib").read_bytes(), 0o755),
+            (f"{prefix}Library/MobileSubstrate/DynamicLibraries/{name}.plist", (tweak / f"{name}.plist").read_bytes(), 0o644)]
     prefs = tweak / "Preferences.plist"
     if prefs.exists():
-        data.append((f"var/jb/Library/PreferenceLoader/Preferences/{name}.plist", prefs.read_bytes(), 0o644))
+        data.append((f"{prefix}Library/PreferenceLoader/Preferences/{name}.plist", prefs.read_bytes(), 0o644))
     size = sum(len(d) for _, d, _ in data) // 1024 + 1
     control = control.rstrip("\n") + f"\nInstalled-Size: {size}\n"
-    scripts = [(name, (tweak / name).read_bytes(), 0o755) for name in ("postinst", "prerm", "postrm") if (tweak / name).exists()]
+    scripts = [(name, (tweak / name).read_bytes().replace(b"#!/var/jb/", b"#!/" + prefix.encode(), 1), 0o755)
+               for name in ("postinst", "prerm", "postrm") if (tweak / name).exists()]
     deb = ar([("debian-binary", b"2.0\n"),
               ("control.tar.gz", tar_gz([("control", control.encode(), 0o644)] + scripts)),
               ("data.tar.gz", tar_gz(data))])
@@ -93,4 +106,4 @@ def build(tweak, out_dir):
 
 
 if __name__ == "__main__":
-    print(build(sys.argv[1], sys.argv[2]))
+    print(build(*sys.argv[1:4]))

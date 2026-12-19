@@ -33,6 +33,10 @@ Everything here was run as written on an iPhone Duo with iOS 27.2.1 in Carryseed
 
 Theos comes in at step 3; you do not need it before.
 
+Everything here is **rootless**: in Carryseed, a device with **Settings > Packages > Rootless**; on a
+jailbroken device, a rootless jailbreak. A RootHide system needs a second package of the same
+tweak, which is a later step ([Rootless and RootHide](background/rootless-roothide.md)).
+
 ## Which way: with Theos or without?
 
 A tweak changes a running program in one of two ways, and that decides the tools.
@@ -229,6 +233,7 @@ When you are done: `carryseed tweak remove name=HelloIcons`.
 ## Where to go from here
 
 - **Understand what just happened**: [How a tweak works](background/how-tweaks-work.md) and [Hooks](background/hooks.md).
+- **Reach RootHide users too**: the same library, packed a second time: [Rootless and RootHide: one tweak, two packages](background/rootless-roothide.md).
 - **Make it a package** others can install: [A rootless package by hand](techniques/rootless-deb.md), or `make package` as above.
 - **Give it settings**: [Settings that need no one else](techniques/settings.md).
 - **Read a finished one**: [Tumble](/tweaks/tumble/) is step 2 grown up: it reaches for the same `SBIconView`s and moves them with the device's tilt and hinge. Its [source](https://github.com/moderntweaks/mtweak/blob/main/tweaks/Tumble/Tumble.m) is one file.
