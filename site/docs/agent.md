@@ -50,6 +50,10 @@ Then:
    the bottom", "the number under the title") rather than what you guess the code is.
 3. Look at the device when it says it is done. Say what is still off; it goes another round.
 
+An agent that should know more than the skill can read these docs as plain Markdown: start it
+at [mtweak.dev/llms.txt](https://mtweak.dev/llms.txt), which lists every page, or give it
+[llms-full.txt](https://mtweak.dev/llms-full.txt), all of them in one file.
+
 ## What the agent does
 
 The [skill](https://github.com/moderntweaks/mtweak/tree/main/cli/skill) is three files: the

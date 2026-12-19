@@ -20,6 +20,8 @@ export default {
   onBrokenAnchors: 'warn',
   markdown: { format: 'detect', hooks: { onBrokenMarkdownLinks: 'throw' } },
   i18n: { defaultLocale: 'en', locales: ['en'] },
+  // llms.txt, llms-full.txt and a .md beside every page, for language models (plugins/llms.mjs).
+  plugins: [['./plugins/llms.mjs', { intro: 'llms-intro.md' }]],
   presets: [
     [
       'classic',
@@ -93,6 +95,7 @@ export default {
             { label: 'iDroid: iOS on Android', href: 'https://idroid.run/' },
             { label: 'Blog', to: '/blog/' },
             { label: 'GitHub', href: github },
+            { label: 'llms.txt (for AI agents)', href: 'https://mtweak.dev/llms.txt' },
           ],
         },
       ],
