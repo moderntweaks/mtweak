@@ -72,11 +72,13 @@ For a tweak without paths, repacking as above gives the same result.
 On a RootHide iPhone 14 with iOS 27.2.1 in Carryseed 0.9.3:
 
 - Tumble's **rootless** package: refused by dpkg, as above.
-- Tumble's **RootHide** package: accepted and unpacked by dpkg, its files in RootHide's
-  folder.
-- **Not yet seen:** the tweak loaded and working there. That needs RootHide's ElleKit
-  installed and the Home Screen picked as an app tweaks go into, which we have not done.
-  Until then the RootHide package is offered as untested.
+- Tumble's **RootHide** package: installed by dpkg, its files in RootHide's folder. With
+  RootHide's ElleKit (1.2-3) installed and the Home Screen picked as an app tweaks go into,
+  SpringBoard came up with Tumble loaded, and tilting the device poured the icons as on a
+  rootless one.
+
+Not tried: a jailbroken device with RootHide, apps other than SpringBoard, and installing the
+RootHide package from the source in Sileo (we installed the same file with dpkg).
 
 ## In Carryseed
 

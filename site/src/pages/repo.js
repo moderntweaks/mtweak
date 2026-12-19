@@ -45,8 +45,8 @@ export default function Repo() {
         <p>
           Each package comes in two kinds: rootless (under <code>/var/jb</code>, architecture <code>iphoneos-arm64</code>) and
           RootHide (<code>iphoneos-arm64e</code>); your package manager takes the one for your system. The rootless ones are
-          what we develop and test with. The RootHide ones hold the same library: we have seen them install on a RootHide
-          system in Carryseed, but not yet seen a tweak from them loaded
+          what we develop with. The RootHide ones hold the same library, and we have seen Tumble's install and load on a
+          RootHide system in Carryseed
           (<Link to="/docs/background/rootless-roothide/">the details</Link>).
           The source is not signed yet; your package manager checks each download against the hashes in the index, which it
           fetches over HTTPS.
