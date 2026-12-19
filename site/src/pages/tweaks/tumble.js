@@ -30,7 +30,7 @@ export default function Tumble() {
           <Link className="button button--primary button--lg" to="/repo/">Get it from the source</Link>
           <a className="button button--secondary button--lg" href={`${GITHUB}/tree/main/tweaks/Tumble`}>Read the source</a>
         </div>
-        <p className="mt-meta">Version {tumble.version} · MIT · iOS 15 and later · rootless, and RootHide (untested)</p>
+        <p className="mt-meta">Version {tumble.version} · MIT · iOS 15 and later · rootless and RootHide</p>
 
         <h2>See it</h2>
         <div className="mt-demo">
@@ -76,7 +76,7 @@ export default function Tumble() {
         <ul>
           <li>iOS and iPadOS 27.2.1 in <a href="https://carryseed.com/">Carryseed</a>: iPhone Duo (both screens, hinge and tilt), iPhone 14 and iPad mini (upright and turned; Carryseed 0.9.3 or later for an iPad).</li>
           <li>Installed from this source with Sileo on a Carryseed iPhone Duo: add the source, Get, Restart SpringBoard.</li>
-          <li>RootHide: the package installs on a RootHide iPhone 14 in Carryseed; we have not yet seen Tumble loaded there.</li>
+          <li>RootHide: the RootHide package, on a RootHide iPhone 14 in Carryseed with RootHide's ElleKit and the Home Screen picked: loaded, and the tilt effect works.</li>
           <li>Built for iOS 15 and later and for jailbroken devices with ElleKit or Substitute. We have not yet run it on a jailbroken device ourselves; if you do, <a href={`${GITHUB}/issues`}>tell us what you see</a>.</li>
         </ul>
 
