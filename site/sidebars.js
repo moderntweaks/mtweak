@@ -3,6 +3,7 @@ export default {
   docs: [
     'index',
     'getting-started',
+    'tools-tutorial',
     'agent',
     'cli',
     { type: 'category', label: 'Set up', collapsed: false, items: ['setup/toolchain', 'setup/theos', 'setup/carryseed', 'setup/device', 'setup/tools'] },

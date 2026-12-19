@@ -28,6 +28,9 @@ Apelin, iGhostVT, Inspector, Fila and Xrash come from OwnGoal's package source,
 `https://apt.owngoal.dev`. Add it in the package manager and install them like any package.
 OpenSSH is in Procursus, which a rootless setup already has.
 
+[The tutorial](../tools-tutorial.md) uses them all on one tweak, from the first build to a
+crash and its fix.
+
 ## What each is for in tweak work
 
 - **Did my tweak load, and into what?** Inspector lists the processes; a tweak that should be in
