@@ -65,6 +65,8 @@ a.mt-card:hover { text-decoration: none; border-color: var(--ifm-color-primary);
 .mt-shot.phone img { max-width: 300px; margin-left: auto; margin-right: auto; }
 .mt-hero { display: grid; grid-template-columns: 1fr 1.15fr; gap: 40px; align-items: center; }
 .mt-demo { display: grid; grid-template-columns: 1.9fr 1fr; gap: 26px; align-items: center; }
+.mt-featured { grid-template-columns: 1fr 1fr; margin-bottom: 2rem; }
+.mt-featured h3 { font-size: 1.6rem; }
 
 .mt-art { display: block; width: 100%; height: auto; }
 .mt-art .screen { fill: var(--mt-screen); }

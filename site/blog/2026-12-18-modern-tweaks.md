@@ -29,7 +29,7 @@ to know to use that, written down as we find it out, and a place to publish what
   into a process, hooks, rootless packages), and technique notes from things we built.
 - **[A package source](/repo/)**: `https://mtweak.dev/repo/`, for Sileo and Zebra. Every
   package on it is built by CI from this site's public repository.
-- **[A directory](/directory/)** of open-source tweaks, ours and others', with what we saw
+- **[A directory](/tweaks/)** of open-source tweaks, ours and others', with what we saw
   when we tried each.
 
 ## Tumble

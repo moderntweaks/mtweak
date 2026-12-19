@@ -48,7 +48,7 @@ export default function Home() {
         <section className="mt-grid">
           <Link className="mt-card" to="/docs/"><h3>Docs</h3><p>Set up the tools, the background you need, and short, tested notes on techniques for current iOS.</p></Link>
           <Link className="mt-card" to="/repo/"><h3>Source</h3><p>A package source for Sileo and Zebra. Every package is built by CI from one public repository.</p></Link>
-          <Link className="mt-card" to="/directory/"><h3>Directory</h3><p>Open-source tweaks from here and elsewhere, each with where to get it and what we saw when we tried it.</p></Link>
+          <Link className="mt-card" to="/tweaks/"><h3>Tweaks</h3><p>Tumble, made here, and a directory of open-source tweaks from elsewhere, each with where to get it and what we saw when we tried it.</p></Link>
         </section>
 
         <h2>One workflow, three places to run</h2>

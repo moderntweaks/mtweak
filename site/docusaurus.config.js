@@ -47,7 +47,7 @@ export default {
       items: [
         { type: 'docSidebar', sidebarId: 'docs', position: 'left', label: 'Docs' },
         { to: '/repo/', label: 'Source', position: 'left' },
-        { to: '/directory/', label: 'Directory', position: 'left' },
+        { to: '/tweaks/', label: 'Tweaks', position: 'left' },
         { to: '/blog/', label: 'Blog', position: 'left' },
         {
           label: 'Community', position: 'right',
@@ -75,7 +75,7 @@ export default {
           items: [
             { label: 'The package source', to: '/repo/' },
             { label: 'Tumble', to: '/tweaks/tumble/' },
-            { label: 'Directory', to: '/directory/' },
+            { label: 'Tweaks', to: '/tweaks/' },
           ],
         },
         {
