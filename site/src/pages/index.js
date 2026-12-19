@@ -19,7 +19,7 @@ export default function Home() {
               tweaks worth knowing. Develop on the newest iOS without waiting for a jailbreak; ship to the devices that have one.
             </p>
             <div className="mt-actions">
-              <Link className="button button--primary button--lg" to="/docs/">Start developing</Link>
+              <Link className="button button--primary button--lg" to="/docs/getting-started/">Start developing</Link>
               <Link className="button button--secondary button--lg" to="/repo/">Add the source</Link>
             </div>
           </div>
@@ -51,6 +51,7 @@ export default function Home() {
 
         <h2>Start here</h2>
         <ul className="mt-list">
+          <li><Link to="/docs/getting-started/">Getting started: play with SpringBoard</Link><span>A first hour: two small tweaks for the Home Screen, with and without Theos, and how to choose.</span></li>
           <li><Link to="/docs/setup/toolchain/">Set up the tools</Link><span>Xcode alone is enough for a tweak that hooks little.</span></li>
           <li><Link to="/docs/setup/theos/">Set up Theos</Link><span>Logos hooks and <code>make package</code>, with an example built and installed step by step.</span></li>
           <li><Link to="/docs/setup/carryseed/">Set up Carryseed for tweaks</Link><span>A device on your Mac to install into, with the newest iOS and no jailbreak.</span></li>
