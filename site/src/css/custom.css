@@ -50,6 +50,8 @@ a.mt-card:hover { text-decoration: none; border-color: var(--ifm-color-primary);
 .mt-risk { background: var(--mt-risk); border: 1px solid var(--mt-risk-line); border-radius: 16px; padding: 18px 20px; margin: 2em 0; }
 .mt-risk h3 { margin: 0; }
 .mt-risk p { margin: 0.5em 0 0; font-size: 0.96rem; }
+.mt-page pre { overflow-x: auto; padding: 14px 16px; border-radius: 12px; background: var(--ifm-color-emphasis-100); }
+.mt-page pre code { background: none; border: 0; padding: 0; }
 .mt-address code { font-size: 1.1rem; padding: 10px 16px; border-radius: 12px; display: inline-block; overflow-wrap: anywhere; }
 .mt-list { list-style: none; padding: 0; margin: 0; border-top: 1px solid var(--ifm-color-emphasis-200); }
 .mt-list li { padding: 14px 0; border-bottom: 1px solid var(--ifm-color-emphasis-200); }
