@@ -1,14 +1,14 @@
 ---
 # SPDX-License-Identifier: MIT
 name: mtweak
-description: Make an iOS tweak from a sentence, for the page the user has open in Carryseed (iOS running on their Mac). Use when the user asks to change how an iOS app or the Home Screen looks or behaves ("hide this banner", "make this button do X", "change this text", "add a gesture here"), asks for a tweak, a hook or a jailbreak tweak to be written, or asks what class draws something on an iOS screen. Looks into the running app with the `mtweak` command (which views are on screen, which classes and methods are behind them), writes the tweak, installs it in seconds, checks the result on the screen, and packs it as a .deb for rootless and RootHide.
+description: Make an iOS tweak from the user's description, for the page the user has open in Carryseed (iOS running on their Mac). Use when the user asks to change how an iOS app or the Home Screen looks or behaves ("hide this banner", "make this button do X", "change this text", "add a gesture here"), asks for a tweak, a hook or a jailbreak tweak to be written, or asks what class draws something on an iOS screen. Looks into the running app with the `mtweak` command (which views are on screen, which classes and methods are behind them), writes the tweak, installs it in seconds, checks the result on the screen, and packs it as a .deb for rootless and RootHide.
 license: MIT
 ---
 
 # Making a tweak for the page in front
 
 The user has an iPhone or iPad running in Carryseed on this Mac, with an app open on the page
-they want changed, and tells you the change in a sentence. You find what draws that page,
+they want changed, and tells you the change in their own words. You find what draws that page,
 write a small library that changes it (a tweak), put it into the device, and look at the
 result. One round takes about ten seconds, so work in small rounds: one change, install, look.
 

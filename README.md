@@ -10,8 +10,9 @@ built in the open, and a directory of open-source tweaks.
 - **Directory** (`site/src/data/directory.json`): open-source tweaks, where to get them, and what we
   saw when we tried them.
 
-**A tweak from a sentence**: open an app's page in Carryseed, run `npx mtweak skill install`,
-and tell your coding agent what should change there
+**Much less to learn**: open an app's page in Carryseed, run `npx mtweak skill install`,
+and tell your coding agent what should change there; it finds the classes, writes the hook and
+tries it
 ([how, and how far it goes](https://mtweak.dev/docs/agent/)). For fun and for learning.
 
 Develop and preview with [Carryseed](https://carryseed.com/) (iOS's user space on an Apple
