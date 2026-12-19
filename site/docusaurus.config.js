@@ -54,6 +54,7 @@ export default {
           items: [{ href: telegram, label: 'Telegram' }, { href: discord, label: 'Discord' }, { href: `${github}/issues`, label: 'Issues on GitHub' }],
         },
         { href: 'https://carryseed.com/', label: 'Carryseed', position: 'right' },
+        { href: 'https://idroid.run/', label: 'iDroid', position: 'right' },
         { href: github, label: 'GitHub', position: 'right' },
       ],
     },
