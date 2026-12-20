@@ -1,17 +1,17 @@
 /* SPDX-License-Identifier: MIT */
 :root {
-  --ifm-color-primary: #0a5fe0;
-  --ifm-color-primary-dark: #0956ca;
-  --ifm-color-primary-darker: #0851be;
-  --ifm-color-primary-darkest: #07439d;
-  --ifm-color-primary-light: #1a6df2;
-  --ifm-color-primary-lighter: #2975f3;
-  --ifm-color-primary-lightest: #518ff5;
-  --ifm-background-color: #fbfbfd;
-  --ifm-navbar-background-color: #fbfbfd;
+  --ifm-color-primary: #c94a0a;
+  --ifm-color-primary-dark: #b54309;
+  --ifm-color-primary-darker: #ab3f08;
+  --ifm-color-primary-darkest: #8d3407;
+  --ifm-color-primary-light: #dd520b;
+  --ifm-color-primary-lighter: #e8570c;
+  --ifm-color-primary-lightest: #f2763a;
+  --ifm-background-color: #fffcf6;
+  --ifm-navbar-background-color: #fffcf6;
   --ifm-code-font-size: 92%;
-  --ifm-footer-background-color: #12141a;
-  --mt-screen: #e9eef6;
+  --ifm-footer-background-color: #fff1df;
+  --mt-screen: #fff0dc;
   --mt-risk: #fff6e5;
   --mt-risk-line: #f0c36d;
 }

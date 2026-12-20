@@ -40,7 +40,7 @@ export default {
     ],
   ],
   themeConfig: {
-    colorMode: { respectPrefersColorScheme: true },
+    colorMode: { defaultMode: 'light', respectPrefersColorScheme: false },
     image: 'img/social.jpg',
     metadata: [{ name: 'description', content: 'How tweaks are made for current iOS, a package source built in the open, and a directory of open-source tweaks.' }],
     navbar: {
@@ -61,7 +61,7 @@ export default {
       ],
     },
     footer: {
-      style: 'dark',
+      style: 'light',
       links: [
         {
           title: 'Learn',

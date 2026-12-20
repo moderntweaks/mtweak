@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 400" width="1200" height="400" role="img" aria-labelledby="title desc">
+<!-- SPDX-License-Identifier: MIT -->
+<title id="title">Ten trials: a fresh agent, only the skill, one request</title>
+<desc id="desc">Of ten trials, each a fresh Sonnet subagent with only the Carryseed skill and one request, six were done whole, three in part, and one failed. The requests used Calendar, Notes, Reminders, Settings, Clock, Music and the Home Screen.</desc>
+<defs>
+<linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fffaf2"/><stop offset="1" stop-color="#ffeedd"/></linearGradient>
+<marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#f59e0b"/></marker>
+</defs>
+<style>
+text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; fill: #2b2118; }
+.title { font-size: 30px; font-weight: 700; }
+.label { font-size: 17px; font-weight: 650; }
+.head { font-size: 21px; font-weight: 700; }
+.body { font-size: 16px; fill: #5c4d40; }
+.dev { fill: #ffffff; stroke: #14b8a6; stroke-width: 1.5; }
+.ship { fill: #ffffff; stroke: #ec4899; stroke-width: 1.5; }
+.line { stroke: #f59e0b; stroke-width: 2.5; fill: none; }
+</style>
+<rect width="1200" height="400" rx="28" fill="url(#bg)"/>
+<text class="title" x="600" y="58" text-anchor="middle" style="font-size:26px">Ten trials: a fresh agent, only the skill, one request</text>
+<text x="250" y="141" text-anchor="end" style="font-size:20px">Done whole</text>
+<rect x="280" y="110" width="720" height="48" rx="10" fill="#22c55e"/>
+<text x="1018" y="143" style="font-size:24px;font-weight:700">6</text>
+<text x="250" y="219" text-anchor="end" style="font-size:20px">Done in part</text>
+<rect x="280" y="188" width="360" height="48" rx="10" fill="#f59e0b"/>
+<text x="658" y="221" style="font-size:24px;font-weight:700">3</text>
+<text x="250" y="297" text-anchor="end" style="font-size:20px">Failed</text>
+<rect x="280" y="266" width="120" height="48" rx="10" fill="#f43f5e"/>
+<text x="418" y="299" style="font-size:24px;font-weight:700">1</text>
+<text class="body" x="600" y="366" text-anchor="middle">A fresh Sonnet subagent each time; Calendar, Notes, Reminders, Settings, Clock, Music and the Home Screen</text>
+</svg>

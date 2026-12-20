@@ -42,7 +42,7 @@ and Modern Tweaks is our attempt to make that easy for anyone.
 
 The third, knowledge, is what the tools on this site are for.
 
-![The loop: write, install, look; then package, the source, a jailbroken device](/img/blog/agents-loop.png)
+![The loop: write, install, look; then package, the source, a jailbroken device](/img/blog/agents-loop.svg)
 
 ## The loop on a Mac
 
@@ -142,7 +142,7 @@ installs it, looks at the screen and tries again.
 Whether that works is a question of fact, so we tried. Ten times, a fresh agent (Sonnet)
 that had the skill and nothing else, and one request each.
 
-![Six done whole, three in part, one failed](/img/blog/agents-trials.png)
+![Six done whole, three in part, one failed](/img/blog/agents-trials.svg)
 
 Six came out whole: a text in Notes changed, the names under the icons hidden, the
 stopwatch's digits red with a question before Start, round icons with a double tap that
