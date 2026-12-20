@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 760" width="720" height="760" role="img" aria-labelledby="title desc">
+<!-- SPDX-License-Identifier: MIT -->
+<title id="title">What runs when, as a tweak loads</title>
+<desc id="desc">The process starts. dyld loads the tweak and holds its lock while the constructor runs on the main thread: there, read settings and register for notifications. Do not start CoreMotion, call dispatch_sync, or wait for another thread: if that thread needs dyld, both wait for ever and SpringBoard hangs with no crash and no log. Then dyld lets go, UIApplication and its windows exist, and the main queue turns: a block put there with dispatch_after starts motion and finds views.</desc>
+<defs>
+<linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#14112b"/><stop offset="1" stop-color="#1d1230"/></linearGradient>
+<linearGradient id="accent" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#a78bfa"/><stop offset="1" stop-color="#f472b6"/></linearGradient>
+</defs>
+<style>
+text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; fill: #e9e6f5; }
+.title { font-size: 30px; font-weight: 700; }
+.head { font-size: 22px; font-weight: 650; }
+.body { font-size: 19px; fill: #c9c3e0; }
+.small { font-size: 17px; fill: #c9c3e0; }
+.ok { font-size: 19px; fill: #5eead4; }
+.no { font-size: 19px; fill: #fda4af; }
+.lock { fill: #fb923c1f; stroke: #fb923c; stroke-width: 1.5; stroke-dasharray: 6 5; }
+.later { fill: #2dd4bf17; stroke: #2dd4bf; stroke-width: 1.5; }
+.dot { fill: #c4b5fd; }
+</style>
+<rect width="720" height="760" rx="28" fill="url(#bg)"/>
+<text class="title" x="40" y="62">What runs when, as a tweak loads</text>
+<rect x="40" y="80" width="140" height="4" rx="2" fill="url(#accent)"/>
+
+<!-- the time line -->
+<line x1="64" y1="122" x2="64" y2="712" stroke="#c4b5fd" stroke-width="3" stroke-linecap="round"/>
+
+<circle class="dot" cx="64" cy="130" r="9"/>
+<text class="head" x="92" y="138">The process starts</text>
+
+<rect class="lock" x="88" y="164" width="592" height="300" rx="16"/>
+<text class="head" x="110" y="200" fill="#fdba74">dyld loads your library, and holds its lock</text>
+<circle class="dot" cx="64" cy="232" r="9"/>
+<text class="head" x="110" y="240">Your constructor runs (main thread)</text>
+<text class="ok" x="110" y="276">✓  read your settings</text>
+<text class="ok" x="110" y="306">✓  register for notifications</text>
+<text class="no" x="110" y="346">✗  start CoreMotion, dispatch_sync,</text>
+<text class="no" x="138" y="374">wait for another thread</text>
+<text class="small" x="110" y="412">If that thread needs dyld, the two wait for ever:</text>
+<text class="small" x="110" y="438">SpringBoard hangs. No crash, no log.</text>
+
+<circle class="dot" cx="64" cy="500" r="9"/>
+<text class="head" x="92" y="508">dyld lets go</text>
+<circle class="dot" cx="64" cy="560" r="9"/>
+<text class="head" x="92" y="568">UIApplication and its windows exist</text>
+
+<rect class="later" x="88" y="600" width="592" height="122" rx="16"/>
+<circle class="dot" cx="64" cy="640" r="9"/>
+<text class="head" x="110" y="648">The main queue turns</text>
+<text class="ok" x="110" y="682">✓  your dispatch_after block: start motion,</text>
+<text class="ok" x="138" y="708">find views, do the real work</text>
+</svg>

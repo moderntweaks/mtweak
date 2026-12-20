@@ -18,6 +18,10 @@ three.delegate = taps;             // recognize alongside SpringBoard's own
 [homeScreenWindow addGestureRecognizer:three];
 ```
 
+![Tumble's panel over the Home Screen: On, the effects Pour, Lean, Scatter, Wave and Spin, Strength, Move the Dock's Apps, and Done](/img/techniques/settings-panel.jpg)
+
+*Tumble's own panel on an iPhone 14, iOS 27.2.1, in Carryseed 0.10.16, opened with three taps on an empty part of the Home Screen.*
+
 ## Where the values live
 
 Store them with `CFPreferences` under your own domain, and post a Darwin notification when they change so every process that reads them reloads:

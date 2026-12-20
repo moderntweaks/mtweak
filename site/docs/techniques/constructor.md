@@ -12,6 +12,8 @@ What happens: a constructor runs on the main thread while dyld still holds its l
 
 Starting CoreMotion does exactly that: it hops to its own thread and waits for it. So does anything that calls `dispatch_sync` onto a queue you do not own.
 
+![A time line: the process starts; dyld loads your library and holds its lock while your constructor runs, where reading settings and registering for notifications are fine and starting CoreMotion, dispatch_sync or waiting for a thread can hang SpringBoard with no crash and no log; dyld lets go; UIApplication and its windows exist; the main queue turns and your dispatch_after block does the real work.](/img/techniques/constructor.svg)
+
 The rule that follows is short. In the constructor, set up state that needs no one else: read preferences, register for notifications. Put everything else on the main queue for later:
 
 ```objc

@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 700" width="720" height="700" role="img" aria-labelledby="title desc">
+<!-- SPDX-License-Identifier: MIT -->
+<title id="title">A tweak is one file</title>
+<desc id="desc">One Objective-C file built by the iOS SDK's clang into a library for arm64e and arm64. Three things make it a tweak: a constructor, which runs when the library is loaded; a filter, a plist naming the processes it goes into; and a signature, ad hoc is enough. The loader, ElleKit, reads the filter and puts the library into SpringBoard as SpringBoard starts.</desc>
+<defs>
+<linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#14112b"/><stop offset="1" stop-color="#1d1230"/></linearGradient>
+<linearGradient id="accent" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#a78bfa"/><stop offset="1" stop-color="#f472b6"/></linearGradient>
+<marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#c4b5fd"/></marker>
+</defs>
+<style>
+text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; fill: #e9e6f5; }
+.title { font-size: 30px; font-weight: 700; }
+.head { font-size: 23px; font-weight: 650; }
+.body { font-size: 19px; fill: #c9c3e0; }
+.code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 18px; fill: #f9a8d4; }
+.num { font-size: 20px; font-weight: 700; fill: #14112b; }
+.box { fill: #ffffff0d; stroke: #ffffff26; stroke-width: 1.5; }
+.file { fill: #a78bfa1f; stroke: #a78bfa; stroke-width: 1.5; }
+.end { fill: #2dd4bf1a; stroke: #2dd4bf; stroke-width: 1.5; }
+.line { stroke: #c4b5fd; stroke-width: 2.5; fill: none; }
+</style>
+<rect width="720" height="700" rx="28" fill="url(#bg)"/>
+<text class="title" x="40" y="62">A tweak is one file</text>
+<rect x="40" y="80" width="140" height="4" rx="2" fill="url(#accent)"/>
+
+<rect class="file" x="40" y="110" width="640" height="78" rx="16"/>
+<text class="code" x="64" y="145">Tumble.m  →  clang  →  Tumble.dylib</text>
+<text class="body" x="64" y="173">the iOS SDK's compiler, for arm64e and arm64</text>
+<path class="line" d="M360 190 V214" marker-end="url(#arrow)"/>
+
+<text class="body" x="40" y="246">Three things make it a tweak:</text>
+
+<rect class="box" x="40" y="262" width="640" height="84" rx="16"/>
+<circle cx="76" cy="304" r="18" fill="url(#accent)"/><text class="num" x="69.5" y="311">1</text>
+<text class="head" x="110" y="295">A constructor: the entry point</text>
+<text class="code" x="110" y="326">__attribute__((constructor))</text>
+
+<rect class="box" x="40" y="358" width="640" height="84" rx="16"/>
+<circle cx="76" cy="400" r="18" fill="url(#accent)"/><text class="num" x="69.5" y="407">2</text>
+<text class="head" x="110" y="391">A filter: which processes</text>
+<text class="code" x="110" y="422">Tumble.plist  Bundles: com.apple.springboard</text>
+
+<rect class="box" x="40" y="454" width="640" height="84" rx="16"/>
+<circle cx="76" cy="496" r="18" fill="url(#accent)"/><text class="num" x="69.5" y="503">3</text>
+<text class="head" x="110" y="487">A signature: dyld refuses unsigned code</text>
+<text class="code" x="110" y="518">codesign -f -s - Tumble.dylib</text>
+
+<path class="line" d="M360 540 V566" marker-end="url(#arrow)"/>
+<rect class="end" x="40" y="574" width="640" height="90" rx="16"/>
+<text class="head" x="64" y="611">The loader (ElleKit) reads the filter</text>
+<text class="body" x="64" y="642">and puts the library into SpringBoard as it starts.</text>
+</svg>

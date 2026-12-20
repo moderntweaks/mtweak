@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 720" width="720" height="720" role="img" aria-labelledby="title desc">
+<!-- SPDX-License-Identifier: MIT -->
+<title id="title">The loop: build, install, look</title>
+<desc id="desc">Build the tweak with ./build.sh. Install it with carryseed tweak install, which answers loaded, not loaded, crashed or hung; after crashed or hung the tweak is already removed and the Home Screen is back. Look with carryseed log, screen, tilt, shake and hinge. Then change the file and go round again; a coding agent can run the same loop.</desc>
+<defs>
+<linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#14112b"/><stop offset="1" stop-color="#1d1230"/></linearGradient>
+<linearGradient id="accent" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#a78bfa"/><stop offset="1" stop-color="#f472b6"/></linearGradient>
+<marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#c4b5fd"/></marker>
+</defs>
+<style>
+text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; fill: #e9e6f5; }
+.title { font-size: 30px; font-weight: 700; }
+.head { font-size: 24px; font-weight: 700; }
+.body { font-size: 19px; fill: #c9c3e0; }
+.code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 18px; fill: #f9a8d4; }
+.tag { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 17px; }
+.box { fill: #ffffff0d; stroke: #a78bfa; stroke-width: 1.5; }
+.line { stroke: #c4b5fd; stroke-width: 2.5; fill: none; }
+</style>
+<rect width="720" height="720" rx="28" fill="url(#bg)"/>
+<text class="title" x="40" y="62">The loop: build, install, look</text>
+<rect x="40" y="80" width="140" height="4" rx="2" fill="url(#accent)"/>
+
+<rect class="box" x="40" y="110" width="580" height="92" rx="16"/>
+<text class="head" x="64" y="146">1  Build</text>
+<text class="code" x="64" y="180">./build.sh</text>
+<path class="line" d="M330 204 V232" marker-end="url(#arrow)"/>
+
+<rect class="box" x="40" y="240" width="580" height="236" rx="16"/>
+<text class="head" x="64" y="276">2  Install</text>
+<text class="code" x="64" y="310">carryseed tweak install file=Tumble.dylib</text>
+<text class="body" x="64" y="346">It answers what happened:</text>
+<rect x="64" y="362" width="104" height="34" rx="17" fill="#2dd4bf2e"/><text class="tag" x="80" y="385" fill="#5eead4">loaded</text>
+<rect x="180" y="362" width="136" height="34" rx="17" fill="#fbbf242b"/><text class="tag" x="196" y="385" fill="#fcd34d">not loaded</text>
+<rect x="328" y="362" width="110" height="34" rx="17" fill="#fb71852b"/><text class="tag" x="344" y="385" fill="#fda4af">crashed</text>
+<rect x="450" y="362" width="78" height="34" rx="17" fill="#fb71852b"/><text class="tag" x="466" y="385" fill="#fda4af">hung</text>
+<text class="body" x="64" y="428">After the last two the tweak is already removed</text>
+<text class="body" x="64" y="454">and the Home Screen is back.</text>
+<path class="line" d="M330 478 V506" marker-end="url(#arrow)"/>
+
+<rect class="box" x="40" y="514" width="580" height="122" rx="16"/>
+<text class="head" x="64" y="550">3  Look</text>
+<text class="code" x="64" y="584">carryseed log match=Tumble</text>
+<text class="code" x="64" y="614">carryseed screen · tilt · shake · hinge</text>
+
+<path class="line" d="M622 575 H668 V156 H632" marker-end="url(#arrow)"/>
+<text class="body" x="40" y="680">Change the file, go round again. An agent can too.</text>
+</svg>

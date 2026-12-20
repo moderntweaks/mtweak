@@ -16,6 +16,8 @@ carryseed log bundle=com.apple.springboard match=Tumble
 
 `tweak install` answers with what happened: `loaded`, `not loaded`, `crashed` or `hung`. For the last two the tweak is already removed and the Home Screen is back.
 
+![The loop: 1 build with ./build.sh; 2 install with carryseed tweak install, which answers loaded, not loaded, crashed or hung, and removes the tweak after the last two; 3 look with carryseed log, screen, tilt, shake and hinge; then round again.](/img/techniques/loop.svg)
+
 Then drive the device the way a hand would:
 
 ```sh
