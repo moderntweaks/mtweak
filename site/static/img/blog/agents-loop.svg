@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 470" width="1200" height="470" role="img" aria-labelledby="title desc">
+<!-- SPDX-License-Identifier: MIT -->
+<title id="title">A tweak, from an idea to a phone</title>
+<desc id="desc">Develop and test with no jailbroken phone and no cable: write the tweak on the Mac with the iOS SDK, or hand it to a coding agent; mtweak install builds, signs and puts it into iOS inside Carryseed; seconds later you know whether it loaded, crashed or hung. Then ship: mtweak package makes rootless and RootHide packages from one source; the Sileo source mtweak.dev/repo is built by CI from the public repo; the day a jailbreak exists, add the source on the jailbroken device and install.</desc>
+<defs>
+<linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fffaf2"/><stop offset="1" stop-color="#ffeedd"/></linearGradient>
+<marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#f59e0b"/></marker>
+</defs>
+<style>
+text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; fill: #2b2118; }
+.title { font-size: 30px; font-weight: 700; }
+.label { font-size: 17px; font-weight: 650; }
+.head { font-size: 21px; font-weight: 700; }
+.body { font-size: 16px; fill: #5c4d40; }
+.dev { fill: #ffffff; stroke: #14b8a6; stroke-width: 1.5; }
+.ship { fill: #ffffff; stroke: #ec4899; stroke-width: 1.5; }
+.line { stroke: #f59e0b; stroke-width: 2.5; fill: none; }
+</style>
+<rect width="1200" height="470" rx="28" fill="url(#bg)"/>
+<text class="title" x="600" y="56" text-anchor="middle">A tweak, from an idea to a phone</text>
+<text class="label" x="45" y="100" style="fill:#0f766e">Develop and test: no jailbroken phone, no cable</text>
+<rect class="dev" x="45" y="116" width="330" height="106" rx="14"/>
+<text class="head" x="210" y="150" text-anchor="middle">Write</text>
+<text class="body" x="210" y="178" text-anchor="middle">On the Mac, with the iOS SDK</text>
+<text class="body" x="210" y="202" text-anchor="middle">or hand it to a coding agent</text>
+<rect class="dev" x="435" y="116" width="330" height="106" rx="14"/>
+<text class="head" x="600" y="150" text-anchor="middle">mtweak install</text>
+<text class="body" x="600" y="178" text-anchor="middle">Builds, signs, puts it into</text>
+<text class="body" x="600" y="202" text-anchor="middle">iOS inside Carryseed</text>
+<rect class="dev" x="825" y="116" width="330" height="106" rx="14"/>
+<text class="head" x="990" y="150" text-anchor="middle">Look</text>
+<text class="body" x="990" y="178" text-anchor="middle">Seconds later you know:</text>
+<text class="body" x="990" y="202" text-anchor="middle">loaded / crashed / hung</text>
+<line class="line" x1="383" y1="169" x2="427" y2="169" marker-end="url(#arrow)"/>
+<line class="line" x1="773" y1="169" x2="817" y2="169" marker-end="url(#arrow)"/>
+<path class="line" d="M990 230 C 990 262, 900 262, 600 262 C 300 262, 210 262, 210 292" stroke-dasharray="7 7" marker-end="url(#arrow)"/>
+<text class="label" x="1155" y="288" text-anchor="end" style="fill:#be185d">Ship: most of the work is done before a jailbreak arrives</text>
+<rect class="ship" x="45" y="302" width="330" height="106" rx="14"/>
+<text class="head" x="210" y="336" text-anchor="middle">mtweak package</text>
+<text class="body" x="210" y="364" text-anchor="middle">One source,</text>
+<text class="body" x="210" y="388" text-anchor="middle">rootless and RootHide packages</text>
+<rect class="ship" x="435" y="302" width="330" height="106" rx="14"/>
+<text class="head" x="600" y="336" text-anchor="middle">Sileo source</text>
+<text class="body" x="600" y="364" text-anchor="middle">mtweak.dev/repo</text>
+<text class="body" x="600" y="388" text-anchor="middle">built by CI from the public repo</text>
+<rect class="ship" x="825" y="302" width="330" height="106" rx="14"/>
+<text class="head" x="990" y="336" text-anchor="middle">Jailbroken device</text>
+<text class="body" x="990" y="364" text-anchor="middle">The day a jailbreak exists:</text>
+<text class="body" x="990" y="388" text-anchor="middle">add the source, install</text>
+<line class="line" x1="383" y1="355" x2="427" y2="355" marker-end="url(#arrow)"/>
+<line class="line" x1="773" y1="355" x2="817" y2="355" marker-end="url(#arrow)"/>
+</svg>

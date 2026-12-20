@@ -3,21 +3,21 @@
 <title id="title">A tweak is one file</title>
 <desc id="desc">One Objective-C file built by the iOS SDK's clang into a library for arm64e and arm64. Three things make it a tweak: a constructor, which runs when the library is loaded; a filter, a plist naming the processes it goes into; and a signature, ad hoc is enough. The loader, ElleKit, reads the filter and puts the library into SpringBoard as SpringBoard starts.</desc>
 <defs>
-<linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#14112b"/><stop offset="1" stop-color="#1d1230"/></linearGradient>
-<linearGradient id="accent" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#a78bfa"/><stop offset="1" stop-color="#f472b6"/></linearGradient>
-<marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#c4b5fd"/></marker>
+<linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fffaf2"/><stop offset="1" stop-color="#ffeedd"/></linearGradient>
+<linearGradient id="accent" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#f59e0b"/><stop offset="1" stop-color="#ec4899"/></linearGradient>
+<marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#f59e0b"/></marker>
 </defs>
 <style>
-text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; fill: #e9e6f5; }
+text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; fill: #2b2118; }
 .title { font-size: 30px; font-weight: 700; }
 .head { font-size: 23px; font-weight: 650; }
-.body { font-size: 19px; fill: #c9c3e0; }
-.code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 18px; fill: #f9a8d4; }
-.num { font-size: 20px; font-weight: 700; fill: #14112b; }
-.box { fill: #ffffff0d; stroke: #ffffff26; stroke-width: 1.5; }
-.file { fill: #a78bfa1f; stroke: #a78bfa; stroke-width: 1.5; }
-.end { fill: #2dd4bf1a; stroke: #2dd4bf; stroke-width: 1.5; }
-.line { stroke: #c4b5fd; stroke-width: 2.5; fill: none; }
+.body { font-size: 19px; fill: #5c4d40; }
+.code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 18px; fill: #be185d; }
+.num { font-size: 20px; font-weight: 700; fill: #ffffff; }
+.box { fill: #ffffff; stroke: #f1d6b8; stroke-width: 1.5; }
+.file { fill: #fff7ed; stroke: #f59e0b; stroke-width: 1.5; }
+.end { fill: #f0fdfa; stroke: #14b8a6; stroke-width: 1.5; }
+.line { stroke: #f59e0b; stroke-width: 2.5; fill: none; }
 </style>
 <rect width="720" height="700" rx="28" fill="url(#bg)"/>
 <text class="title" x="40" y="62">A tweak is one file</text>

@@ -3,33 +3,33 @@
 <title id="title">What runs when, as a tweak loads</title>
 <desc id="desc">The process starts. dyld loads the tweak and holds its lock while the constructor runs on the main thread: there, read settings and register for notifications. Do not start CoreMotion, call dispatch_sync, or wait for another thread: if that thread needs dyld, both wait for ever and SpringBoard hangs with no crash and no log. Then dyld lets go, UIApplication and its windows exist, and the main queue turns: a block put there with dispatch_after starts motion and finds views.</desc>
 <defs>
-<linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#14112b"/><stop offset="1" stop-color="#1d1230"/></linearGradient>
-<linearGradient id="accent" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#a78bfa"/><stop offset="1" stop-color="#f472b6"/></linearGradient>
+<linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fffaf2"/><stop offset="1" stop-color="#ffeedd"/></linearGradient>
+<linearGradient id="accent" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#f59e0b"/><stop offset="1" stop-color="#ec4899"/></linearGradient>
 </defs>
 <style>
-text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; fill: #e9e6f5; }
+text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; fill: #2b2118; }
 .title { font-size: 30px; font-weight: 700; }
 .head { font-size: 22px; font-weight: 650; }
-.body { font-size: 19px; fill: #c9c3e0; }
-.small { font-size: 17px; fill: #c9c3e0; }
-.ok { font-size: 19px; fill: #5eead4; }
-.no { font-size: 19px; fill: #fda4af; }
-.lock { fill: #fb923c1f; stroke: #fb923c; stroke-width: 1.5; stroke-dasharray: 6 5; }
-.later { fill: #2dd4bf17; stroke: #2dd4bf; stroke-width: 1.5; }
-.dot { fill: #c4b5fd; }
+.body { font-size: 19px; fill: #5c4d40; }
+.small { font-size: 17px; fill: #5c4d40; }
+.ok { font-size: 19px; fill: #047857; }
+.no { font-size: 19px; fill: #be123c; }
+.lock { fill: #fff1e6; stroke: #f97316; stroke-width: 1.5; stroke-dasharray: 6 5; }
+.later { fill: #f0fdfa; stroke: #14b8a6; stroke-width: 1.5; }
+.dot { fill: #f59e0b; }
 </style>
 <rect width="720" height="760" rx="28" fill="url(#bg)"/>
 <text class="title" x="40" y="62">What runs when, as a tweak loads</text>
 <rect x="40" y="80" width="140" height="4" rx="2" fill="url(#accent)"/>
 
 <!-- the time line -->
-<line x1="64" y1="122" x2="64" y2="712" stroke="#c4b5fd" stroke-width="3" stroke-linecap="round"/>
+<line x1="64" y1="122" x2="64" y2="712" stroke="#f59e0b" stroke-width="3" stroke-linecap="round"/>
 
 <circle class="dot" cx="64" cy="130" r="9"/>
 <text class="head" x="92" y="138">The process starts</text>
 
 <rect class="lock" x="88" y="164" width="592" height="300" rx="16"/>
-<text class="head" x="110" y="200" fill="#fdba74">dyld loads your library, and holds its lock</text>
+<text class="head" x="110" y="200" style="fill:#c2410c">dyld loads your library, and holds its lock</text>
 <circle class="dot" cx="64" cy="232" r="9"/>
 <text class="head" x="110" y="240">Your constructor runs (main thread)</text>
 <text class="ok" x="110" y="276">✓  read your settings</text>
