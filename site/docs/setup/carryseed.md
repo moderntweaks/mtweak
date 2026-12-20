@@ -54,6 +54,8 @@ carryseed tweak setup
 ```
 
 This installs [ElleKit](https://ellekit.space/), which loads tweaks, from its own package source.
+Carryseed 0.9.11 to 0.10.16 stop here with "Unmet dependencies" on a device with Irisin: update
+to 0.10.17 or later, or add `https://ellekit.space/` in Irisin and install ElleKit there.
 
 ## 4. The first install
 
