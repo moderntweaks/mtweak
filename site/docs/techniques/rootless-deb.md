@@ -29,6 +29,8 @@ Description: The Home Screen's icons follow how the device is held.
 
 `mobilesubstrate` is the name every loader provides, so depending on it works with ElleKit and Substitute alike.
 
+![What is in a rootless .deb: an ar archive with three members in order: debian-binary holding 2.0; control.tar.gz holding the control file, architecture iphoneos-arm64; data.tar.gz holding the files under ./var/jb/Library/MobileSubstrate/DynamicLibraries/. RootHide packs the same files as iphoneos-arm64e.](/img/techniques/deb.svg)
+
 The `.deb` itself is an `ar` archive with three members, in this order: `debian-binary` (the text `2.0`), `control.tar.gz` (the control file) and `data.tar.gz` (the files, with paths starting `./` and owned by root). That is little enough to write in fifty lines of any language. This site's packer is [tools/mkdeb.py](https://github.com/moderntweaks/mtweak/blob/main/tools/mkdeb.py), which needs only Python, so packages build on a Mac or in CI without dpkg.
 
 ## The same files for RootHide

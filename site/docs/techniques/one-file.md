@@ -21,6 +21,8 @@ Three things make it a tweak:
 - **A filter.** `Tumble.plist` beside the library names the processes it goes into: `{ Filter = { Bundles = ( "com.apple.springboard" ); }; }`.
 - **A signature.** dyld refuses unsigned code. An ad hoc signature (`codesign -s -`) is enough on a jailbroken or emulated system.
 
+![A tweak is one file: Tumble.m built by clang into Tumble.dylib, then three things that make it a tweak: a constructor, a filter naming SpringBoard, a signature. The loader, ElleKit, reads the filter and puts the library into SpringBoard as it starts.](/img/techniques/one-file.svg)
+
 Build both `arm64e` and `arm64`: system processes on current hardware are arm64e, older devices and some loaders want arm64.
 
 ## When a framework earns its place

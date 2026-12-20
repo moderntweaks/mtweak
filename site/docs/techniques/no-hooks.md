@@ -21,6 +21,10 @@ Class icon = NSClassFromString(@"SBIconView");
 // then: view.transform = ...;
 ```
 
+![Left: the Home Screen at rest. Right: tilted 30 degrees, icons and widgets poured to the right by their transforms alone](/img/blog/tumble-tilt.jpg)
+
+*Tumble on an iPhone Duo in Carryseed: at rest, and tilted 30 degrees. Every icon has moved; SpringBoard's layout has not.*
+
 Why `transform` and not `frame` or `center`: SpringBoard lays icons out by setting their centers, and it does so whenever it likes. A transform sits on top of that. Layout keeps working, your effect keeps showing, and setting the transform back to identity undoes everything you did. Because `center` ignores the transform, it also tells you where the icon rests, which is what an effect wants to compute from.
 
 Three details that cost time:
