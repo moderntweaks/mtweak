@@ -48,6 +48,7 @@ export default {
       logo: { alt: '', src: 'img/mt-logo.png', width: 32, height: 32 },
       items: [
         { type: 'docSidebar', sidebarId: 'docs', position: 'left', label: 'Docs' },
+        { to: '/examples/', label: 'Examples', position: 'left' },
         { to: '/repo/', label: 'Source', position: 'left' },
         { to: '/tweaks/', label: 'Tweaks', position: 'left' },
         { to: '/blog/', label: 'Blog', position: 'left' },
@@ -56,7 +57,6 @@ export default {
           items: [{ href: telegram, label: 'Telegram' }, { href: discord, label: 'Discord' }, { href: `${github}/issues`, label: 'Issues on GitHub' }],
         },
         { href: 'https://carryseed.com/', label: 'Carryseed', position: 'right' },
-        { href: 'https://idroid.run/', label: 'iDroid', position: 'right' },
         { href: github, label: 'GitHub', position: 'right' },
       ],
     },
@@ -66,6 +66,8 @@ export default {
         {
           title: 'Learn',
           items: [
+            { label: 'The course', to: '/docs/learn/' },
+            { label: 'Examples', to: '/examples/' },
             { label: 'Getting started', to: '/docs/getting-started/' },
             { label: 'Set up', to: '/docs/setup/toolchain/' },
             { label: 'Background', to: '/docs/background/how-tweaks-work/' },

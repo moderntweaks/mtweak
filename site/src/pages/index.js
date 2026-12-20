@@ -20,7 +20,7 @@ export default function Home() {
             </p>
             <div className="mt-actions">
               <Link className="button button--primary button--lg" to="/docs/agent/">Make one with an agent</Link>
-              <Link className="button button--secondary button--lg" to="/docs/getting-started/">Start developing</Link>
+              <Link className="button button--secondary button--lg" to="/docs/learn/">Start the course</Link>
               <Link className="button button--secondary button--lg" to="/repo/">Add the source</Link>
             </div>
             <p className="mt-note">
