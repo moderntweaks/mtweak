@@ -1,0 +1,7 @@
+{
+  "name": "LoudNotes",
+  "build": "clang",
+  "sources": ["LoudNotes.m"],
+  "frameworks": ["Foundation", "UIKit", "CoreGraphics"],
+  "minimum": "15.0"
+}

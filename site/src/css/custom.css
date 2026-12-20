@@ -84,3 +84,15 @@ a.mt-card:hover { text-decoration: none; border-color: var(--ifm-color-primary);
   .mt-grid.five { grid-template-columns: repeat(2, 1fr); }
   .mt-hero { gap: 22px; }
 }
+/* Examples: a picture or a piece of the code beside what it is and how to run it. */
+.mt-examples { display: grid; gap: 20px; }
+.mt-example { display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 24px; align-items: start; }
+.mt-example-shot { width: 100%; height: auto; border-radius: 18px; border: 1px solid var(--ifm-color-emphasis-200); }
+.mt-example-code { min-width: 0; }
+.mt-example-code pre { font-size: 0.8rem; }
+.mt-example .theme-code-block { margin: 0.8em 0; }
+.mt-example .mt-links { margin-top: 0.4em; }
+@media (max-width: 720px) {
+  .mt-example { grid-template-columns: minmax(0, 1fr); }
+  .mt-example-shot { max-width: 240px; margin: 0 auto; display: block; }
+}

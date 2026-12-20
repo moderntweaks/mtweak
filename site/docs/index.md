@@ -9,8 +9,10 @@ These docs are for making tweaks on the iOS of today: what to install, what to k
 particular things are done. Every page says what it was run on, and says so when something
 was not tried.
 
-**New here? Do the tutorial: [Getting started: play with SpringBoard](getting-started.md).** It takes
-you from nothing to two working tweaks, with and without Theos.
+**New here? Take [the course](learn.md):** seven lessons in order, from setting up to a package
+others install, each with what you do, what you end with, and finished code on the
+[Examples](/examples/) page. Short on time? [Getting started](getting-started.md) is the first
+hour of it: two working tweaks, with and without Theos.
 
 ## The short path
 
@@ -23,6 +25,7 @@ instead; everything else is the same.
 
 ## What is here
 
+- **Learn**: [the course](learn.md) and its three long tutorials; **[Examples](/examples/)**: the finished code of each, and starting points.
 - **Set up**: the compiler, a place to run tweaks, and how to get your build onto it.
 - **Background**: [how a tweak gets into a process](background/how-tweaks-work.md), [what a hook is](background/hooks.md), [rootless packages and sources](background/packages.md), and [the words](background/words.md) you will meet.
 - **Techniques**: short notes, each from something we built and ran. They are what [Tumble](/tweaks/tumble/) is made of.
