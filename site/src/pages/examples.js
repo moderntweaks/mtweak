@@ -25,14 +25,15 @@ const examples = [
   },
   {
     name: 'HelloIcons',
-    code: '%hook SBIconView\n- (void)layoutSubviews {\n  %orig;\n  ((UIView *)self).alpha = 0.5;\n}\n%end',
+    image: '/img/examples/helloicons.jpg',
+    alt: 'The Home Screen with every icon and widget half see-through, the wallpaper showing through them',
     what: 'Every Home Screen icon is drawn half see-through.',
     teaches: 'A hook in Logos: replace a method, call the original, change the result. Built and packaged with Theos.',
     size: '1 file, 19 lines',
     lesson: { label: 'Lesson 3: Getting started, step 3', to: '/docs/getting-started/' },
     source: `${GITHUB}/tree/main/examples/HelloIcons`,
     run: 'cd examples/HelloIcons\nmake package THEOS_PACKAGE_SCHEME=rootless FINALPACKAGE=1\ncarryseed tweak install file=packages/dev.mtweak.helloicons_0.0.1_iphoneos-arm64.deb',
-    checked: 'iPhone Duo, iOS 27.2.1, Carryseed 0.9.3.',
+    checked: 'iPhone Duo, Carryseed 0.9.3; again on an iPhone 14, iOS 27.2.1, Carryseed 0.10.16, with Theos from its installer.',
   },
   {
     name: 'LoudNotes',
