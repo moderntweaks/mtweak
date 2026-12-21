@@ -15,8 +15,9 @@ changed tweak by its files' dates.
 
 A tweak's folder holds: control (the package's fields), NAME.dylib (built by its build.sh),
 NAME.plist (the filter: which programs it goes into) and, if it has them, Preferences.plist
-(PreferenceLoader's page) and the scripts dpkg runs (postinst, prerm, postrm), written for
-rootless. Prints the .deb's path."""
+(PreferenceLoader's page), files/ (installed as they are, under the root: a theme's
+Library/Themes/NAME.theme, for one) and the scripts dpkg runs (postinst, prerm, postrm), written
+for rootless. A package of files alone (a theme) has no NAME.dylib. Prints the .deb's path."""
 import gzip
 import io
 import os
@@ -87,8 +88,14 @@ def build(tweak, out_dir, scheme="rootless"):
     control = "".join(f"Architecture: {arch}\n" if line.startswith("Architecture:") else line
                       for line in (tweak / "control").read_text().splitlines(keepends=True))
     info = fields(control)
-    data = [(f"{prefix}Library/MobileSubstrate/DynamicLibraries/{name}.dylib", (tweak / f"{name}.dylib").read_bytes(), 0o755),
-            (f"{prefix}Library/MobileSubstrate/DynamicLibraries/{name}.plist", (tweak / f"{name}.plist").read_bytes(), 0o644)]
+    data = []
+    if (tweak / f"{name}.dylib").exists():
+        data += [(f"{prefix}Library/MobileSubstrate/DynamicLibraries/{name}.dylib", (tweak / f"{name}.dylib").read_bytes(), 0o755),
+                 (f"{prefix}Library/MobileSubstrate/DynamicLibraries/{name}.plist", (tweak / f"{name}.plist").read_bytes(), 0o644)]
+    files = tweak / "files"
+    if files.is_dir():
+        data += [(prefix + str(f.relative_to(files)), f.read_bytes(), 0o644)
+                 for f in sorted(files.rglob("*")) if f.is_file() and f.name != ".DS_Store"]
     prefs = tweak / "Preferences.plist"
     if prefs.exists():
         data.append((f"{prefix}Library/PreferenceLoader/Preferences/{name}.plist", prefs.read_bytes(), 0o644))

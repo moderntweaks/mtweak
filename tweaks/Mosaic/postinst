@@ -1,0 +1,9 @@
+#!/var/jb/bin/sh
+# SPDX-License-Identifier: MIT
+# Asks the package manager to restart SpringBoard when it is done, so the change shows: the
+# "finish" line Cydia introduced, which Sileo and Zebra read from the descriptor $CYDIA names.
+if [ -n "$CYDIA" ]; then
+  set -- $CYDIA
+  eval "echo 'finish:restart' >&$1"
+fi
+exit 0
