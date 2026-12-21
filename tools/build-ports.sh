@@ -1,8 +1,9 @@
 #!/bin/sh
 # SPDX-License-Identifier: MIT
-# Builds the ports (ports/ports.json): each fork at its pinned commit, with Theos ($THEOS), into
-# build/debs, and copies each one's icon to site/static/tweaks/SLUG/icon.png. Without THEOS it
-# says so and builds nothing.
+# Builds the ports (ports/ports.json): each fork at its pinned commit, with Theos ($THEOS) for
+# rootless and RootHide's Theos ($THEOS_ROOTHIDE) for RootHide, into build/debs, and copies each
+# one's icon to site/static/tweaks/SLUG/icon.png. Without THEOS it says so and builds nothing;
+# without THEOS_ROOTHIDE, only the rootless packages.
 set -e
 cd "$(dirname "$0")/.."
 PYTHON=${PYTHON:-python3}
@@ -27,7 +28,15 @@ while read -r slug fork commit package version icon; do
   deb="$dir/packages/${package}_${version}_iphoneos-arm64.deb"
   [ -f "$deb" ] || { echo "build-ports: $slug did not make $deb" >&2; ls "$dir/packages" >&2; exit 1; }
   cp "$deb" build/debs/
+  echo "Built $deb"
+  if [ -n "$THEOS_ROOTHIDE" ]; then
+    find "$dir" -name .theos -type d -prune -exec rm -rf {} +
+    (cd "$dir" && THEOS="$THEOS_ROOTHIDE" make -s package THEOS_PACKAGE_SCHEME=roothide FINALPACKAGE=1 >/dev/null)
+    deb="$dir/packages/${package}_${version}_iphoneos-arm64e.deb"
+    [ -f "$deb" ] || { echo "build-ports: $slug did not make $deb" >&2; ls "$dir/packages" >&2; exit 1; }
+    cp "$deb" build/debs/
+    echo "Built $deb"
+  fi
   mkdir -p "site/static/tweaks/$slug"
   cp "$dir/$icon" "site/static/tweaks/$slug/icon.png"
-  echo "Built $deb"
 done < build/ports/list

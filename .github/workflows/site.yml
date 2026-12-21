@@ -37,6 +37,12 @@ jobs:
           mv "$RUNNER_TEMP/sdks/iPhoneOS16.5.sdk" "$RUNNER_TEMP/theos/sdks/"
           brew install ldid
           echo "THEOS=$RUNNER_TEMP/theos" >> "$GITHUB_ENV"
+          # RootHide's Theos, for the ports' RootHide packages, with the same SDK.
+          git clone -q --recursive https://github.com/roothide/theos.git "$RUNNER_TEMP/theos-roothide"
+          git -C "$RUNNER_TEMP/theos-roothide" checkout -q 1d4b7190cead5f9ae7130724b8d435f449af506f
+          git -C "$RUNNER_TEMP/theos-roothide" submodule -q update --init --recursive
+          ln -s "$RUNNER_TEMP/theos/sdks/iPhoneOS16.5.sdk" "$RUNNER_TEMP/theos-roothide/sdks/iPhoneOS16.5.sdk"
+          echo "THEOS_ROOTHIDE=$RUNNER_TEMP/theos-roothide" >> "$GITHUB_ENV"
       - name: Build tweaks, packages and site
         run: |
           # Files in the packages are dated by the source's last commit, so the same source

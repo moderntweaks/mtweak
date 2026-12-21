@@ -38,8 +38,9 @@
   "use": ["Choose effects in Settings, under Cylinder."],
   "changes": ["After a slow swipe let go right on a page edge, the page is put back. On iOS 27 SpringBoard does not report the end of such a scroll, and pages stayed turned in the middle of the effect."],
   "shot": {"src": "/img/tweaks/cylinder.jpg", "alt": "A Home Screen page turning as a cube on an iPhone Duo", "caption": "The cube effect, half way between two pages on an iPhone Duo."},
-  "tested": ["iOS 27.2.1 in Carryseed: iPhone 14 and iPhone Duo (outer screen), slow and quick swipes, with the cube effect."],
-  "schemes": "rootless"
+  "tested": ["iOS 27.2.1 in Carryseed: iPhone 14 and iPhone Duo (outer screen), slow and quick swipes, with the cube effect.",
+   "RootHide: installed with ElleKit from RootHide's source on an iPhone 14 in Carryseed, and seen working."],
+  "schemes": "rootless and RootHide"
  },
  {
   "slug": "kayoko",
@@ -60,8 +61,9 @@
   ],
   "note": "When you paste from the history, iOS asks whether the app may paste from the Home Screen: tap Allow Paste.",
   "shot": {"src": "/img/tweaks/kayoko.jpg", "alt": "Kayoko's history panel over Notes on an iPhone Duo", "caption": "The history panel over Notes, on an iPhone Duo."},
-  "tested": ["iOS 27.2.1 in Carryseed: iPhone 14 and iPhone Duo. Copying in Notes, the History panel, pasting an item back."],
-  "schemes": "rootless"
+  "tested": ["iOS 27.2.1 in Carryseed: iPhone 14 and iPhone Duo. Copying in Notes, the History panel, pasting an item back.",
+   "RootHide: installed with ElleKit from RootHide's source on an iPhone 14 in Carryseed, and seen working."],
+  "schemes": "rootless and RootHide"
  },
  {
   "slug": "batterybuddy",
@@ -81,8 +83,9 @@
   ],
   "note": "An iPhone Duo's outer screen shows a round battery, a different view, which BatteryBuddy does not draw into.",
   "shot": {"src": "/img/tweaks/batterybuddy.jpg", "alt": "A green battery with a smiling face and a plug in the status bar", "caption": "Charging, in the status bar of an iPhone 14."},
-  "tested": ["iOS 27.2.1 in Carryseed: iPhone 14, status bar. The lock screen's charging view could not be shown in Carryseed."],
-  "schemes": "rootless"
+  "tested": ["iOS 27.2.1 in Carryseed: iPhone 14, status bar. The lock screen's charging view could not be shown in Carryseed.",
+   "RootHide: installed with ElleKit from RootHide's source on an iPhone 14 in Carryseed, and seen working."],
+  "schemes": "rootless and RootHide"
  },
  {
   "slug": "atria",
@@ -103,7 +106,8 @@
    "On an iPhone Duo the layout you set is for the outer screen; the unfolded screen keeps iOS's own layout, which is like an iPad's. SpringBoard no longer crashes there."
   ],
   "shot": {"src": "/img/tweaks/atria.jpg", "alt": "Atria's editor open on an iPhone Duo's Home Screen", "caption": "The editor, on an iPhone Duo's outer screen."},
-  "tested": ["iOS 27.2.1 in Carryseed: iPhone 14 and iPhone Duo (folded and unfolded). The editor, columns, moving icons."],
-  "schemes": "rootless"
+  "tested": ["iOS 27.2.1 in Carryseed: iPhone 14 and iPhone Duo (folded and unfolded). The editor, columns, moving icons.",
+   "RootHide: installed with ElleKit from RootHide's source on an iPhone 14 in Carryseed, and seen working."],
+  "schemes": "rootless and RootHide"
  }
 ]
