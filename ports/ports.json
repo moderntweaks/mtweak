@@ -1,0 +1,10 @@
+[
+ {"slug": "cylinder", "fork": "moderntweaks/Cylinder-Reborn", "commit": "549764a99b791ea188cd3390f00b54c1e9f6031a",
+  "package": "com.ryannair05.cylinder", "version": "1.2.0+mt1", "icon": "settings/Resources/Icon@3x.png"},
+ {"slug": "kayoko", "fork": "moderntweaks/Kayoko", "commit": "74eebe43db25a017582c495d5d49985c79d7f56e",
+  "package": "codes.aurora.kayoko", "version": "2.0+mt1", "icon": "Preferences/Resources/Icon@2x.png"},
+ {"slug": "batterybuddy", "fork": "moderntweaks/BatteryBuddy", "commit": "eb6505ee68ad44499cb3c1ca1f77d3f73887304a",
+  "package": "dev.traurige.batterybuddy", "version": "1.3.5+mt1", "icon": "Preferences/Resources/Icon@2x.png"},
+ {"slug": "atria", "fork": "moderntweaks/Atria", "commit": "5725cd7bd0ff2ec2dea732eb084194024579136d",
+  "package": "com.cysxl.atria", "version": "1.9.3+mt1", "icon": "Prefs/Resources/icon@2x.png"}
+]

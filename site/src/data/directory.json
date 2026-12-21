@@ -11,6 +11,65 @@
     "checked": "Loads and works on iOS 27.2.1 in Carryseed: iPhone Duo, iPhone 14, iPad mini. Installed from this source with Sileo."
   },
   {
+    "name": "Mosaic",
+    "by": "Modern Tweaks",
+    "what": "A small icon theme engine for SnowBoard, NeonBoard and Anemone themes' icons, with Seedling, a small original theme to try it.",
+    "license": "MIT",
+    "source": "https://github.com/moderntweaks/mtweak/tree/main/tweaks/Mosaic",
+    "get": "/repo/",
+    "getLabel": "On this source",
+    "page": "/tweaks/mosaic/",
+    "checked": "Loads and works on iOS 27.2.1 in Carryseed: iPhone 14, iPhone Duo (both screens)."
+  },
+  {
+    "name": "Cylinder Reborn",
+    "by": "Ryan Nair (our iOS 27 fork)",
+    "what": "Effects for turning Home Screen pages: cube, page curl, spin and more.",
+    "license": "MIT",
+    "source": "https://github.com/moderntweaks/Cylinder-Reborn",
+    "original": "https://github.com/ryannair05/Cylinder-Reborn",
+    "get": "/repo/",
+    "getLabel": "On this source",
+    "page": "/tweaks/cylinder/",
+    "checked": "Our build loads and works on iOS 27.2.1 in Carryseed: iPhone 14, iPhone Duo. We fixed pages left turned after a slow swipe."
+  },
+  {
+    "name": "Kayoko",
+    "by": "Alexandra Aurora Göttlicher (our iOS 27 fork)",
+    "what": "A clipboard history, with History, Copy and Paste on the keyboard.",
+    "license": "GPL-3.0",
+    "source": "https://github.com/moderntweaks/Kayoko",
+    "original": "https://github.com/kissalexandra/Kayoko",
+    "get": "/repo/",
+    "getLabel": "On this source",
+    "page": "/tweaks/kayoko/",
+    "checked": "Our build works on iOS 27.2.1 in Carryseed: iPhone 14, iPhone Duo. The original could not read the pasteboard on iOS 16 and later."
+  },
+  {
+    "name": "BatteryBuddy",
+    "by": "Alexandra Aurora Göttlicher (our iOS 27 fork)",
+    "what": "A face in the status bar's battery that follows the charge.",
+    "license": "GPL-3.0",
+    "source": "https://github.com/moderntweaks/BatteryBuddy",
+    "original": "https://github.com/kissalexandra/BatteryBuddy",
+    "get": "/repo/",
+    "getLabel": "On this source",
+    "page": "/tweaks/batterybuddy/",
+    "checked": "Our build shows in the status bar on iOS 27.2.1 in Carryseed (iPhone 14). Not on an iPhone Duo's round outer-screen battery."
+  },
+  {
+    "name": "Atria",
+    "by": "ren7995, CySxL (our iOS 27 fork)",
+    "what": "A Home Screen layout editor: rows, columns, icon size, labels, page dots and the Dock.",
+    "license": "GPL-3.0",
+    "source": "https://github.com/moderntweaks/Atria",
+    "original": "https://github.com/ren7995/Atria",
+    "get": "/repo/",
+    "getLabel": "On this source",
+    "page": "/tweaks/atria/",
+    "checked": "Our build works on iOS 27.2.1 in Carryseed: iPhone 14, iPhone Duo. We fixed its editor menu, a hang when moving icons and a Duo crash."
+  },
+  {
     "name": "Crease",
     "by": "Carryseed",
     "what": "An iPhone Duo's icons slide into the crease as the hinge closes. A short example to read and change.",

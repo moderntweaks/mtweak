@@ -48,7 +48,13 @@ export default function Repo() {
           published with the site. Nothing is uploaded by hand, and nothing is here that you cannot build yourself.
         </p>
         <p>
-          Each package comes in two kinds: rootless (under <code>/var/jb</code>, architecture <code>iphoneos-arm64</code>) and
+          Some are others' open-source tweaks that we forked to make them work on today's iOS: Cylinder Reborn, Kayoko,
+          BatteryBuddy and Atria. Each is built with Theos from our fork at the commit{' '}
+          <a href={`${GITHUB}/blob/main/ports/ports.json`}>ports/ports.json</a> names, and its page names the original
+          project and its authors. Those come in the rootless kind only.
+        </p>
+        <p>
+          Our own packages come in two kinds: rootless (under <code>/var/jb</code>, architecture <code>iphoneos-arm64</code>) and
           RootHide (<code>iphoneos-arm64e</code>); your package manager takes the one for your system. The rootless ones are
           what we develop with. The RootHide ones hold the same library, and we have seen Tumble's install and load on a
           RootHide system in Carryseed
