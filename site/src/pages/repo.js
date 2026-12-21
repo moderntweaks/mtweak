@@ -51,7 +51,8 @@ export default function Repo() {
           Some are others' open-source tweaks that we forked to make them work on today's iOS: Cylinder Reborn, Kayoko,
           BatteryBuddy and Atria. Each is built with Theos from our fork at the commit{' '}
           <a href={`${GITHUB}/blob/main/ports/ports.json`}>ports/ports.json</a> names, and its page names the original
-          project and its authors. Those come in the rootless kind only.
+          project and its authors. Those come in both kinds, rootless and RootHide (built with{' '}
+          <a href="https://github.com/roothide/theos">RootHide's Theos</a>).
         </p>
         <p>
           Our own packages come in two kinds: rootless (under <code>/var/jb</code>, architecture <code>iphoneos-arm64</code>) and

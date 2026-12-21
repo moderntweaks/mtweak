@@ -3,8 +3,9 @@
 Open-source tweaks by others, forked into [github.com/moderntweaks](https://github.com/moderntweaks)
 and changed to work on today's iOS. Each fork's README names the original project and lists what
 changed; the license is the original's. `ports.json` pins each fork to a commit:
-`tools/build-ports.sh` builds those commits with [Theos](https://theos.dev/) into `build/debs`,
-and they go on the source with the rest.
+`tools/build-ports.sh` builds those commits with [Theos](https://theos.dev/) (`THEOS`) for rootless
+and with [RootHide's Theos](https://github.com/roothide/theos) (`THEOS_ROOTHIDE`) for RootHide into
+`build/debs`, and they go on the source with the rest.
 
 | Tweak | Fork | Original |
 | --- | --- | --- |
