@@ -1,6 +1,7 @@
 [
  {
   "slug": "mosaic",
+  "gallery": [{"src": "/img/tweaks/gallery/mosaic-iphone14.jpg", "caption": "The Seedling icons on an iPhone 14, the Home Screen and the Dock."}, {"src": "/img/tweaks/gallery/mosaic-duo-outer.jpg", "caption": "On an iPhone Duo's outer screen, folded."}],
   "name": "Mosaic",
   "package": "dev.mtweak.mosaic",
   "control": "tweaks/Mosaic/control",
@@ -26,6 +27,7 @@
  },
  {
   "slug": "cylinder",
+  "gallery": [{"src": "/img/tweaks/gallery/cylinder-iphone14.jpg", "caption": "The cube between two pages on an iPhone 14 (rootless), with Seedling's icons."}, {"src": "/img/tweaks/gallery/cylinder-roothide.jpg", "caption": "The same on a RootHide iPhone 14."}],
   "name": "Cylinder Reborn",
   "package": "com.ryannair05.cylinder",
   "port": true,
@@ -44,6 +46,7 @@
  },
  {
   "slug": "kayoko",
+  "gallery": [{"src": "/img/tweaks/gallery/kayoko-keyboard.jpg", "caption": "History, Copy and Paste above the number keyboard."}, {"src": "/img/tweaks/gallery/kayoko-roothide.jpg", "caption": "The history panel on a RootHide iPhone 14: each item with the app it was copied in."}],
   "name": "Kayoko",
   "package": "codes.aurora.kayoko",
   "port": true,
@@ -67,6 +70,7 @@
  },
  {
   "slug": "batterybuddy",
+  "gallery": [{"src": "/img/tweaks/gallery/batterybuddy-iphone14.jpg", "caption": "The face on the battery, top right, on an iPhone 14 (rootless)."}, {"src": "/img/tweaks/gallery/batterybuddy-roothide.jpg", "caption": "The same on a RootHide iPhone 14."}],
   "name": "BatteryBuddy",
   "package": "dev.traurige.batterybuddy",
   "port": true,
@@ -89,6 +93,7 @@
  },
  {
   "slug": "atria",
+  "gallery": [{"src": "/img/tweaks/gallery/atria-menu.jpg", "caption": "Edit Layout, Page Dots and Page Labels in an icon's menu."}, {"src": "/img/tweaks/gallery/atria-editor.jpg", "caption": "The editor: rows, columns, icon and widget scale, spacing."}, {"src": "/img/tweaks/gallery/atria-columns.jpg", "caption": "One setting at a time, applied as you move it."}, {"src": "/img/tweaks/gallery/atria-duo-outer.jpg", "caption": "The greeting above the icons on an iPhone Duo's outer screen."}],
   "name": "Atria",
   "package": "com.cysxl.atria",
   "port": true,
