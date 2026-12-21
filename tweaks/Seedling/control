@@ -1,0 +1,17 @@
+Package: dev.mtweak.seedling
+Name: Seedling
+Version: 1.0.0
+Architecture: iphoneos-arm64
+Section: Themes
+Maintainer: Modern Tweaks
+Author: Modern Tweaks
+Recommends: dev.mtweak.mosaic
+Homepage: https://mtweak.dev/tweaks/mosaic/
+Depiction: https://mtweak.dev/tweaks/mosaic/
+SileoDepiction: https://mtweak.dev/tweaks/seedling/sileo.json
+Icon: https://mtweak.dev/tweaks/seedling/icon.png
+Description: A small, original icon theme for Mosaic.
+ Fourteen of the built-in apps' icons, drawn as soft gradients with a simple
+ white mark: Safari, Settings, Photos, Camera, Maps, Notes, Calendar, Clock,
+ Messages, Mail, Music, Weather, App Store and Phone. A theme in the IconBundles
+ layout, so SnowBoard, NeonBoard and Anemone can use it too.

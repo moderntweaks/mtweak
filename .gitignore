@@ -7,3 +7,9 @@ __pycache__/
 /site/build/
 /site/src/data/packages.json
 /site/static/tweaks/tumble/sileo.json
+/tweaks/*/files/
+/site/static/tweaks/*/sileo.json
+/site/static/tweaks/cylinder/icon.png
+/site/static/tweaks/kayoko/icon.png
+/site/static/tweaks/batterybuddy/icon.png
+/site/static/tweaks/atria/icon.png

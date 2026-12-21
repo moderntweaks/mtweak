@@ -1,0 +1,18 @@
+Package: dev.mtweak.mosaic
+Name: Mosaic
+Version: 1.0.0
+Architecture: iphoneos-arm64
+Section: Tweaks
+Maintainer: Modern Tweaks
+Author: Modern Tweaks
+Depends: mobilesubstrate, firmware (>= 15.0)
+Suggests: dev.mtweak.seedling
+Conflicts: com.spark.snowboard, com.artikus.neonboard, com.artikus.neonboard-lite, com.anemonetheming.anemone
+Homepage: https://mtweak.dev/tweaks/mosaic/
+Depiction: https://mtweak.dev/tweaks/mosaic/
+SileoDepiction: https://mtweak.dev/tweaks/mosaic/sileo.json
+Icon: https://mtweak.dev/tweaks/mosaic/icon.png
+Description: A small icon theme engine.
+ Puts the icons of the themes in Library/Themes (the IconBundles that SnowBoard,
+ NeonBoard and Anemone themes carry) on the Home Screen, the Dock, folders and
+ the App Library. Icons only. It runs in SpringBoard alone.
