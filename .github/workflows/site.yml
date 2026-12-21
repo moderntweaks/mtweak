@@ -5,7 +5,7 @@ name: site
 on:
   push:
     branches: [main]
-    paths: ['site/**', 'tweaks/**', 'tools/**', '.github/workflows/site.yml']
+    paths: ['site/**', 'tweaks/**', 'ports/**', 'tools/**', '.github/workflows/site.yml']
   workflow_dispatch:
 permissions:
   contents: read
@@ -26,6 +26,17 @@ jobs:
           node-version: 22
           cache: npm
           cache-dependency-path: site/package-lock.json
+      - name: Theos, for the ports
+        run: |
+          # Theos at a known commit, its iOS 16.5 SDK, and ldid to sign.
+          git clone -q --recursive https://github.com/theos/theos.git "$RUNNER_TEMP/theos"
+          git -C "$RUNNER_TEMP/theos" checkout -q bdd2cd1d2fb7b749d43e4bd97df2e36fa2343bdd
+          git -C "$RUNNER_TEMP/theos" submodule -q update --init --recursive
+          git clone -q --depth 1 --filter=blob:none --sparse https://github.com/theos/sdks.git "$RUNNER_TEMP/sdks"
+          git -C "$RUNNER_TEMP/sdks" sparse-checkout set iPhoneOS16.5.sdk
+          mv "$RUNNER_TEMP/sdks/iPhoneOS16.5.sdk" "$RUNNER_TEMP/theos/sdks/"
+          brew install ldid
+          echo "THEOS=$RUNNER_TEMP/theos" >> "$GITHUB_ENV"
       - name: Build tweaks, packages and site
         run: |
           # Files in the packages are dated by the source's last commit, so the same source

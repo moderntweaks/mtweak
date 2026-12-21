@@ -1,0 +1,109 @@
+[
+ {
+  "slug": "mosaic",
+  "name": "Mosaic",
+  "package": "dev.mtweak.mosaic",
+  "control": "tweaks/Mosaic/control",
+  "by": "Modern Tweaks",
+  "license": "MIT",
+  "source": "https://github.com/moderntweaks/mtweak/tree/main/tweaks/Mosaic",
+  "what": "A small icon theme engine: the icons of SnowBoard, NeonBoard and Anemone themes on the Home Screen, the Dock, folders and the App Library.",
+  "lead": "A small icon theme engine. Mosaic reads the icon themes that SnowBoard, NeonBoard and Anemone read, the IconBundles in Library/Themes, and puts their icons on the Home Screen, the Dock, folders and the App Library. Icons only: no masks, fonts, sounds or effects. For those, use a full engine.",
+  "use": [
+   "Install Mosaic and a theme. Seedling, a small original theme from this source, is a good first one.",
+   "Every installed theme is used, in the order of their names, the first that has an app's icon winning. To pick and order themes, set the key Themes (an array of theme names) in the preferences domain dev.mtweak.mosaic.",
+   "Apps the themes leave out keep their own icons. Themes are read when SpringBoard starts: restart it after adding or removing one."
+  ],
+  "also": {"name": "Seedling", "package": "dev.mtweak.seedling", "control": "tweaks/Seedling/control", "slug": "seedling",
+   "text": "Seedling is a small, original theme to try Mosaic with: fourteen of the built-in apps, each a soft gradient with a simple white mark, drawn by code. It is in the IconBundles layout, so SnowBoard, NeonBoard and Anemone can use it too.",
+   "source": "https://github.com/moderntweaks/mtweak/tree/main/tweaks/Seedling"},
+  "shot": {"src": "/img/tweaks/mosaic.jpg", "alt": "An unfolded iPhone Duo's Home Screen with the Seedling icons", "caption": "Seedling's icons through Mosaic, on an iPhone Duo's unfolded screen.", "wide": true},
+  "tested": [
+   "iOS 27.2.1 in Carryseed: iPhone 14, and iPhone Duo on both screens, with Seedling, on the Home Screen and the Dock.",
+   "Built for iOS 15 and later, rootless and RootHide. Not yet run on a jailbroken device by us."
+  ],
+  "schemes": "rootless and RootHide"
+ },
+ {
+  "slug": "cylinder",
+  "name": "Cylinder Reborn",
+  "package": "com.ryannair05.cylinder",
+  "port": true,
+  "by": "Ryan Nair, after Reed Weichler's Cylinder",
+  "license": "MIT",
+  "source": "https://github.com/moderntweaks/Cylinder-Reborn",
+  "original": {"name": "ryannair05/Cylinder-Reborn", "url": "https://github.com/ryannair05/Cylinder-Reborn"},
+  "what": "Effects for turning Home Screen pages: cube, page curl, spin and more, written in Lua.",
+  "lead": "Turning a Home Screen page plays an effect: the page folds like a cube, spins, curls or scatters its icons. The effects are small Lua scripts, so you can pick several or write your own. This is Ryan Nair's Cylinder Reborn, built here for iOS 27.",
+  "use": ["Choose effects in Settings, under Cylinder."],
+  "changes": ["After a slow swipe let go right on a page edge, the page is put back. On iOS 27 SpringBoard does not report the end of such a scroll, and pages stayed turned in the middle of the effect."],
+  "shot": {"src": "/img/tweaks/cylinder.jpg", "alt": "A Home Screen page turning as a cube on an iPhone Duo", "caption": "The cube effect, half way between two pages on an iPhone Duo."},
+  "tested": ["iOS 27.2.1 in Carryseed: iPhone 14 and iPhone Duo (outer screen), slow and quick swipes, with the cube effect."],
+  "schemes": "rootless"
+ },
+ {
+  "slug": "kayoko",
+  "name": "Kayoko",
+  "package": "codes.aurora.kayoko",
+  "port": true,
+  "by": "Alexandra Aurora Göttlicher",
+  "license": "GPL-3.0",
+  "source": "https://github.com/moderntweaks/Kayoko",
+  "original": {"name": "kissalexandra/Kayoko", "url": "https://github.com/kissalexandra/Kayoko"},
+  "what": "A clipboard history: what you copy is kept, and the keyboard gets History, Copy and Paste.",
+  "lead": "A clipboard manager. What you copy is kept in a history, with the app it came from. The number keyboard gets History, Copy and Paste above its keys; History opens a panel to paste an earlier item, or to keep one as a favorite. This is Alexandra Aurora Göttlicher's Kayoko, built here for iOS 27.",
+  "use": ["Copy as usual. On the keyboard, tap 123, then History.", "Settings are in the Settings app, under Kayoko."],
+  "changes": [
+   "Since iOS 16 SpringBoard may no longer read what apps copy, so a small daemon, kayokod, reads the pasteboard and keeps the history.",
+   "The history panel has a window of its own (iOS 27's SpringBoard has no status bar window to put it in), and pastes only into a text field you are typing in.",
+   "History, Copy and Paste show on iOS 27's number keyboard."
+  ],
+  "note": "When you paste from the history, iOS asks whether the app may paste from the Home Screen: tap Allow Paste.",
+  "shot": {"src": "/img/tweaks/kayoko.jpg", "alt": "Kayoko's history panel over Notes on an iPhone Duo", "caption": "The history panel over Notes, on an iPhone Duo."},
+  "tested": ["iOS 27.2.1 in Carryseed: iPhone 14 and iPhone Duo. Copying in Notes, the History panel, pasting an item back."],
+  "schemes": "rootless"
+ },
+ {
+  "slug": "batterybuddy",
+  "name": "BatteryBuddy",
+  "package": "dev.traurige.batterybuddy",
+  "port": true,
+  "by": "Alexandra Aurora Göttlicher",
+  "license": "GPL-3.0",
+  "source": "https://github.com/moderntweaks/BatteryBuddy",
+  "original": {"name": "kissalexandra/BatteryBuddy", "url": "https://github.com/kissalexandra/BatteryBuddy"},
+  "what": "A face in the status bar's battery: happy, neutral or sad with the charge, and a plug while charging.",
+  "lead": "The battery in the status bar gets a face: happy when full, neutral, then sad as it runs down, with a plug while it charges. This is Alexandra Aurora Göttlicher's BatteryBuddy, built here for iOS 27.",
+  "use": ["Settings are in the Settings app, under BatteryBuddy."],
+  "changes": [
+   "The faces are installed under the jailbreak root, not in the user's Documents folder, which a rootless package should not write.",
+   "On iOS 26 and later the battery's fill is faded so the face shows over it."
+  ],
+  "note": "An iPhone Duo's outer screen shows a round battery, a different view, which BatteryBuddy does not draw into.",
+  "shot": {"src": "/img/tweaks/batterybuddy.jpg", "alt": "A green battery with a smiling face and a plug in the status bar", "caption": "Charging, in the status bar of an iPhone 14."},
+  "tested": ["iOS 27.2.1 in Carryseed: iPhone 14, status bar. The lock screen's charging view could not be shown in Carryseed."],
+  "schemes": "rootless"
+ },
+ {
+  "slug": "atria",
+  "name": "Atria",
+  "package": "com.cysxl.atria",
+  "port": true,
+  "by": "ren7995, with changes by CySxL",
+  "license": "GPL-3.0",
+  "source": "https://github.com/moderntweaks/Atria",
+  "original": {"name": "ren7995/Atria", "url": "https://github.com/ren7995/Atria", "via": {"name": "CySxL/Atria", "url": "https://github.com/CySxL/Atria"}},
+  "what": "A Home Screen layout editor: rows, columns, icon size and spacing, labels, page dots and the Dock, page by page.",
+  "lead": "A Home Screen layout editor, right on the Home Screen: rows and columns, icon size and spacing, labels, page dots and the Dock, for all pages or one. It can add a welcome line and page labels. This is ren7995's Atria, from CySxL's fork for iOS 16 and 17, built here for iOS 27 and the iPhone Duo.",
+  "use": ["Touch and hold an app, then Edit Layout (or Edit Page Dots, Edit Page Labels). Or tap an empty part of the Home Screen three times.", "Drag a slider and the Home Screen follows as you go."],
+  "changes": [
+   "Edit Layout and the other editor items in an app's menu open the editor on iOS 26 and later.",
+   "Lifting an icon to move it no longer hangs the Home Screen on iOS 27.",
+   "A folder's icon shows its small icons again.",
+   "On an iPhone Duo the layout you set is for the outer screen; the unfolded screen keeps iOS's own layout, which is like an iPad's. SpringBoard no longer crashes there."
+  ],
+  "shot": {"src": "/img/tweaks/atria.jpg", "alt": "Atria's editor open on an iPhone Duo's Home Screen", "caption": "The editor, on an iPhone Duo's outer screen."},
+  "tested": ["iOS 27.2.1 in Carryseed: iPhone 14 and iPhone Duo (folded and unfolded). The editor, columns, moving icons."],
+  "schemes": "rootless"
+ }
+]

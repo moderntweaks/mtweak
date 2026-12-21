@@ -46,7 +46,7 @@ export default function Tweaks() {
               <p className="mt-meta">{e.by} · {e.license}</p>
               <p>{e.what}</p>
               <p><em>{e.checked}</em></p>
-              <p className="mt-links"><a href={e.get}>{e.getLabel}</a><a href={e.source}>Source code</a></p>
+              <p className="mt-links"><a href={e.get}>{e.getLabel}</a><a href={e.source}>Source code</a>{e.original && <a href={e.original}>Original project</a>}</p>
             </article>
           ))}
         </div>
@@ -54,6 +54,7 @@ export default function Tweaks() {
         <h2>What gets listed</h2>
         <ul>
           <li>Tweaks whose source is public under an open-source license. We link to the author's own source and packages; we host only what we build from source ourselves.</li>
+          <li>When an open-source tweak no longer works on today's iOS, we may fork it into <a href="https://github.com/moderntweaks">github.com/moderntweaks</a>, fix it, and build it here. Its page and its fork name the original project and its authors first; the license stays theirs.</li>
           <li>No tweaks that remove protections, payments or licensing, and none that exist to hide a modified system from apps.</li>
           <li>"What we saw" is one check on one system, with the version and device named. It is not a promise about yours.</li>
         </ul>
