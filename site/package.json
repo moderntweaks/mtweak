@@ -3,7 +3,7 @@
   "private": true,
   "license": "MIT",
   "scripts": {
-    "meta": "python3 ../tools/mkmeta.py",
+    "meta": "python3 ../tools/checkmeta.py && python3 ../tools/mkmeta.py",
     "start": "npm run meta && docusaurus start",
     "build": "npm run meta && docusaurus build",
     "serve": "docusaurus serve",
