@@ -49,6 +49,21 @@ export default function TweakPage({ slug }) {
         <ul>{entry.use.map((u) => <li key={u}>{u}</li>)}</ul>
         {entry.note && <p>{entry.note}</p>}
 
+        {entry.gallery && (
+          <>
+            <h2>Pictures</h2>
+            <div className="mt-gallery">
+              {entry.gallery.map((g) => (
+                <figure key={g.src}>
+                  <a href={g.src}><img src={g.src} alt={g.caption} loading="lazy" /></a>
+                  <figcaption>{g.caption}</figcaption>
+                </figure>
+              ))}
+            </div>
+            <p className="mt-meta">Taken in Carryseed, on the devices named. Tap a picture for the full size.</p>
+          </>
+        )}
+
         {entry.also && (
           <>
             <h2>{entry.also.name}</h2>
