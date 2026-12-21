@@ -25,6 +25,7 @@ Community: [Telegram](https://t.me/moderntweaks), [Discord](https://discord.gg/w
 | Path | What |
 | --- | --- |
 | `tweaks/NAME/` | A tweak: `NAME.m`, `NAME.plist` (where it loads), `control` (the package), `build.sh` |
+| `ports/` | Open-source tweaks maintained in separate forks; `ports.json` pins the commits built into this source |
 | `examples/NAME/` | Examples for the docs: `SpringPlay` is one file built with Xcode alone, `HelloIcons` a Theos project (both from the getting started tutorial) |
 | `cli/` | The [`mtweak` command](https://mtweak.dev/docs/cli/) (npm `mtweak`): start, build, package and install a tweak, look into a running app (`inspect`, `classes`), and the skill for coding agents in `cli/skill/` |
 | `create-mtweak/` | `npm create mtweak` |
@@ -33,6 +34,7 @@ Community: [Telegram](https://t.me/moderntweaks), [Discord](https://discord.gg/w
 | `tools/mkmeta.py` | Writes what the site takes from the packages' `control` files |
 | `site/` | The site, [Docusaurus](https://docusaurus.io/): `docs/`, `blog/`, pages in `src/pages/`, files served as they are in `static/` |
 | `tools/build.sh` | All of it, into `build/` |
+| `tools/checkmeta.py` | Checks package IDs and the links between the catalog, directory, ports and package controls |
 
 ## Build
 
