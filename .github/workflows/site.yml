@@ -15,8 +15,21 @@ concurrency:
   group: pages-${{ github.ref }}
   cancel-in-progress: true
 jobs:
+  checks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: oven-sh/setup-bun@v2
+      - name: Check metadata and CLI
+        run: |
+          python3 tools/checkmeta.py
+          cd cli
+          bun install --frozen-lockfile
+          bun test
+          bun run typecheck
   build:
-    runs-on: macos-latest
+    needs: checks
+    runs-on: macos-26-intel
     steps:
       - uses: actions/checkout@v7
         with:
@@ -26,14 +39,6 @@ jobs:
           node-version: 22
           cache: npm
           cache-dependency-path: site/package-lock.json
-      - uses: oven-sh/setup-bun@v2
-      - name: Check metadata and CLI
-        run: |
-          python3 tools/checkmeta.py
-          cd cli
-          bun install --frozen-lockfile
-          bun test
-          bun run typecheck
       - name: Theos, for the ports
         run: |
           # Theos at a known commit, its iOS 16.5 SDK, and ldid to sign.
