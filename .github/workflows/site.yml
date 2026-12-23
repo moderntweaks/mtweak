@@ -23,6 +23,7 @@ jobs:
       - name: Check metadata and CLI
         run: |
           python3 tools/checkmeta.py
+          python3 tools/test_checkmeta.py
           cd cli
           bun install --frozen-lockfile
           bun test
