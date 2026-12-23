@@ -7,6 +7,7 @@
 set -e
 cd "$(dirname "$0")/.."
 PYTHON=${PYTHON:-python3}
+"$PYTHON" tools/checkmeta.py
 rm -rf build/debs build/site
 for tweak in tweaks/*/; do
   "$tweak/build.sh"

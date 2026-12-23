@@ -31,6 +31,7 @@ Written in TypeScript, built with [Bun](https://bun.sh) into one file that Node 
 ```sh
 bun install
 bun test                  # the packer, the templates, the arguments
+bun run typecheck         # check the TypeScript sources
 bun run build             # dist/mtweak.js
 node dist/mtweak.js help
 ```

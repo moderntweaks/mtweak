@@ -5,18 +5,31 @@ name: site
 on:
   push:
     branches: [main]
-    paths: ['site/**', 'tweaks/**', 'ports/**', 'tools/**', '.github/workflows/site.yml']
+    paths: ['site/**', 'tweaks/**', 'ports/**', 'tools/**', 'cli/**', '.github/workflows/site.yml']
+  pull_request:
+    paths: ['site/**', 'tweaks/**', 'ports/**', 'tools/**', 'cli/**', '.github/workflows/site.yml']
   workflow_dispatch:
 permissions:
   contents: read
-  pages: write
-  id-token: write
 concurrency:
-  group: pages
+  group: pages-${{ github.ref }}
   cancel-in-progress: true
 jobs:
+  checks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: oven-sh/setup-bun@v2
+      - name: Check metadata and CLI
+        run: |
+          python3 tools/checkmeta.py
+          cd cli
+          bun install --frozen-lockfile
+          bun test
+          bun run typecheck
   build:
-    runs-on: macos-latest
+    needs: checks
+    runs-on: macos-26-intel
     steps:
       - uses: actions/checkout@v7
         with:
@@ -51,12 +64,18 @@ jobs:
           tools/build.sh
           cat build/site/repo/Packages
       - uses: actions/configure-pages@v6
+        if: github.event_name != 'pull_request'
       - uses: actions/upload-pages-artifact@v5
+        if: github.event_name != 'pull_request'
         with:
           path: build/site
   deploy:
     needs: build
+    if: github.event_name != 'pull_request'
     runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}

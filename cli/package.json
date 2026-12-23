@@ -35,9 +35,11 @@
   "scripts": {
     "build": "bun build src/main.ts --target node --outfile dist/mtweak.js && chmod +x dist/mtweak.js && sh helper/build.sh",
     "test": "bun test",
+    "typecheck": "tsc --noEmit",
     "prepublishOnly": "bun run build && bun test"
   },
   "devDependencies": {
-    "@types/node": "^22.0.0"
+    "@types/node": "^22.0.0",
+    "typescript": "^5.9.3"
   }
 }
