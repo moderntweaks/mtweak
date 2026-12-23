@@ -34,7 +34,7 @@ Community: [Telegram](https://t.me/moderntweaks), [Discord](https://discord.gg/w
 | `tools/mkmeta.py` | Writes what the site takes from the packages' `control` files |
 | `site/` | The site, [Docusaurus](https://docusaurus.io/): `docs/`, `blog/`, pages in `src/pages/`, files served as they are in `static/` |
 | `tools/build.sh` | All of it, into `build/` |
-| `tools/checkmeta.py` | Checks package IDs and the links between the catalog, directory, ports and package controls |
+| `tools/checkmeta.py` | Checks package IDs and the links between the catalog, directory, ports and package controls, and that ports are pinned to full commits; `tools/test_checkmeta.py` tests it |
 
 ## Build
 
