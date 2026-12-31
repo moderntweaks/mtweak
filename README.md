@@ -70,3 +70,11 @@ not host them.
 
 Modern Tweaks is an independent project, not affiliated with or endorsed by Apple or the iDroid
 project.
+
+## Demo videos
+
+Store video files in the `demo-media` GitHub Release assets. The committed
+`site/media.json` pins their URLs, sizes and SHA-256 hashes. `tools/fetch-media.py`
+retrieves and verifies them into the generated website, so existing playback URLs
+remain stable without keeping video binaries in Git history. The normal site
+build runs this step. Small cover images remain with the website source.

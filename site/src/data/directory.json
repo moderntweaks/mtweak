@@ -1,5 +1,16 @@
 [
   {
+    "name": "Gravity Well",
+    "by": "Modern Tweaks",
+    "what": "Pull your real Home Screen icons into orbit, move the well, and release them into a burst.",
+    "license": "MIT",
+    "source": "https://github.com/moderntweaks/mtweak/tree/main/tweaks/GravityWell",
+    "get": "/repo/",
+    "getLabel": "On this source",
+    "page": "/tweaks/gravity-well/",
+    "checked": "iOS 27.2.1, iPhone Duo, Carryseed 0.18.5, RootHide with ElleKit. Stationary hold, moving hold, release, restoration and normal app opening checked."
+  },
+  {
     "name": "Wayfarer",
     "by": "Modern Tweaks",
     "what": "Move your actual Home Screen icons into a path and help a little traveller deliver a seed.",

@@ -1,0 +1,14 @@
+[
+  {
+    "path": "tweaks/wayfarer/wayfarer-demo.mp4",
+    "url": "https://github.com/moderntweaks/mtweak/releases/download/demo-media/wayfarer-demo.mp4",
+    "size": 1786932,
+    "sha256": "6473e421d361d5cb64da1e3fdbc633cd2c603071046a3ac970e942de58429d31"
+  },
+  {
+    "path": "tweaks/gravity-well/gravity-well.mp4",
+    "url": "https://github.com/moderntweaks/mtweak/releases/download/demo-media/gravity-well.mp4",
+    "size": 6179652,
+    "sha256": "23f418c92f36b49e0aa34624b9027ccc8bb1a0881376e49b74be0c36a4d28a37"
+  }
+]

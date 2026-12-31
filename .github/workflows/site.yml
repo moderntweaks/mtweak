@@ -24,6 +24,7 @@ jobs:
         run: |
           python3 tools/checkmeta.py
           python3 tools/test_checkmeta.py
+          python3 tools/test_fetch_media.py
           cd cli
           bun install --frozen-lockfile
           bun test

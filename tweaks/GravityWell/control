@@ -1,0 +1,14 @@
+Package: dev.mtweak.gravitywell
+Name: Gravity Well
+Version: 0.1.0
+Architecture: iphoneos-arm64
+Section: Tweaks
+Maintainer: Modern Tweaks
+Author: Modern Tweaks
+Depends: mobilesubstrate, firmware (>= 15.0)
+Homepage: https://mtweak.dev/tweaks/gravity-well/
+Depiction: https://mtweak.dev/tweaks/gravity-well/
+SileoDepiction: https://mtweak.dev/tweaks/gravity-well/sileo.json
+Description: Pull your real Home Screen icons into orbit.
+ Hold to attract, drag to move the well, and release to scatter the icons.
+ The original icon positions return automatically. Tap Gravity to enter.

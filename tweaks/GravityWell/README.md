@@ -1,7 +1,7 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Gravity Well
 
-A local interactive prototype for real Home Screen icon views. Tap Gravity to
+An interactive desktop toy for real Home Screen icon views. Tap Gravity to
 enter, hold anywhere to attract the icons into an orbit, move the touch to move
 the well, and release to scatter the icons. They bounce at the screen edges and
 spring back to their original transforms. Close restores immediately.
@@ -22,7 +22,7 @@ Duo in Carryseed 0.18.5, iOS 27.2.1, RootHide and ElleKit, on an isolated device
 copy. Twenty real icon views participated. Other models, physical devices and
 interaction with other icon-transforming tweaks have not been tested.
 
-This is an experiment for visual review, not a published package or website release.
+[Installation and video](https://mtweak.dev/tweaks/gravity-well/). Version 0.1.0.
 Original source under MIT.
 
 ## Preview verification

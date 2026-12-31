@@ -1,5 +1,34 @@
 [
 {
+ "slug": "gravity-well",
+ "name": "Gravity Well",
+ "package": "dev.mtweak.gravitywell",
+ "control": "tweaks/GravityWell/control",
+ "by": "Modern Tweaks",
+ "license": "MIT",
+ "source": "https://github.com/moderntweaks/mtweak/tree/main/tweaks/GravityWell",
+ "what": "Pull your real Home Screen icons into orbit, move the well, and release them into a burst.",
+ "lead": "Hold anywhere, pull the whole desktop into orbit, then let go.",
+ "use": [
+  "Tap Gravity on the Home Screen.",
+  "Hold to attract the real app icons, including the Dock. Move your finger to move the well.",
+  "Release to scatter the icons. They bounce at the edges and return to their original places.",
+  "Close returns to normal Home Screen interaction immediately."
+ ],
+ "shot": {
+  "src": "/tweaks/gravity-well/gravity-well-poster.jpg",
+  "alt": "Real Home Screen icons orbiting a gravity well in Carryseed",
+  "caption": "Twenty actual icon views, including the Dock, on an iPhone Duo in Carryseed.",
+  "wide": false
+ },
+ "tested": [
+  "iOS 27.2.1, iPhone Duo, Carryseed 0.18.5, RootHide with ElleKit. Stationary hold, moving hold, release, restoration and normal app opening checked.",
+  "Built for arm64 and arm64e, iOS 15 and later. Physical devices, other models and combinations with other icon-transforming tweaks have not been tested."
+ ],
+ "schemes": "rootless and RootHide packages",
+ "note": "Saved icon ordering is unchanged. For this first release, use one icon-transforming tweak at a time."
+},
+{
   "slug": "wayfarer",
   "name": "Wayfarer",
   "package": "dev.mtweak.wayfarer",

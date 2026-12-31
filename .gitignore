@@ -13,3 +13,10 @@ __pycache__/
 /site/static/tweaks/kayoko/icon.png
 /site/static/tweaks/batterybuddy/icon.png
 /site/static/tweaks/atria/icon.png
+
+# Videos live in GitHub Release assets. site/media.json pins the website copies.
+*.mp4
+*.mov
+*.m4v
+*.webm
+*.avi
