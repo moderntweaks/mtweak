@@ -1,0 +1,23 @@
+[
+  {
+    "original_path": "site/static/tweaks/tumble/fold.gif",
+    "git_object": "90f36e0ddacbea60117e30c838fbb0066abf64d0",
+    "url": "https://github.com/moderntweaks/mtweak/releases/download/demo-media/tumble-fold-90f36e0d.gif",
+    "size": 742381,
+    "sha256": "368e27469c9591f9f62f3e02808741c7b1c75b3ffe31ab0210b027a25c9dbf26"
+  },
+  {
+    "original_path": "site/static/tweaks/tumble/tilt.gif",
+    "git_object": "56e56527738ec30bb70a120179ff46432c29b1e4",
+    "url": "https://github.com/moderntweaks/mtweak/releases/download/demo-media/tumble-tilt-56e56527.gif",
+    "size": 2302988,
+    "sha256": "03709c37ff4cc209dfeb147971c36725d5a3bd4540d4bce95d3b65d109c0d1fd"
+  },
+  {
+    "original_path": "site/static/tweaks/tumble/fold.gif",
+    "git_object": "fd6f60af73f5ab2d9508271d1075d4e574b54eee",
+    "url": "https://github.com/moderntweaks/mtweak/releases/download/demo-media/tumble-fold-fd6f60af.gif",
+    "size": 1737490,
+    "sha256": "de866491eb465fb41e724186641115e802b67b10a328916980db3182a1f77e7c"
+  }
+]

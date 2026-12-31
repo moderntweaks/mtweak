@@ -78,3 +78,7 @@ Store video files in the `demo-media` GitHub Release assets. The committed
 retrieves and verifies them into the generated website, so existing playback URLs
 remain stable without keeping video binaries in Git history. The normal site
 build runs this step. Small cover images remain with the website source.
+
+Historical animated GIF versions are archived in the same Release, with their
+original Git object IDs and download hashes in `site/media-archive.json`. Use a
+new asset filename for a changed recording so older pinned builds remain reproducible.
