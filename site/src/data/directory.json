@@ -1,4 +1,15 @@
 [
+{
+  "name": "Trampoline",
+  "by": "Modern Tweaks",
+  "what": "Pull real Home Screen icons like springs and bounce a little traveller across them.",
+  "license": "MIT",
+  "source": "https://github.com/moderntweaks/mtweak/tree/main/tweaks/Trampoline",
+  "get": "/repo/",
+  "getLabel": "On this source",
+  "page": "/tweaks/trampoline/",
+  "checked": "iOS 27.2.1, iPhone Duo, Carryseed 0.18.5, RootHide with ElleKit. Twelve checks passed, including two-hop delivery, retry, missed-jump recovery, icon restoration and normal app opening."
+},
   {
     "name": "Gravity Well",
     "by": "Modern Tweaks",

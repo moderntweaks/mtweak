@@ -1,5 +1,34 @@
 [
 {
+ "slug": "trampoline",
+ "name": "Trampoline",
+ "package": "dev.mtweak.trampoline",
+ "control": "tweaks/Trampoline/control",
+ "by": "Modern Tweaks",
+ "license": "MIT",
+ "source": "https://github.com/moderntweaks/mtweak/tree/main/tweaks/Trampoline",
+ "what": "Pull real Home Screen icons like springs and bounce a little traveller across them.",
+ "lead": "Pull an app icon down and sideways, let go, and land on the next one.",
+ "use": [
+  "Tap Bounce on the Home Screen. Choose a page with a visible row of at least three app icons.",
+  "Pull the glowing icon down and left. Follow the dotted aim preview and release to jump.",
+  "Land on the next glowing icon to keep your checkpoint. Two hops deliver the seed.",
+  "A missed jump brings the traveller back by parachute. Try again restarts the level; Close restores normal Home Screen interaction."
+ ],
+ "shot": {
+  "src": "/tweaks/trampoline/trampoline-poster.jpg",
+  "alt": "A little traveller standing on the actual Notes icon after a spring-loaded jump in Carryseed",
+  "caption": "Three actual app icons become springy platforms on an iPhone Duo in Carryseed.",
+  "wide": false
+ },
+ "tested": [
+  "iOS 27.2.1, iPhone Duo, Carryseed 0.18.5, RootHide with ElleKit. Twelve checks passed, including two-hop delivery, retry, missed-jump recovery, icon restoration and normal app opening.",
+  "Built for arm64 and arm64e, iOS 15 and later. Physical devices, other models and combinations with other icon-transforming tweaks have not been tested."
+ ],
+ "schemes": "rootless and RootHide packages",
+ "note": "First playable release: one row, three icons, two hops. The saved Home Screen arrangement is unchanged. Use one icon-transforming tweak at a time."
+},
+{
  "slug": "gravity-well",
  "name": "Gravity Well",
  "package": "dev.mtweak.gravitywell",

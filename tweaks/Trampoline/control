@@ -1,0 +1,15 @@
+Package: dev.mtweak.trampoline
+Name: Trampoline
+Version: 0.1.0
+Architecture: iphoneos-arm64
+Section: Tweaks
+Maintainer: Modern Tweaks
+Author: Modern Tweaks
+Depends: mobilesubstrate, firmware (>= 15.0)
+Homepage: https://mtweak.dev/tweaks/trampoline/
+Depiction: https://mtweak.dev/tweaks/trampoline/
+SileoDepiction: https://mtweak.dev/tweaks/trampoline/sileo.json
+Description: Bounce across your real Home Screen icons.
+ Pull the glowing app icon down and sideways, then release to jump.
+ Two hops deliver a seed. A parachute returns you after a missed jump.
+ Tap Bounce to play; Close restores the original icon transforms.

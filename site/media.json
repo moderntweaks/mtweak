@@ -10,5 +10,11 @@
     "url": "https://github.com/moderntweaks/mtweak/releases/download/demo-media/gravity-well.mp4",
     "size": 6179652,
     "sha256": "23f418c92f36b49e0aa34624b9027ccc8bb1a0881376e49b74be0c36a4d28a37"
+  },
+  {
+    "path": "tweaks/trampoline/desktop-trampoline.mp4",
+    "url": "https://github.com/moderntweaks/mtweak/releases/download/demo-media/desktop-trampoline.mp4",
+    "size": 1055665,
+    "sha256": "0134b53091e3811492f9286144f7d22cbf18181bed520266996bbf71a836225f"
   }
 ]

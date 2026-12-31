@@ -49,6 +49,13 @@ export default function Home() {
           out is an experiment, with no warranty. Try it in Carryseed, and read the one file before it goes onto a phone.
         </p>
 
+        <h2>Play on your Home Screen</h2>
+        <section className="mt-grid">
+          <Link className="mt-card" to="/tweaks/trampoline/"><h3>Trampoline</h3><p>Pull a real app icon like a spring. Bounce a little traveller across the desktop and deliver a seed.</p></Link>
+          <Link className="mt-card" to="/tweaks/gravity-well/"><h3>Gravity Well</h3><p>Hold to gather your actual app icons into orbit. Move the well and let go.</p></Link>
+          <Link className="mt-card" to="/tweaks/wayfarer/"><h3>Wayfarer</h3><p>Move your app icons into a path and help a little traveller cross.</p></Link>
+        </section>
+
         <h2>What is here</h2>
         <section className="mt-grid">
           <Link className="mt-card" to="/docs/"><h3>Docs</h3><p>Set up the tools, the background you need, and short, tested notes on techniques for current iOS.</p></Link>
