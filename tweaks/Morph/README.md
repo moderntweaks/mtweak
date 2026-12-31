@@ -2,17 +2,23 @@
 # Morph
 
 Four mathematical shapes for the actual Home Screen app icons, in one tweak.
-Tap **Morph**, choose a mode, and **Close** to bring the icons home.
+The **Morph app holds the settings**. The **Home Screen holds the effect**.
+Wallpaper, widgets, status bar, search and Dock background remain visible.
 
-| Mode | Interaction |
+The settings page uses native UIKit backgrounds, labels and default control colors.
+
+Open Morph to choose Planet, Möbius, Wave or Fold and set size, strength,
+optional surface guides and slow rotation. Return Home and tap **◈** to start.
+Tap **↺** to restore your icons; hold that small button for Pause or Settings.
+There is no full-screen control panel over the desktop.
+
+| Mode | Desktop interaction |
 | --- | --- |
-| Planet | Drag to spin, release for inertia, pinch or use the slider to resize |
-| Möbius | Turn the half-twisted ribbon while the icons travel along it; pinch to resize |
+| Planet | Drag to spin, release for inertia, pinch to resize |
+| Möbius | Turn the half-twisted ribbon while the icons travel along it |
 | Wave | Hold to press into the surface, drag the depression, release to recover |
-| Fold | Drag horizontally to fold the panels, vertically to tilt; slider changes fold intensity |
+| Fold | Drag horizontally to fold the panels, vertically to tilt |
 
-Pause holds the automatic motion. A mode switch animates from the current shape
-and starts with a suitable default framing. The last selected mode is remembered.
 Use a Home Screen page with at least six visible app icons. Dock icons participate;
 widgets are not reshaped. Use one icon-transforming tweak at a time.
 
@@ -24,7 +30,8 @@ Xcode's iOS SDK, Python 3, and a tweak loader such as ElleKit:
 tweaks/Morph/build.sh
 python3 tools/mkdeb.py tweaks/Morph build/debs rootless
 python3 tools/mkdeb.py tweaks/Morph build/debs roothide
-carryseed tweak install file=tweaks/Morph/Morph.dylib
+# RootHide (the package includes the settings app):
+carryseed tweak install file=build/debs/dev.mtweak.morph_0.2.0_iphoneos-arm64e.deb
 ```
 
 On RootHide, install its ElleKit and choose SpringBoard in the apps allowed to
@@ -36,18 +43,23 @@ the device's package manager and restart SpringBoard.
 
 ## Projection and restoration
 
+The settings app keeps its own preferences. Bounded, versioned Darwin notification
+states carry the configuration to SpringBoard, which also remembers it locally.
+No shared container, broad entitlements or writable shared file is needed.
+`Configuration.h` defines and validates that message.
+
 `MorphGeometry.h` defines original sphere, half-twisted ribbon, elastic surface
 and accordion equations. Tangents orient the icons. Wave and Fold arrange the
-visible icons into regular cells, with the Dock appended. Wide displays stretch
-the surfaces; projected corner bounds keep the sculpture out of the controls. Perspective at each tile center scales its position and affine tangent frame
+visible icons into regular cells, with the Dock appended. The sculpture is framed within the existing app grid, rather than a new stage.
+Projected corner bounds keep it away from widgets and system chrome. Perspective at each tile center scales its position and affine tangent frame
 onto the actual `SBIconView` backing layer, then the tiles are ordered by depth.
 Perspective varies between tiles; each individual tile uses an affine transform.
 This is per-tile ordering, rather than polygon-level intersection handling.
 
 The view hierarchy stays with SpringBoard. No icon screenshots or replicas are
 created. Only the backing layers temporarily move to the stage. Original layer
-parents and ordering, transforms, bounds, centers, masks, alpha and parent
-visibility are saved and restored. Home Screen ancestor gesture recognizers are
+parents and ordering, transforms, bounds, centers, masks and alpha are saved
+and restored. Parent containers remain visible. Home Screen ancestor gesture recognizers are
 temporarily suspended so a Wave hold cannot start Home Screen editing; their
 original enabled states return on exit. Closing animates back; app changes, locking
 and display changes restore immediately. The saved Home Screen layout is not
@@ -71,12 +83,16 @@ and continuity at the accordion folds. It also runs in CI.
 
 Runtime testing uses independent Carryseed iPhone 14 and iPhone Duo disks, iOS
 27.2.1, Carryseed 0.18.5, RootHide and ElleKit 1.2-3. Checks cover all modes,
-dragging, pause/play, switching while paused, resizing, mode persistence, returning
-all app labels and positions, checking the Home Screen after a Wave hold,
-restoring original layer state, normal app opening
-and locking. Additional checks exercise native two-finger input and Duo display
+the independent settings app, all four desktop modes, unchanged wallpaper and
+widget pixels, absence of full-screen controls, dragging, pause/resume through
+the small button menu, original icon positions, original layer state, real icon
+taps after exit, settings persistence after restarting the app and Duo display
 changes. Screen recordings show the actual running tweak, with idle waits edited
 out; MP4s are GitHub Release assets, pinned by `site/media.json`, outside Git.
+
+The package includes the signed Morph settings app as well as the tweak.
+The packager preserves app executable permissions in rootless and RootHide packages,
+and the install script refreshes application registration with uicache.
 
 Built for arm64 and arm64e, minimum iOS 15. Rootless packages are built, but rootless
 runtime loading, physical devices, other iOS versions and coexistence with other

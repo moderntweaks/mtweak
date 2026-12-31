@@ -5,9 +5,10 @@
 #import <UIKit/UIKit.h>
 #import <QuartzCore/QuartzCore.h>
 #import "MorphGeometry.h"
+#import "Configuration.h"
+#import <notify.h>
 
 static UIColor *Mint(CGFloat a) {return [UIColor colorWithRed:.42 green:.94 blue:.82 alpha:a];}
-static UIColor *Ink(void) {return [UIColor colorWithRed:.025 green:.055 blue:.10 alpha:.94];}
 static NSArray<NSString *> *Names(void) {return @[@"Planet",@"Möbius",@"Wave",@"Fold"];}
 static CGRect StageRect(UIView *view,UIView *stage) {
     if (view.window==stage.window) return [view convertRect:view.bounds toView:stage];
@@ -59,10 +60,9 @@ static CGRect ImageRect(UIView *v,UIView *icon) {
 @property NSMutableArray<MFIcon *> *icons;
 @property MFSpace *space;
 @property UIView *shade;
-@property UILabel *title,*hint;
-@property UIButton *close,*pause;
-@property UISegmentedControl *picker;
-@property UISlider *amountSlider;
+@property UIButton *operation;
+@property CGRect sculptureBounds;
+@property BOOL guides,rotate;
 @property CADisplayLink *clock;
 @property NSUserDefaults *prefs;
 @property NSMapTable<UIView *,NSNumber *> *parents,*labels;
@@ -82,7 +82,7 @@ static CGRect ImageRect(UIView *v,UIView *icon) {
 @implementation MFPlay
 - (UIButton *)button:(NSString *)text selector:(SEL)sel {
     UIButton *b=[UIButton buttonWithType:UIButtonTypeSystem];[b setTitle:text forState:UIControlStateNormal];
-    [b setTitleColor:Mint(1) forState:UIControlStateNormal];b.titleLabel.font=[UIFont boldSystemFontOfSize:13];b.backgroundColor=Ink();b.layer.cornerRadius=17;
+    [b setTitleColor:Mint(1) forState:UIControlStateNormal];b.titleLabel.font=[UIFont systemFontOfSize:23 weight:UIFontWeightMedium];b.backgroundColor=[UIColor.secondarySystemBackgroundColor colorWithAlphaComponent:.9];b.layer.cornerRadius=18;[b setTitleColor:UIColor.labelColor forState:UIControlStateNormal];
     [b addTarget:self action:sel forControlEvents:UIControlEventTouchUpInside];[self addSubview:b];return b;
 }
 - (instancetype)initWithFrame:(CGRect)frame {
@@ -92,19 +92,13 @@ static CGRect ImageRect(UIView *v,UIView *icon) {
         _parents=[NSMapTable strongToStrongObjectsMapTable];_labels=[NSMapTable strongToStrongObjectsMapTable];
         _homeGestures=[NSMapTable strongToStrongObjectsMapTable];
         _mode=(NSInteger)mf_clamp([_prefs integerForKey:@"mode"],0,3);_zoom=1;_amount=.9;_fit=1;
-        _shade=[UIView new];_shade.backgroundColor=[UIColor colorWithRed:.015 green:.035 blue:.075 alpha:.94];_shade.userInteractionEnabled=NO;[self addSubview:_shade];
+        _shade=[UIView new];_shade.backgroundColor=UIColor.clearColor;_shade.userInteractionEnabled=NO;[self addSubview:_shade];
         _wire=[CAShapeLayer layer];_wire.fillColor=UIColor.clearColor.CGColor;_wire.strokeColor=Mint(.24).CGColor;_wire.lineWidth=.7;[_shade.layer addSublayer:_wire];
         _space=[MFSpace new];_space.userInteractionEnabled=NO;[self addSubview:_space];
-        _title=[UILabel new];_title.textColor=UIColor.whiteColor;_title.font=[UIFont boldSystemFontOfSize:14];_title.backgroundColor=Ink();_title.textAlignment=NSTextAlignmentCenter;_title.layer.cornerRadius=17;_title.clipsToBounds=YES;[self addSubview:_title];
-        _hint=[UILabel new];_hint.textColor=UIColor.whiteColor;_hint.font=[UIFont systemFontOfSize:12 weight:UIFontWeightMedium];_hint.textAlignment=NSTextAlignmentCenter;_hint.numberOfLines=2;[self addSubview:_hint];
-        _close=[self button:@"Close" selector:@selector(leave)];_pause=[self button:@"Pause" selector:@selector(togglePause)];
-        _picker=[[UISegmentedControl alloc] initWithItems:Names()];_picker.selectedSegmentIndex=_mode;
-        _picker.backgroundColor=Ink();_picker.selectedSegmentTintColor=Mint(1);
-        [_picker setTitleTextAttributes:@{NSForegroundColorAttributeName:UIColor.whiteColor,NSFontAttributeName:[UIFont boldSystemFontOfSize:12]} forState:UIControlStateNormal];
-        [_picker setTitleTextAttributes:@{NSForegroundColorAttributeName:Ink()} forState:UIControlStateSelected];
-        [_picker addTarget:self action:@selector(selectMode) forControlEvents:UIControlEventValueChanged];[self addSubview:_picker];
-        _amountSlider=[UISlider new];_amountSlider.minimumValue=.25;_amountSlider.maximumValue=1.2;_amountSlider.value=_amount;
-        _amountSlider.minimumTrackTintColor=Mint(1);_amountSlider.accessibilityLabel=@"Shape intensity";[_amountSlider addTarget:self action:@selector(changeAmount) forControlEvents:UIControlEventValueChanged];[self addSubview:_amountSlider];
+        _operation=[self button:@"↺" selector:@selector(leave)];
+        _operation.accessibilityLabel=@"Restore icons";
+        _operation.accessibilityHint=@"Hold for Pause or Settings";
+        [self updateMenu];
         UIPanGestureRecognizer *pan=[[UIPanGestureRecognizer alloc] initWithTarget:self action:@selector(pan:)];pan.maximumNumberOfTouches=1;pan.delegate=self;[self addGestureRecognizer:pan];
         UIPinchGestureRecognizer *pinch=[[UIPinchGestureRecognizer alloc] initWithTarget:self action:@selector(pinch:)];pinch.delegate=self;[self addGestureRecognizer:pinch];
         UILongPressGestureRecognizer *hold=[[UILongPressGestureRecognizer alloc] initWithTarget:self action:@selector(hold:)];hold.minimumPressDuration=.04;hold.allowableMovement=CGFLOAT_MAX;hold.delegate=self;[self addGestureRecognizer:hold];
@@ -119,38 +113,41 @@ static CGRect ImageRect(UIView *v,UIView *icon) {
 - (BOOL)gestureRecognizer:(UIGestureRecognizer *)a shouldRecognizeSimultaneouslyWithGestureRecognizer:(UIGestureRecognizer *)b {
     return _mode==2 && ([a isKindOfClass:UILongPressGestureRecognizer.class] || [b isKindOfClass:UILongPressGestureRecognizer.class]);
 }
-- (void)updateLabels {
-    _title.text=[NSString stringWithFormat:@"MORPH · %@ · %lu icons",Names()[_mode],(unsigned long)_icons.count];
-    _hint.text=_mode==0?@"Drag to spin · pinch to zoom":_mode==1?@"Drag the half-twist into view · pinch to zoom":_mode==2?@"Touch the fabric · drag a wave through your icons":@"Drag sideways to fold · drag vertically to tilt";
-    self.accessibilityValue=[NSString stringWithFormat:@"%@, %lu real icons%@",Names()[_mode],(unsigned long)_icons.count,_paused?@", paused":@""];
-    _amountSlider.accessibilityLabel=_mode<2?@"Sculpture size":@"Shape intensity";
+- (void)updateMenu {
+    __weak MFPlay *weak=self;
+    UIAction *pause=[UIAction actionWithTitle:_paused?@"Resume":@"Pause" image:[UIImage systemImageNamed:_paused?@"play.fill":@"pause.fill"] identifier:nil handler:^(__kindof UIAction *action){[weak togglePause];}];
+    UIAction *settings=[UIAction actionWithTitle:@"Morph Settings" image:[UIImage systemImageNamed:@"gearshape"] identifier:nil handler:^(__kindof UIAction *action){
+        [weak restoreNow];[UIApplication.sharedApplication openURL:[NSURL URLWithString:@"morph://settings"] options:@{} completionHandler:nil];
+    }];
+    _operation.menu=[UIMenu menuWithChildren:@[pause,settings]];
 }
-- (void)selectMode {
+- (void)applyConfiguration {
     if (!_ready || _closing || _returning) return;
     for (MFIcon *i in _icons) i.from=i.current;
-    _mode=_picker.selectedSegmentIndex;[_prefs setInteger:_mode forKey:@"mode"];
-    _amount=.9;_zoom=1;_amountSlider.value=_amount;
+    _mode=(NSInteger)mf_clamp([_prefs integerForKey:@"mode"],0,3);
+    _zoom=[_prefs objectForKey:@"scale"]?mf_clamp([_prefs doubleForKey:@"scale"],.72,1.15):1;
+    _amount=[_prefs objectForKey:@"intensity"]?mf_clamp([_prefs doubleForKey:@"intensity"],.25,1.2):.9;
+    _guides=[_prefs boolForKey:@"guides"];_rotate=[_prefs objectForKey:@"rotate"]?[_prefs boolForKey:@"rotate"]:YES;
     _yaw=_mode==1?-.32:_mode==3?-.12:.15;_pitch=_mode==0?-.18:_mode==1?.38:_mode==2?.28:-.06;
-    _velocity=0;_held=NO;_touch.z=0;_transition=0;_last=0;_clock.paused=NO;[self updateLabels];
+    _velocity=0;_held=NO;_touch.z=0;_transition=0;_last=0;_clock.paused=NO;
+    self.accessibilityValue=[NSString stringWithFormat:@"%@, %lu real icons",Names()[_mode],(unsigned long)_icons.count];
     NSLog(@"Morph mode %@ realIcons %lu",Names()[_mode],(unsigned long)_icons.count);
 }
 - (CGFloat)shapeRadius {return _radius*(_mode>=2?.85:_mode==1?.90:1);}
-- (CGFloat)shapeAspect {return _mode>=2?mf_clamp(self.bounds.size.width/(self.bounds.size.height*.72),1,2.2):1;}
-- (void)changeAmount {_amount=_amountSlider.value;if (_mode<2) _zoom=.72+.43*(_amount-.25)/.95;_clock.paused=NO;_last=0;[self render];}
+- (CGFloat)shapeAspect {return _mode>=2?mf_clamp(_sculptureBounds.size.width/(_sculptureBounds.size.height*.72),1,1.6):1;}
 - (void)togglePause {
-    _paused=!_paused;[_pause setTitle:_paused?@"Play":@"Pause" forState:UIControlStateNormal];_last=0;
-    _clock.paused=_paused && _transition>=1;[self updateLabels];NSLog(@"Morph %@",_paused?@"paused":@"playing");
+    _paused=!_paused;_last=0;_clock.paused=_paused && _transition>=1;[self updateMenu];NSLog(@"Morph %@",_paused?@"paused":@"playing");
+}
+- (BOOL)pointInside:(CGPoint)point withEvent:(UIEvent *)event {
+    return CGRectContainsPoint(_operation.frame,point) || CGRectContainsPoint(_sculptureBounds,point);
 }
 - (void)layoutSubviews {
     [super layoutSubviews];CGFloat w=self.bounds.size.width,h=self.bounds.size.height;
-    CGFloat top=MAX(28,self.safeAreaInsets.top)+8,bottom=MAX(16,self.safeAreaInsets.bottom);
     _shade.frame=self.bounds;_space.frame=self.bounds;_wire.frame=self.bounds;
-    _title.frame=CGRectMake(14,top,w-164,34);_pause.frame=CGRectMake(w-140,top,61,34);_close.frame=CGRectMake(w-73,top,60,34);
-    _picker.frame=CGRectMake(18,h-bottom-45,w-36,36);_amountSlider.frame=CGRectMake(w*.2,h-bottom-85,w*.6,28);
-    _hint.frame=CGRectMake(20,h-bottom-126,w-40,34);
+    _operation.frame=CGRectMake(w-54,h-49,36,36);
     if (_ready) {if (!CGSizeEqualToSize(_prepared,self.bounds.size)) [self restoreNow];return;}
     if (!_home || w<100 || h<200) return;
-    _prepared=self.bounds.size;_origin=CGPointMake(w*.5,(top+55+h-bottom-142)*.5);_radius=MIN(w*.365,(h-top-bottom-175)*.38);
+    _prepared=self.bounds.size;
     NSMutableArray<UIView *> *found=[NSMutableArray array],*visible=[NSMutableArray array];
     for (UIWindow *win in _home.windowScene.windows) {
         NSString *kind=NSStringFromClass(win.class);
@@ -165,6 +162,16 @@ static CGRect ImageRect(UIView *v,UIView *icon) {
         CGRect ar=StageRect(a,self),br=StageRect(b,self);CGPoint x=CGPointMake(CGRectGetMidX(ar),CGRectGetMidY(ar)),y=CGPointMake(CGRectGetMidX(br),CGRectGetMidY(br));
         CGFloat d=fabs(x.y-y.y)>20?x.y-y.y:x.x-y.x;return d<0?NSOrderedAscending:d>0?NSOrderedDescending:NSOrderedSame;
     }];
+    // Sculpt inside the existing app grid. Widgets, wallpaper and Dock chrome stay put.
+    CGRect region=CGRectNull;
+    for (UIView *v in visible) {
+        BOOL dock=NO;for (UIView *a=v.superview;a;a=a.superview) if ([NSStringFromClass(a.class) containsString:@"Dock"]) {dock=YES;break;}
+        if (!dock) region=CGRectUnion(region,StageRect(v,self));
+    }
+    if (CGRectIsNull(region)) region=CGRectInset(self.bounds,24,100);
+    _sculptureBounds=CGRectIntersection(CGRectInset(region,-10,-8),CGRectInset(self.bounds,14,54));
+    _origin=CGPointMake(CGRectGetMidX(_sculptureBounds),CGRectGetMidY(_sculptureBounds));
+    _radius=MIN(_sculptureBounds.size.width*.38,_sculptureBounds.size.height*.34);
     _icons=[NSMutableArray array];
     for (UIView *v in visible) {
         MFIcon *i=[MFIcon new];i.view=v;i.parent=v.superview;i.index=[v.superview.subviews indexOfObjectIdenticalTo:v];i.center=v.center;i.bounds=v.bounds;
@@ -173,7 +180,7 @@ static CGRect ImageRect(UIView *v,UIView *icon) {
         CGRect r=StageRect(v,self);CGPoint p=CGPointMake(CGRectGetMidX(r),CGRectGetMidY(r));
         i.home=mf_v(p.x-_origin.x,p.y-_origin.y,0);i.from=i.current=(MFFrame){i.home,mf_v(1,0,0),mf_v(0,1,0)};[_icons addObject:i];
     }
-    if (_icons.count<6) {_title.text=@"Choose a page with app icons";_hint.text=@"At least six visible app icons are needed.";_picker.enabled=NO;_pause.enabled=NO;_amountSlider.enabled=NO;return;}
+    if (_icons.count<6) {NSLog(@"Morph needs six visible app icons");dispatch_async(dispatch_get_main_queue(),^{[self restoreNow];});return;}
     NSUInteger appCount=0;for (MFIcon *i in _icons) if (!i.dock) appCount++;
     NSUInteger appRows=(appCount+3)/4,rows=MAX(2,appRows+(_icons.count-appCount+3)/4),appIndex=0,dockIndex=0;
     for (MFIcon *i in _icons) {
@@ -188,7 +195,6 @@ static CGRect ImageRect(UIView *v,UIView *icon) {
         CGRect image=ImageRect(i.view,i.view);if (CGRectIsEmpty(image)) image=CGRectMake(i.bounds.origin.x,i.bounds.origin.y,i.bounds.size.width,MIN(i.bounds.size.width,i.bounds.size.height));
         CAShapeLayer *mask=[CAShapeLayer layer];mask.frame=i.view.bounds;mask.path=[UIBezierPath bezierPathWithRect:image].CGPath;i.view.layer.mask=mask;
     }
-    for (UIView *p in _parents.keyEnumerator) p.hidden=YES;
     [CATransaction commit];
     // The stage lives inside Home Screen's root. Its ancestor gestures must not
     // interpret a Wave hold as a request to edit the underlying Home Screen.
@@ -196,7 +202,7 @@ static CGRect ImageRect(UIView *v,UIView *icon) {
         [_homeGestures setObject:@(g.enabled) forKey:g];g.enabled=NO;
     }
     NSLog(@"Morph suspended %lu Home Screen gestures",(unsigned long)_homeGestures.count);
-    _ready=YES;[self selectMode];
+    _ready=YES;[self applyConfiguration];
     NSLog(@"Morph ready %lu actual SBIconViews %.0fx%.0f",(unsigned long)_icons.count,w,h);
 }
 - (MFFrame)target:(MFIcon *)icon index:(NSUInteger)n {
@@ -214,14 +220,14 @@ static CGRect ImageRect(UIView *v,UIView *icon) {
 - (void)render {
     if (!_ready || _closing) return;
     CGFloat t=mf_ease(_transition),camera=MAX(500,_radius*5);
-    NSUInteger n=0;CGFloat fit=1,top=CGRectGetMaxY(_title.frame)+16,bottom=CGRectGetMinY(_hint.frame)-16;
+    NSUInteger n=0;CGFloat fit=1,top=CGRectGetMinY(_sculptureBounds),bottom=CGRectGetMaxY(_sculptureBounds);
     for (MFIcon *i in _icons) {
         MFFrame goal=_returning?(MFFrame){i.home,mf_v(1,0,0),mf_v(0,1,0)}:[self target:i index:n++];
         i.current=mf_frame_mix(i.from,goal,t);
         if (!_returning) for (int x=-1;x<=1;x+=2) for (int y=-1;y<=1;y+=2) {
             MFFrame f=i.current;MFV p=mf_add(f.p,mf_add(mf_scale(f.u,x*i.bounds.size.width*.5),mf_scale(f.v,y*i.bounds.size.height*.5)));
             CGFloat k=1/(1-p.z/camera),px=p.x*k,py=p.y*k;
-            if (px<0) fit=MIN(fit,(_origin.x-18)/-px);else if (px>0) fit=MIN(fit,(self.bounds.size.width-18-_origin.x)/px);
+            if (px<0) fit=MIN(fit,(_origin.x-CGRectGetMinX(_sculptureBounds))/-px);else if (px>0) fit=MIN(fit,(CGRectGetMaxX(_sculptureBounds)-_origin.x)/px);
             if (py<0) fit=MIN(fit,(_origin.y-top)/-py);else if (py>0) fit=MIN(fit,(bottom-_origin.y)/py);
         }
     }
@@ -247,7 +253,7 @@ static CGRect ImageRect(UIView *v,UIView *icon) {
     }
     NSArray<MFIcon *> *depth=[_icons sortedArrayWithOptions:NSSortStable usingComparator:^NSComparisonResult(MFIcon *a,MFIcon *b){double d=a.current.p.z-b.current.p.z;return d<0?NSOrderedAscending:d>0?NSOrderedDescending:NSOrderedSame;}];
     for (MFIcon *i in depth) [_space.layer addSublayer:i.view.layer];
-    if (_returning) {_shade.alpha=1-t;_wire.opacity=1-t;}
+    if (_returning) {_shade.alpha=1-t;_wire.opacity=_guides?1-t:0;}
     else {
         UIBezierPath *path=[UIBezierPath bezierPath];
         NSInteger lines=_mode==0?10:_mode==1?3:11;
@@ -264,7 +270,7 @@ static CGRect ImageRect(UIView *v,UIView *icon) {
                 if (move) {[path moveToPoint:point];move=NO;} else [path addLineToPoint:point];
             }
         }
-        _wire.path=path.CGPath;_wire.opacity=t;
+        _wire.path=path.CGPath;_wire.opacity=_guides?t:0;
     }
     [CATransaction commit];[self setNeedsDisplay];
 }
@@ -273,7 +279,7 @@ static CGRect ImageRect(UIView *v,UIView *icon) {
     CGFloat dt=MIN(.05,link.timestamp-_last);_last=link.timestamp;
     _transition=MIN(1,_transition+dt/(_returning?.65:1.05));
     CGFloat pressure=_held && _mode==2?1:0;_touch.z+=(pressure-_touch.z)*MIN(1,dt*9);
-    if (!_paused && !_returning) {_elapsed+=dt;if (!_held && (_mode==0 || _mode==1)) {_yaw+=dt*(.10+_velocity);_velocity*=exp(-3*dt);}}
+    if (!_paused && !_returning) {_elapsed+=dt;if (_rotate && !_held && (_mode==0 || _mode==1)) {_yaw+=dt*(.10+_velocity);_velocity*=exp(-3*dt);}}
     [self render];if (_returning && _transition>=1) {[self restoreNow];return;}
     if (_paused && !_held && _transition>=1 && _touch.z<.001) _clock.paused=YES;
 }
@@ -281,7 +287,7 @@ static CGRect ImageRect(UIView *v,UIView *icon) {
     if (!_ready || _closing || _returning) return;CGPoint d=[g translationInView:self],p=[g locationInView:self];
     if (g.state==UIGestureRecognizerStateBegan) {_held=YES;_panYaw=_yaw;_panPitch=_pitch;_panAmount=_amount;_clock.paused=NO;_last=0;}
     if (_mode==2) {CGFloat r=[self shapeRadius]*_zoom*MAX(.1,_fit);_touch=mf_v((p.x-_origin.x)/(r*1.12*[self shapeAspect]),(p.y-_origin.y)/(r*1.42),_touch.z);}
-    else if (_mode==3) {_amount=mf_clamp(_panAmount-d.x/self.bounds.size.width,.25,1.2);_amountSlider.value=_amount;_pitch=mf_clamp(_panPitch+d.y/self.bounds.size.height*3.8,-.8,.8);}
+    else if (_mode==3) {_amount=mf_clamp(_panAmount-d.x/self.bounds.size.width,.25,1.2);_pitch=mf_clamp(_panPitch+d.y/self.bounds.size.height*3.8,-.8,.8);}
     else {_yaw=_panYaw+d.x/self.bounds.size.width*4.8;_pitch=mf_clamp(_panPitch-d.y/self.bounds.size.height*3.8,-1.1,1.1);}
     if (g.state==UIGestureRecognizerStateEnded || g.state==UIGestureRecognizerStateCancelled) {_held=NO;_velocity=mf_clamp([g velocityInView:self].x/self.bounds.size.width*3,-1.5,1.5);NSLog(@"Morph gesture %@",Names()[_mode]);}
     [self render];
@@ -293,7 +299,7 @@ static CGRect ImageRect(UIView *v,UIView *icon) {
 }
 - (void)pinch:(UIPinchGestureRecognizer *)g {
     if (!_ready || _closing || _returning) return;
-    _zoom=mf_clamp(_zoom*g.scale,.72,1.15);g.scale=1;if (_mode<2) {_amount=.25+(_zoom-.72)/.43*.95;_amountSlider.value=_amount;}_clock.paused=NO;_last=0;[self render];
+    _zoom=mf_clamp(_zoom*g.scale,.72,1.15);g.scale=1;if (_mode<2) {_amount=.25+(_zoom-.72)/.43*.95;}_clock.paused=NO;_last=0;[self render];
     if (g.state==UIGestureRecognizerStateEnded) NSLog(@"Morph pinch zoom %.3f",_zoom);
 }
 - (void)leave {
@@ -301,7 +307,7 @@ static CGRect ImageRect(UIView *v,UIView *icon) {
     if (!_ready) {[self restoreNow];return;}
     for (MFIcon *i in _icons) i.from=i.current;
     _returning=YES;_held=NO;_transition=0;_last=0;_clock.paused=NO;
-    _picker.enabled=NO;_pause.enabled=NO;_close.enabled=NO;_amountSlider.enabled=NO;_hint.text=@"Returning your icons home";
+    _operation.enabled=NO;
 }
 - (void)restoreNow {
     if (_closing) return;_closing=YES;[_clock invalidate];_clock=nil;
@@ -327,6 +333,13 @@ static CGRect ImageRect(UIView *v,UIView *icon) {
 
 static NSMapTable<UIWindow *,UIButton *> *buttons;
 static NSMapTable<UIWindow *,MFPlay *> *plays;
+static void ReadConfiguration(int token) {
+    uint64_t state=0;if (notify_get_state(token,&state)!=NOTIFY_STATUS_OK || !mf_config_valid(state)) return;
+    NSUserDefaults *p=[[NSUserDefaults alloc] initWithSuiteName:@"dev.mtweak.morph"];
+    [p setInteger:state&3 forKey:@"mode"];[p setDouble:((state>>2)&255)/100.0 forKey:@"scale"];
+    [p setDouble:((state>>10)&255)/100.0 forKey:@"intensity"];[p setBool:(state>>18)&1 forKey:@"guides"];[p setBool:(state>>19)&1 forKey:@"rotate"];
+    for (MFPlay *play in plays.objectEnumerator.allObjects) [play applyConfiguration];
+}
 static void Refresh(void) {
     for (UIWindow *home in plays.keyEnumerator.allObjects) if (home.hidden || !home.windowScene || [plays objectForKey:home].superview!=(home.rootViewController.view?:home)) [[plays objectForKey:home] restoreNow];
     for (UIScene *scene in UIApplication.sharedApplication.connectedScenes) {
@@ -336,7 +349,7 @@ static void Refresh(void) {
             UIView *root=home.rootViewController.view?:home;
             UIButton *b=[buttons objectForKey:home];
             if (!b) {
-                b=[UIButton buttonWithType:UIButtonTypeSystem];[b setTitle:@"◈ Morph" forState:UIControlStateNormal];[b setTitleColor:Mint(1) forState:UIControlStateNormal];b.titleLabel.font=[UIFont boldSystemFontOfSize:13];b.backgroundColor=Ink();b.layer.cornerRadius=16;
+                b=[UIButton buttonWithType:UIButtonTypeSystem];[b setTitle:@"◈" forState:UIControlStateNormal];[b setTitleColor:Mint(1) forState:UIControlStateNormal];b.titleLabel.font=[UIFont systemFontOfSize:23];b.backgroundColor=[UIColor.secondarySystemBackgroundColor colorWithAlphaComponent:.9];b.layer.cornerRadius=18;[b setTitleColor:UIColor.labelColor forState:UIControlStateNormal];b.accessibilityLabel=@"Start Morph";
                 __weak UIWindow *weakHome=home;__weak UIButton *weakButton=b;
                 [b addAction:[UIAction actionWithHandler:^(__kindof UIAction *action){
                     UIWindow *h=weakHome;if (!h || [plays objectForKey:h]) return;
@@ -346,11 +359,15 @@ static void Refresh(void) {
                     MFPlay *play=[[MFPlay alloc] initWithFrame:root.bounds];play.home=h;play.homeLevel=h.windowLevel;
                     play.autoresizingMask=UIViewAutoresizingFlexibleWidth|UIViewAutoresizingFlexibleHeight;
                     play.onClose=^{[plays removeObjectForKey:weakHome];weakButton.hidden=NO;};
-                    [plays setObject:play forKey:h];weakButton.hidden=YES;h.windowLevel=UIWindowLevelStatusBar+1;[root addSubview:play];
-                }] forControlEvents:UIControlEventTouchUpInside];[root addSubview:b];[buttons setObject:b forKey:home];
+                    [plays setObject:play forKey:h];weakButton.hidden=YES;[root addSubview:play];
+                }] forControlEvents:UIControlEventTouchUpInside];
+                b.menu=[UIMenu menuWithChildren:@[[UIAction actionWithTitle:@"Morph Settings" image:[UIImage systemImageNamed:@"gearshape"] identifier:nil handler:^(__kindof UIAction *action){[UIApplication.sharedApplication openURL:[NSURL URLWithString:@"morph://settings"] options:@{} completionHandler:nil];}]]];
+                [root addSubview:b];[buttons setObject:b forKey:home];
             }
             if (b.superview!=root) [root addSubview:b];
-            b.frame=CGRectMake(root.bounds.size.width-118,root.bounds.size.height-49,100,32);
+            CGRect frame=CGRectMake(root.bounds.size.width-54,root.bounds.size.height-49,36,36);
+            if (!CGRectEqualToRect(b.frame,frame)) NSLog(@"Morph button %.0f %.0f viewport %.0f %.0f",CGRectGetMidX(frame),CGRectGetMidY(frame),root.bounds.size.width,root.bounds.size.height);
+            b.frame=frame;
         }
     }
 }
@@ -365,6 +382,8 @@ __attribute__((constructor)) static void Start(void) {
                 dispatch_async(dispatch_get_main_queue(),^{for (MFPlay *p in plays.objectEnumerator.allObjects) [p restoreNow];});
             }];
         }
+        int token=0;
+        if (notify_register_dispatch(MF_CONFIG_NOTIFICATION,&token,dispatch_get_main_queue(),^(int received){ReadConfiguration(received);})==NOTIFY_STATUS_OK) ReadConfiguration(token);
         Refresh();NSLog(@"Morph loaded");
     });
 }

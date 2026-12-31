@@ -1,10 +1,18 @@
 // SPDX-License-Identifier: MIT
 // Independent geometric invariants, including the non-orientable ribbon seam.
 #include "MorphGeometry.h"
+#include "Configuration.h"
 #include <assert.h>
 #include <stdio.h>
 static double distance(MFV a,MFV b) {MFV d=mf_add(a,mf_scale(b,-1));return sqrt(mf_dot(d,d));}
 int main(void) {
+    for (unsigned mode=0;mode<4;mode++) {
+        uint64_t state=mf_config_pack(mode,100,90,0,1);
+        assert(mf_config_valid(state));assert((state&3)==mode);
+        assert(!mf_config_valid(state^UINT64_C(0x100000000)));
+    }
+    assert(!mf_config_valid(0));
+
     MFV touch=mf_v(.3,-.2,0);
     for (int j=0;j<=100;j++) {
         double v=-1+j*.02;

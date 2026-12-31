@@ -8,12 +8,12 @@
  "license": "MIT",
  "source": "https://github.com/moderntweaks/mtweak/tree/main/tweaks/Morph",
  "what": "Turn your real Home Screen icons into a planet, a Möbius ribbon, an elastic surface or folded panels.",
- "lead": "Four mathematical playgrounds. One Home Screen. Your actual app icons.",
+ "lead": "Your icons, on your own desktop. Configure them in the Morph app.",
  "use": [
-  "Tap Morph on the Home Screen, then choose Planet, Möbius, Wave or Fold.",
-  "Drag to rotate Planet and Möbius. In Wave, hold and drag to press into the surface. In Fold, drag sideways to fold and vertically to tilt.",
-  "Pause freezes the sculpture. Use the slider to change size or intensity. Each mode starts with its own default framing.",
-  "Close animates the icons home. Normal app use resumes with the saved layout unchanged."
+  "Open the Morph settings app to choose Planet, Möbius, Wave or Fold and adjust size and strength.",
+  "Return Home and tap the small ◈ button. Drag the actual icons; pinch to resize.",
+  "Tap ↺ to restore the icons. Hold the button for Pause or Settings.",
+  "Wallpaper, widgets and Dock background stay visible. Optional surface guides are off by default."
  ],
  "shot": {
   "src": "/tweaks/morph/morph-poster.jpg",

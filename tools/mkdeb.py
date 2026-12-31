@@ -94,7 +94,7 @@ def build(tweak, out_dir, scheme="rootless"):
                  (f"{prefix}Library/MobileSubstrate/DynamicLibraries/{name}.plist", (tweak / f"{name}.plist").read_bytes(), 0o644)]
     files = tweak / "files"
     if files.is_dir():
-        data += [(prefix + str(f.relative_to(files)), f.read_bytes(), 0o644)
+        data += [(prefix + str(f.relative_to(files)), f.read_bytes(), 0o755 if f.stat().st_mode & 0o111 else 0o644)
                  for f in sorted(files.rglob("*")) if f.is_file() and f.name != ".DS_Store"]
     prefs = tweak / "Preferences.plist"
     if prefs.exists():
