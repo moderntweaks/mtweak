@@ -17,5 +17,5 @@ done
 tools/build-ports.sh
 "$PYTHON" tools/mkmeta.py
 (cd site && npm ci && npx docusaurus build --out-dir ../build/site)
-"$PYTHON" tools/fetch-media.py build/site
+"$PYTHON" tools/fetch-media.py --check
 "$PYTHON" tools/mkrepo.py build/debs build/site/repo

@@ -74,10 +74,11 @@ project.
 ## Demo videos
 
 Store video files in the `demo-media` GitHub Release assets. The committed
-`site/media.json` pins their URLs, sizes and SHA-256 hashes. `tools/fetch-media.py`
-retrieves and verifies them into the generated website, so existing playback URLs
-remain stable without keeping video binaries in Git history. The normal site
-build runs this step. Small cover images remain with the website source.
+`site/media.json` pins their URLs, sizes and SHA-256 hashes. Players and download
+buttons resolve those logical names directly to GitHub Release URLs. The normal
+site build validates the links with `tools/fetch-media.py --check`; it does not
+copy videos into the generated website. Small cover images remain with the website
+source. The helper can still retrieve and verify media for explicit local use.
 
 Historical animated GIF versions are archived in the same Release, with their
 original Git object IDs and download hashes in `site/media-archive.json`. Use a

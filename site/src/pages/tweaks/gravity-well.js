@@ -4,6 +4,7 @@ import Layout from '@theme/Layout';
 import Link from '@docusaurus/Link';
 import Risk from '../../components/Risk';
 import packages from '../../data/packages.json';
+import {releaseMediaUrl} from '../../components/releaseMedia';
 
 export default function GravityWell() {
   const pkg = packages.find(p => p.id === 'gravity-well');
@@ -20,11 +21,11 @@ export default function GravityWell() {
       <p className="mt-meta">Version {pkg?.version} · MIT · iOS 15 and later · rootless and RootHide packages</p>
       <div style={{margin:'2rem 0',borderRadius:24,overflow:'hidden',background:'#071521',padding:16}}>
         <video controls playsInline preload="metadata" poster="/tweaks/gravity-well/gravity-well-poster.jpg" style={{width:'100%',maxHeight:'80vh',display:'block',borderRadius:14}} aria-label="Gravity Well running on real Home Screen icons in Carryseed">
-          <source src="/tweaks/gravity-well/gravity-well.mp4" type="video/mp4" />
-          <a href="/tweaks/gravity-well/gravity-well.mp4">Download the demo video</a>
+          <source src={releaseMediaUrl('/tweaks/gravity-well/gravity-well.mp4')} type="video/mp4" />
+          <a href={releaseMediaUrl('/tweaks/gravity-well/gravity-well.mp4')}>Download the demo video</a>
         </video>
       </div>
-      <p className="mt-meta">Actual Carryseed gameplay. A 25-second silent excerpt, with idle waits removed. <a href="/tweaks/gravity-well/gravity-well.mp4">Download the video</a>.</p>
+      <p className="mt-meta">Actual Carryseed gameplay. A 25-second silent excerpt, with idle waits removed. <a href={releaseMediaUrl('/tweaks/gravity-well/gravity-well.mp4')}>Download the video</a>.</p>
       <div className="mt-grid">
         <section className="mt-card"><h2>Pull</h2><p>Tap Gravity on the Home Screen. Hold anywhere. Nearby icons move first, then the whole desktop gathers around your touch. The Dock joins in.</p></section>
         <section className="mt-card"><h2>Move</h2><p>Drag your finger and take the orbit with you. The real icon views move, rotate and collide. Your original wallpaper remains visible.</p></section>

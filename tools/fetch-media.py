@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: MIT
-"""Fetch pinned Release media into a generated site, outside Git history."""
+"""Validate pinned Release links; optionally download verified media for local use."""
 import hashlib
 import json
 from pathlib import Path, PurePosixPath
@@ -58,4 +58,9 @@ def fetch(rows, destination, opener=urllib.request.urlopen):
 
 
 if __name__ == '__main__':
-    fetch(json.loads((ROOT / 'site/media.json').read_text()), Path(sys.argv[1]))
+    rows = json.loads((ROOT / 'site/media.json').read_text())
+    if sys.argv[1:] == ['--check']:
+        validate(rows)
+        print(f'Release media links verified: {len(rows)}; no videos copied')
+    else:
+        fetch(rows, Path(sys.argv[1]))

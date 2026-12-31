@@ -8,7 +8,7 @@
     "build": "npm run meta && docusaurus build",
     "serve": "docusaurus serve",
     "clear": "docusaurus clear",
-    "postbuild": "python3 ../tools/fetch-media.py build"
+    "postbuild": "python3 ../tools/fetch-media.py --check"
   },
   "dependencies": {
     "@docusaurus/core": "3.10.2",

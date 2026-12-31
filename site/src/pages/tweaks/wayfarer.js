@@ -4,6 +4,7 @@ import Layout from '@theme/Layout';
 import Link from '@docusaurus/Link';
 import Risk from '../../components/Risk';
 import packages from '../../data/packages.json';
+import {releaseMediaUrl} from '../../components/releaseMedia';
 
 export default function Wayfarer() {
   const pkg = packages.find(p => p.id === 'wayfarer');
@@ -20,11 +21,11 @@ export default function Wayfarer() {
       <p className="mt-meta">Version {pkg?.version} · MIT · Original vector artwork · No account or network needed to play</p>
       <div style={{margin:'2rem 0',borderRadius:24,overflow:'hidden',background:'#0b1820',padding:16}}>
         <video controls playsInline preload="metadata" poster="/tweaks/wayfarer/crossing.jpg" style={{width:'100%',maxHeight:'76vh',display:'block',borderRadius:14}} aria-label="Wayfarer gameplay recorded in Carryseed">
-          <source src="/tweaks/wayfarer/wayfarer-demo.mp4" type="video/mp4" />
-          <a href="/tweaks/wayfarer/wayfarer-demo.mp4">Download the gameplay video</a>
+          <source src={releaseMediaUrl('/tweaks/wayfarer/wayfarer-demo.mp4')} type="video/mp4" />
+          <a href={releaseMediaUrl('/tweaks/wayfarer/wayfarer-demo.mp4')}>Download the gameplay video</a>
         </video>
       </div>
-      <p className="mt-meta">Actual gameplay on an iPhone Duo running iOS 27.2.1 in Carryseed 0.18.5. Silent recording. <a href="/tweaks/wayfarer/wayfarer-demo.mp4">Download the video</a>.</p>
+      <p className="mt-meta">Actual gameplay on an iPhone Duo running iOS 27.2.1 in Carryseed 0.18.5. Silent recording. <a href={releaseMediaUrl('/tweaks/wayfarer/wayfarer-demo.mp4')}>Download the video</a>.</p>
       <h2>Your first delivery</h2>
       <div className="mt-grid">
         <section className="mt-card"><h3>01 · Make a way</h3><p>Tap Trail on your Home Screen. Drag the three highlighted app icons onto the dotted places. These are your actual Home Screen icons, moved into a little path.</p></section>

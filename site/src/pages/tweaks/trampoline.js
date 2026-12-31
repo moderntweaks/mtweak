@@ -4,6 +4,7 @@ import Layout from '@theme/Layout';
 import Link from '@docusaurus/Link';
 import Risk from '../../components/Risk';
 import packages from '../../data/packages.json';
+import {releaseMediaUrl} from '../../components/releaseMedia';
 
 export default function Trampoline() {
   const pkg = packages.find(p => p.id === 'trampoline');
@@ -20,11 +21,11 @@ export default function Trampoline() {
       <p className="mt-meta">Version {pkg?.version} · MIT · iOS 15 and later · rootless and RootHide packages</p>
       <div style={{margin:'2rem 0',borderRadius:24,overflow:'hidden',background:'#071521',padding:16}}>
         <video controls playsInline preload="metadata" poster="/tweaks/trampoline/trampoline-poster.jpg" style={{width:'100%',maxHeight:'80vh',display:'block',borderRadius:14}} aria-label="Trampoline gameplay with actual Home Screen icons in Carryseed">
-          <source src="/tweaks/trampoline/desktop-trampoline.mp4" type="video/mp4" />
-          <a href="/tweaks/trampoline/desktop-trampoline.mp4">Download the gameplay video</a>
+          <source src={releaseMediaUrl('/tweaks/trampoline/desktop-trampoline.mp4')} type="video/mp4" />
+          <a href={releaseMediaUrl('/tweaks/trampoline/desktop-trampoline.mp4')}>Download the gameplay video</a>
         </video>
       </div>
-      <p className="mt-meta">Actual Carryseed gameplay: a 20-second silent excerpt showing two successful jumps and a missed jump with parachute recovery. Idle waits removed. <a href="https://github.com/moderntweaks/mtweak/releases/download/demo-media/desktop-trampoline.mp4">Original video on GitHub Releases</a>.</p>
+      <p className="mt-meta">Actual Carryseed gameplay: a 20-second silent excerpt showing two successful jumps and a missed jump with parachute recovery. Idle waits removed. <a href={releaseMediaUrl('tweaks/trampoline/desktop-trampoline.mp4')}>Original video on GitHub Releases</a>.</p>
       <div className="mt-grid">
         <section className="mt-card"><h2>Pull</h2><p>Tap Bounce on the Home Screen. Pull the glowing icon down and left. The actual icon stretches with your finger, and a dotted trajectory shows where your jump will go.</p></section>
         <section className="mt-card"><h2>Bounce</h2><p>Release to launch. Your pull sets the direction and speed. Land on the next glowing icon: it squashes, springs back, and becomes your checkpoint.</p></section>
