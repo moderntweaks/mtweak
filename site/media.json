@@ -19,19 +19,19 @@
   },
   {
     "path": "tweaks/morph/morph-demo.mp4",
-    "url": "https://github.com/moderntweaks/mtweak/releases/download/demo-media/morph-0.2.0-demo.mp4",
-    "size": 5018536,
-    "sha256": "410d54183a12d173f5a4242bf589ec1268d952586184be2997b47cd7fe53ac7f"
+    "url": "https://github.com/moderntweaks/mtweak/releases/download/demo-media/morph-0.1.0-native-demo.mp4",
+    "size": 5018244,
+    "sha256": "37aa6f51777712a9f6c037e05451dde14e014fe153ffdfa958edb3dbf47eb40c"
   },
   {
     "path": "tweaks/morph/morph-iphone.mp4",
-    "url": "https://github.com/moderntweaks/mtweak/releases/download/demo-media/morph-0.2.0-iphone.mp4",
+    "url": "https://github.com/moderntweaks/mtweak/releases/download/demo-media/morph-0.1.0-native-iphone.mp4",
     "size": 7750333,
     "sha256": "7d78fdf14efc3165eb986cab9306cfb1dd5f60719abd6139ffae11f366fdaa04"
   },
   {
     "path": "tweaks/morph/morph-duo.mp4",
-    "url": "https://github.com/moderntweaks/mtweak/releases/download/demo-media/morph-0.2.0-duo.mp4",
+    "url": "https://github.com/moderntweaks/mtweak/releases/download/demo-media/morph-0.1.0-native-duo.mp4",
     "size": 8603154,
     "sha256": "2cd200dd1af4ad1ce829415014a831bb44fe17ccd350e14881db90f14ecb80bf"
   }

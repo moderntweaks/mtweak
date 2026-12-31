@@ -26,7 +26,7 @@ export default function Morph() {
       </div>
       <p className="mt-meta">Version {pkg?.version} · MIT · iOS 15 and later · rootless and RootHide packages</p>
       <div style={{margin:'2rem 0'}}><Demo file="morph-demo.mp4" label="Morph running on iPhone 14 and iPhone Duo in Carryseed" poster="/tweaks/morph/morph-poster.jpg" /></div>
-      <p className="mt-meta">Edited from actual Carryseed screen recordings. Silent. Idle waits removed. <a href="https://github.com/moderntweaks/mtweak/releases/download/demo-media/morph-0.2.0-demo.mp4">Download the original edit</a>.</p>
+      <p className="mt-meta">Edited from actual Carryseed screen recordings. Silent. Idle waits removed. <a href="https://github.com/moderntweaks/mtweak/releases/download/demo-media/morph-0.1.0-native-demo.mp4">Download the original edit</a>.</p>
       <div className="mt-grid two">
         <section className="mt-card"><h2>01 · Planet</h2><p>Your icons gather into a globe. Drag to turn it, release for a little inertia, or pinch to change its size. A fine wireframe makes the curved surface visible.</p></section>
         <section className="mt-card"><h2>02 · Möbius</h2><p>A ribbon with a half twist, built from your app icons. Turn it to reveal the twist while the icons travel along the surface.</p></section>

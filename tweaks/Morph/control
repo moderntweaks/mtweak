@@ -1,6 +1,6 @@
 Package: dev.mtweak.morph
 Name: Morph
-Version: 0.2.0
+Version: 0.1.0
 Architecture: iphoneos-arm64
 Section: Tweaks
 Maintainer: Modern Tweaks

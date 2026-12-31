@@ -31,7 +31,7 @@ tweaks/Morph/build.sh
 python3 tools/mkdeb.py tweaks/Morph build/debs rootless
 python3 tools/mkdeb.py tweaks/Morph build/debs roothide
 # RootHide (the package includes the settings app):
-carryseed tweak install file=build/debs/dev.mtweak.morph_0.2.0_iphoneos-arm64e.deb
+carryseed tweak install file=build/debs/dev.mtweak.morph_0.1.0_iphoneos-arm64e.deb
 ```
 
 On RootHide, install its ElleKit and choose SpringBoard in the apps allowed to
