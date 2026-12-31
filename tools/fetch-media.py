@@ -49,6 +49,7 @@ def fetch(rows, destination, opener=urllib.request.urlopen):
                         file.write(block)
                 if size != row['size'] or digest.hexdigest() != row['sha256']:
                     raise ValueError('media integrity mismatch')
+            temporary.chmod(0o644)
             temporary.replace(target)
             print('media verified', row['path'])
         finally:

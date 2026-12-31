@@ -22,7 +22,9 @@ class MediaTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as folder:
             self.out = folder
             self.run_fetch([self.row], b'demo')
-            self.assertEqual((Path(folder)/self.row['path']).read_bytes(), b'demo')
+            target = Path(folder)/self.row['path']
+            self.assertEqual(target.read_bytes(), b'demo')
+            self.assertEqual(target.stat().st_mode & 0o777, 0o644)
 
     def test_bad_hash_keeps_previous_file(self):
         with tempfile.TemporaryDirectory() as folder:
