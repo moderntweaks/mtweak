@@ -1,5 +1,16 @@
 [
 {
+  "name": "Morph",
+  "by": "Modern Tweaks",
+  "what": "Turn your real Home Screen icons into a planet, a Möbius ribbon, an elastic surface or folded panels.",
+  "license": "MIT",
+  "source": "https://github.com/moderntweaks/mtweak/tree/main/tweaks/Morph",
+  "get": "/repo/",
+  "getLabel": "On this source",
+  "page": "/tweaks/morph/",
+  "checked": "iOS 27.2.1, Carryseed 0.18.5, iPhone 14 and iPhone Duo, RootHide with ElleKit. Tested all four modes and their controls, restoration and normal app use."
+},
+{
   "name": "Trampoline",
   "by": "Modern Tweaks",
   "what": "Pull real Home Screen icons like springs and bounce a little traveller across them.",

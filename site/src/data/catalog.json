@@ -1,5 +1,34 @@
 [
 {
+ "slug": "morph",
+ "name": "Morph",
+ "package": "dev.mtweak.morph",
+ "control": "tweaks/Morph/control",
+ "by": "Modern Tweaks",
+ "license": "MIT",
+ "source": "https://github.com/moderntweaks/mtweak/tree/main/tweaks/Morph",
+ "what": "Turn your real Home Screen icons into a planet, a Möbius ribbon, an elastic surface or folded panels.",
+ "lead": "Four mathematical playgrounds. One Home Screen. Your actual app icons.",
+ "use": [
+  "Tap Morph on the Home Screen, then choose Planet, Möbius, Wave or Fold.",
+  "Drag to rotate Planet and Möbius. In Wave, hold and drag to press into the surface. In Fold, drag sideways to fold and vertically to tilt.",
+  "Pause freezes the sculpture. Use the slider to change size or intensity. Each mode starts with its own default framing.",
+  "Close animates the icons home. Normal app use resumes with the saved layout unchanged."
+ ],
+ "shot": {
+  "src": "/tweaks/morph/morph-poster.jpg",
+  "alt": "Actual app icons forming a mathematical sculpture in Carryseed",
+  "caption": "Actual gameplay on iPhone 14 and iPhone Duo in Carryseed.",
+  "wide": true
+ },
+ "tested": [
+  "iOS 27.2.1, Carryseed 0.18.5, iPhone 14 and iPhone Duo, RootHide with ElleKit. Tested all four modes and their controls, restoration and normal app use.",
+  "Built for arm64 and arm64e, iOS 15 and later. Physical jailbroken devices and other iOS versions have not been tested."
+ ],
+ "schemes": "rootless and RootHide packages",
+ "note": "Uses the visible app icons, including the Dock. Widgets remain in the background. Use one icon-transforming tweak at a time. At least six visible app icons are needed. Last selected mode is remembered."
+},
+{
  "slug": "trampoline",
  "name": "Trampoline",
  "package": "dev.mtweak.trampoline",

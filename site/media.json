@@ -16,5 +16,23 @@
     "url": "https://github.com/moderntweaks/mtweak/releases/download/demo-media/desktop-trampoline.mp4",
     "size": 1055665,
     "sha256": "0134b53091e3811492f9286144f7d22cbf18181bed520266996bbf71a836225f"
+  },
+  {
+    "path": "tweaks/morph/morph-demo.mp4",
+    "url": "https://github.com/moderntweaks/mtweak/releases/download/demo-media/morph-0.1.0-demo.mp4",
+    "size": 4738989,
+    "sha256": "cb3aab7bb4c3cc1e77b262aefcb83b04bcf3a58d026c9630c43e65cb9739680c"
+  },
+  {
+    "path": "tweaks/morph/morph-iphone.mp4",
+    "url": "https://github.com/moderntweaks/mtweak/releases/download/demo-media/morph-0.1.0-iphone.mp4",
+    "size": 6132954,
+    "sha256": "40c81a9df9941095bba0dfc50425555abdc690887050ddd229707459cface751"
+  },
+  {
+    "path": "tweaks/morph/morph-duo.mp4",
+    "url": "https://github.com/moderntweaks/mtweak/releases/download/demo-media/morph-0.1.0-duo.mp4",
+    "size": 7667855,
+    "sha256": "37ce70d9b7688e140c7b8d11c8532d5d4725e86335d0a647eddf104b5f5d9946"
   }
 ]

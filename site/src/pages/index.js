@@ -50,7 +50,8 @@ export default function Home() {
         </p>
 
         <h2>Play on your Home Screen</h2>
-        <section className="mt-grid">
+        <section className="mt-grid two">
+          <Link className="mt-card" to="/tweaks/morph/"><h3>Morph</h3><p>A planet, a Möbius ribbon, an elastic surface and folded panels. Four shapes for your real app icons.</p></Link>
           <Link className="mt-card" to="/tweaks/trampoline/"><h3>Trampoline</h3><p>Pull a real app icon like a spring. Bounce a little traveller across the desktop and deliver a seed.</p></Link>
           <Link className="mt-card" to="/tweaks/gravity-well/"><h3>Gravity Well</h3><p>Hold to gather your actual app icons into orbit. Move the well and let go.</p></Link>
           <Link className="mt-card" to="/tweaks/wayfarer/"><h3>Wayfarer</h3><p>Move your app icons into a path and help a little traveller cross.</p></Link>

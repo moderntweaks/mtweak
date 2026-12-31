@@ -1,0 +1,14 @@
+Package: dev.mtweak.morph
+Name: Morph
+Version: 0.1.0
+Architecture: iphoneos-arm64
+Section: Tweaks
+Maintainer: Modern Tweaks
+Author: Modern Tweaks
+Depends: mobilesubstrate, firmware (>= 15.0)
+Homepage: https://mtweak.dev/tweaks/morph/
+Depiction: https://mtweak.dev/tweaks/morph/
+SileoDepiction: https://mtweak.dev/tweaks/morph/sileo.json
+Description: Four mathematical shapes for your real Home Screen icons.
+ Switch between Planet, Mobius, Wave and Fold. Drag to interact,
+ pause the motion or change its intensity. Close returns your icons home.

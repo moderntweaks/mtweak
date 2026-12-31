@@ -29,6 +29,10 @@ jobs:
           bun install --frozen-lockfile
           bun test
           bun run typecheck
+      - name: Check Morph geometry
+        run: |
+          cc -std=c11 -Wall -Wextra -Werror tweaks/Morph/test-geometry.c -lm -o "$RUNNER_TEMP/morph-geometry"
+          "$RUNNER_TEMP/morph-geometry"
   build:
     needs: checks
     runs-on: macos-26  # (arm64: on Intel, Homebrew compiles ldid and OpenSSL, half an hour)
