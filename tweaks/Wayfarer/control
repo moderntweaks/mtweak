@@ -1,0 +1,14 @@
+Package: dev.mtweak.wayfarer
+Name: Wayfarer
+Version: 0.1.0
+Architecture: iphoneos-arm64
+Section: Tweaks
+Maintainer: Modern Tweaks
+Author: Modern Tweaks
+Depends: mobilesubstrate, firmware (>= 15.0)
+Homepage: https://mtweak.dev/tweaks/wayfarer/
+Depiction: https://mtweak.dev/tweaks/wayfarer/
+SileoDepiction: https://mtweak.dev/tweaks/wayfarer/sileo.json
+Description: A little traveller living on your Home Screen.
+ Move real app icons into a path and help a traveller deliver a seed.
+ Original vector artwork. Tap Trail to play and Close to return home.

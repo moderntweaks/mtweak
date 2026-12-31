@@ -1,5 +1,34 @@
 [
- {
+{
+  "slug": "wayfarer",
+  "name": "Wayfarer",
+  "package": "dev.mtweak.wayfarer",
+  "control": "tweaks/Wayfarer/control",
+  "by": "Modern Tweaks",
+  "license": "MIT",
+  "source": "https://github.com/moderntweaks/mtweak/tree/main/tweaks/Wayfarer",
+  "what": "Move your actual Home Screen icons into a path and help a little traveller deliver a seed.",
+  "lead": "Move your actual Home Screen icons into a path and help a little traveller deliver a seed.",
+  "use": [
+   "Tap Trail on the Home Screen to start.",
+   "Drag the three highlighted app icons onto the dotted places.",
+   "Tap Start journey. The traveller carries its seed across, and a small plant appears.",
+   "Try again starts the crossing again. Close returns to your Home Screen. Completed deliveries are remembered."
+  ],
+  "shot": {
+   "src": "/tweaks/wayfarer/crossing.jpg",
+   "alt": "Wayfarer running on an iPhone Duo in Carryseed",
+   "caption": "An actual Carryseed device running the first crossing.",
+   "wide": false
+  },
+  "tested": [
+   "iOS 27.2.1 on an iPhone Duo in Carryseed 0.18.5, using RootHide and ElleKit.",
+   "Built for arm64 and arm64e, iOS 15 and later. Physical jailbroken devices and other models have not been tested."
+  ],
+  "schemes": "rootless and RootHide packages",
+  "note": "First playable version. One crossing made from real app icons. Try again and Close restore the original icon transforms. Choose a page with at least five visible app icons. The saved Home Screen arrangement is not modified."
+ },
+{
   "slug": "mosaic",
   "gallery": [{"src": "/img/tweaks/gallery/mosaic-iphone14.jpg", "caption": "The Seedling icons on an iPhone 14, the Home Screen and the Dock."}, {"src": "/img/tweaks/gallery/mosaic-duo-outer.jpg", "caption": "On an iPhone Duo's outer screen, folded."}],
   "name": "Mosaic",

@@ -1,5 +1,16 @@
 [
   {
+    "name": "Wayfarer",
+    "by": "Modern Tweaks",
+    "what": "Move your actual Home Screen icons into a path and help a little traveller deliver a seed.",
+    "license": "MIT",
+    "source": "https://github.com/moderntweaks/mtweak/tree/main/tweaks/Wayfarer",
+    "get": "/repo/",
+    "getLabel": "On this source",
+    "page": "/tweaks/wayfarer/",
+    "checked": "iOS 27.2.1 on an iPhone Duo in Carryseed 0.18.5, using RootHide and ElleKit."
+  },
+  {
     "name": "Tumble",
     "by": "Modern Tweaks",
     "what": "The Home Screen's icons follow how the device is held: five effects, tilt and a Duo's hinge.",
